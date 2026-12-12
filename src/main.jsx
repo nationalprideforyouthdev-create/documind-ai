@@ -199,13 +199,9 @@ function App() {
     const pageHeight = pdf.internal.pageSize.getHeight();
     const contentWidth = pageWidth - margin * 2;
     const footerY = pageHeight - 16;
+    const bottomLimit = footerY - 7;
     let y = 20;
     const headingNames = new Set(Object.values(sectionMap).flat().map(item => item.toLowerCase()));
-    const addPage = () => {
-      pdf.addPage();
-      y = 27;
-      drawRunningHeader();
-    };
     const drawRunningHeader = () => {
       pdf.setFillColor(31, 41, 71);
       pdf.rect(0, 0, pageWidth, 3, 'F');
@@ -219,6 +215,11 @@ function App() {
       pdf.setDrawColor(226, 228, 237);
       pdf.setLineWidth(0.25);
       pdf.line(margin, 17, pageWidth - margin, 17);
+    };
+    const addPage = () => {
+      pdf.addPage();
+      y = 27;
+      drawRunningHeader();
     };
     const drawFooter = () => {
       const total = pdf.internal.getNumberOfPages();
@@ -235,7 +236,6 @@ function App() {
       }
     };
 
-    // Professional document title block
     drawRunningHeader();
     y = 43;
     pdf.setFillColor(246, 244, 253);
@@ -244,12 +244,12 @@ function App() {
     pdf.setFontSize(8);
     pdf.setTextColor(103, 82, 184);
     pdf.text((kind || 'DOCUMENT').toUpperCase(), margin + 7, y + 1);
-    pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(20);
     pdf.setTextColor(30, 39, 67);
     const titleLines = pdf.splitTextToSize(title || 'Untitled document', contentWidth - 14);
     let titleY = y + 12;
     titleLines.forEach(line => {
+      if (titleY > bottomLimit) { addPage(); titleY = y + 5; }
       pdf.text(line, margin + 7, titleY);
       titleY += 8;
     });
@@ -259,8 +259,7 @@ function App() {
     pdf.text('Generated ' + new Date().toLocaleDateString(), margin + 7, y + 27);
     y = Math.max(y + 45, titleY + 8);
 
-    const paragraphs = documentText.split(/\r?\n/);
-    paragraphs.forEach((paragraph) => {
+    documentText.split(/\r?\n/).forEach(paragraph => {
       const line = paragraph.trim();
       if (!line) { y += 3; return; }
       const upperHeading = line.length < 90 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
@@ -268,36 +267,39 @@ function App() {
       const isHeading = upperHeading || titleCaseHeading;
       const isBullet = /^([•*-]|\d+[.)])\s+/.test(line);
       const bodyText = isBullet ? line.replace(/^([•*-]|\d+[.)])\s+/, '') : line;
+      const lineHeight = isHeading ? 6.4 : 5.2;
       const textWidth = isBullet ? contentWidth - 7 : contentWidth;
       pdf.setFont('helvetica', isHeading ? 'bold' : 'normal');
       pdf.setFontSize(isHeading ? 11 : 10.2);
       const wrapped = pdf.splitTextToSize(bodyText, textWidth);
-      const blockHeight = wrapped.length * (isHeading ? 6.4 : 5.2) + (isHeading ? 7 : 4);
-      if (y + blockHeight > footerY - 5) addPage();
+
       if (isHeading) {
+        if (y + lineHeight * wrapped.length + 8 > bottomLimit) addPage();
         y += 3;
         pdf.setFillColor(239, 236, 250);
         pdf.roundedRect(margin, y - 4.2, 2, 6, 0.7, 0.7, 'F');
         pdf.setTextColor(76, 61, 145);
-        wrapped.forEach((part, index) => {
-          pdf.text(part, margin + 5, y + index * 6.4);
-        });
-        y += wrapped.length * 6.4 + 3;
-      } else {
-        pdf.setTextColor(53, 60, 76);
-        if (isBullet) {
+        wrapped.forEach((part, index) => pdf.text(part, margin + 5, y + index * lineHeight));
+        y += wrapped.length * lineHeight + 3;
+        return;
+      }
+
+      pdf.setTextColor(53, 60, 76);
+      wrapped.forEach((part, index) => {
+        if (y + lineHeight > bottomLimit) addPage();
+        if (index === 0 && isBullet) {
           pdf.setFillColor(105, 85, 190);
           pdf.circle(margin + 1.2, y - 1.2, 0.65, 'F');
         }
-        wrapped.forEach((part, index) => {
-          pdf.text(part, margin + (isBullet ? 5 : 0), y + index * 5.2);
-        });
-        y += wrapped.length * 5.2 + 4;
-      }
+        pdf.text(part, margin + (isBullet ? 5 : 0), y);
+        y += lineHeight;
+      });
+      y += 4;
     });
+
     drawFooter();
     pdf.save(safeFileName() + '.pdf');
-    setNotice('Professional PDF downloaded with styled headings, spacing and page numbers.');
+    setNotice('Professional PDF downloaded with improved page flow, styled headings and page numbers.');
   }
 
   async function exportWord() {
