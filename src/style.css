@@ -62,3 +62,12 @@
 .attachment-row button{border:0;background:transparent;color:#9a5264;font-size:10px;font-weight:700;cursor:pointer}
 .attachment-row .attachment-download{color:#6550c7;white-space:nowrap}
 @media(max-width:680px){.cover-details{grid-template-columns:1fr}.attachment-heading{align-items:flex-start;flex-direction:column}.attachment-row{flex-wrap:wrap}.attachment-row>span{flex-basis:100%}}
+
+.cover-logo-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 15px;margin:14px 0 10px;background:#f7f6ff;border:1px solid #e7e2fb;border-radius:10px}
+.cover-logo-panel>div:first-child{display:flex;flex-direction:column;gap:4px}
+.cover-logo-panel b{font-size:12px;color:#303957}
+.cover-logo-panel small{font-size:10px;color:#8990a3}
+.cover-logo-selected{display:flex;align-items:center;gap:9px;width:100%;padding-top:9px;border-top:1px solid #e7e2fb;font-size:10px;color:#59627a}
+.cover-logo-selected img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid #e5e2ee;border-radius:7px;padding:3px}
+.cover-logo-selected span{flex:1;overflow-wrap:anywhere}
+.cover-logo-selected button{border:0;background:transparent;color:#9a5264;font-weight:700;cursor:pointer}
