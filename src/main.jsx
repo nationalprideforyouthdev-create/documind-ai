@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Document, Packer, Paragraph, TextRun } from 'docx';
+import { jsPDF } from 'jspdf';
 import { createRoot } from 'react-dom/client';
 import { FileText, Sparkles, ArrowRight, Menu, X, FileCheck2, BriefcaseBusiness, CalendarDays, Calculator, Handshake, Mail, BookOpen, ClipboardList, Download, ShieldCheck, ChevronDown, Save, Printer, RotateCcw } from 'lucide-react';
 import './style.css';
@@ -94,6 +96,67 @@ function App() {
     setNotice('Your document text file has been prepared for download.');
   }
 
+  function safeFileName() {
+    return (title || 'documind-document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\\s+/g, '-') || 'documind-document';
+  }
+
+  function exportPdf() {
+    if (!documentText.trim()) return;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+    const margin = 18;
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+    const lines = pdf.splitTextToSize(documentText, pageWidth - margin * 2);
+    let y = 20;
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(16);
+    const titleLines = pdf.splitTextToSize(title || 'Untitled document', pageWidth - margin * 2);
+    titleLines.forEach(line => { if (y > pageHeight - 20) { pdf.addPage(); y = 20; } pdf.text(line, margin, y); y += 8; });
+    y += 4;
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(10.5);
+    lines.forEach(line => {
+      if (y > pageHeight - 18) { pdf.addPage(); y = 20; }
+      pdf.text(line, margin, y);
+      y += 5.2;
+    });
+    pdf.save(safeFileName() + '.pdf');
+    setNotice('PDF downloaded.');
+  }
+
+  async function exportWord() {
+    if (!documentText.trim()) return;
+    try {
+      const paragraphs = documentText.split('\\n').map(line =>
+        new Paragraph({
+          children: [new TextRun({ text: line || ' ', bold: /^[A-Z0-9][A-Z0-9 &-]{2,}$/.test(line) })],
+          spacing: { after: 120 }
+        })
+      );
+      const doc = new Document({
+        sections: [{
+          properties: { page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } } },
+          children: [
+            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 32 })], spacing: { after: 300 } }),
+            ...paragraphs
+          ]
+        }]
+      });
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = safeFileName() + '.docx';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setNotice('Word document downloaded.');
+    } catch {
+      setNotice('Word export failed in this browser. Please try again.');
+    }
+  }
+
   function openSavedDraft() {
     try {
       const existing = JSON.parse(localStorage.getItem('documind-drafts') || '[]');
@@ -162,10 +225,12 @@ function App() {
           <div className="editor-actions">
             <button type="button" className="primary-btn" onClick={saveDraft}><Save size={16}/> Save draft</button>
             <button type="button" className="secondary-btn" onClick={downloadDraft}><Download size={16}/> Download .txt</button>
-            <button type="button" className="secondary-btn" onClick={()=>window.print()}><Printer size={16}/> Print / PDF</button>
+            <button type="button" className="secondary-btn" onClick={exportPdf}><Download size={16}/> Download PDF</button>
+            <button type="button" className="secondary-btn" onClick={exportWord}><FileText size={16}/> Download Word</button>
+            <button type="button" className="secondary-btn" onClick={()=>window.print()}><Printer size={16}/> Print</button>
             <button type="button" className="secondary-btn" onClick={openSavedDraft}><RotateCcw size={16}/> Open latest saved</button>
           </div>
-          <p className="storage-note">Drafts are currently saved only in this browser on this device. Cloud accounts and Word export will be added in later steps.</p>
+          <p className="storage-note">Drafts are saved only in this browser on this device. PDF and Word exports are generated in this app.</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </div>
       </section>}
