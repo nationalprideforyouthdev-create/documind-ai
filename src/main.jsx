@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Document, Packer, Paragraph, TextRun } from 'docx';
+import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx';
 import { jsPDF } from 'jspdf';
 import { createRoot } from 'react-dom/client';
 import { FileText, Sparkles, ArrowRight, Menu, X, FileCheck2, BriefcaseBusiness, CalendarDays, Calculator, Handshake, Mail, BookOpen, ClipboardList, Download, ShieldCheck, ChevronDown, Save, Printer, RotateCcw } from 'lucide-react';
@@ -108,41 +108,106 @@ function App() {
   function exportPdf() {
     if (!documentText.trim()) return;
     const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-    const margin = 18;
+    const margin = 20;
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
-    const lines = pdf.splitTextToSize(documentText, pageWidth - margin * 2);
-    let y = 20;
+    const contentWidth = pageWidth - margin * 2;
+    let y = 25;
+    let page = 1;
+    const addPage = () => {
+      pdf.addPage();
+      page += 1;
+      y = 25;
+      drawPageHeader();
+    };
+    const drawPageHeader = () => {
+      pdf.setDrawColor(225, 226, 237);
+      pdf.line(margin, 15, pageWidth - margin, 15);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(8);
+      pdf.setTextColor(105, 94, 170);
+      pdf.text('DOCUMIND AI  |  DOCUMENT STUDIO', margin, 11);
+    };
+    const drawFooter = () => {
+      const total = pdf.internal.getNumberOfPages();
+      for (let i = 1; i <= total; i += 1) {
+        pdf.setPage(i);
+        pdf.setDrawColor(225, 226, 237);
+        pdf.line(margin, pageHeight - 14, pageWidth - margin, pageHeight - 14);
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(8);
+        pdf.setTextColor(125, 130, 148);
+        pdf.text('Created with DOCUMIND AI', margin, pageHeight - 8);
+        pdf.text('Page ' + i + ' of ' + total, pageWidth - margin, pageHeight - 8, { align: 'right' });
+      }
+    };
+    drawPageHeader();
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(16);
-    const titleLines = pdf.splitTextToSize(title || 'Untitled document', pageWidth - margin * 2);
-    titleLines.forEach(line => { if (y > pageHeight - 20) { pdf.addPage(); y = 20; } pdf.text(line, margin, y); y += 8; });
+    pdf.setFontSize(18);
+    pdf.setTextColor(30, 39, 67);
+    const titleLines = pdf.splitTextToSize(title || 'Untitled document', contentWidth);
+    titleLines.forEach(line => { if (y > pageHeight - 25) addPage(); pdf.text(line, margin, y); y += 9; });
     y += 4;
-    pdf.setFont('helvetica', 'normal');
-    pdf.setFontSize(10.5);
-    lines.forEach(line => {
-      if (y > pageHeight - 18) { pdf.addPage(); y = 20; }
-      pdf.text(line, margin, y);
-      y += 5.2;
+    pdf.setDrawColor(125, 100, 220);
+    pdf.setLineWidth(0.7);
+    pdf.line(margin, y, margin + 28, y);
+    y += 9;
+    const paragraphs = documentText.split('\n');
+    paragraphs.forEach((paragraph) => {
+      const line = paragraph.trim();
+      if (!line) { y += 3; return; }
+      const isHeading = line.length < 85 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
+      pdf.setFont('helvetica', isHeading ? 'bold' : 'normal');
+      pdf.setFontSize(isHeading ? 11.5 : 10.5);
+      pdf.setTextColor(isHeading ? 78 : 48, isHeading ? 61 : 57, isHeading ? 145 : 78);
+      const wrapped = pdf.splitTextToSize(line, contentWidth);
+      if (isHeading) y += 3;
+      wrapped.forEach(wrappedLine => {
+        if (y > pageHeight - 22) addPage();
+        pdf.text(wrappedLine, margin, y);
+        y += isHeading ? 6.5 : 5.3;
+      });
+      y += isHeading ? 2 : 1;
     });
+    drawFooter();
     pdf.save(safeFileName() + '.pdf');
-    setNotice('PDF downloaded.');
+    setNotice('Professionally formatted PDF downloaded.');
   }
 
   async function exportWord() {
     if (!documentText.trim()) return;
     try {
-      const paragraphs = documentText.split('\n').map(line =>
-        new Paragraph({
-          children: [new TextRun({ text: line || ' ', bold: /^[A-Z0-9][A-Z0-9 &-]{2,}$/.test(line) })],
-          spacing: { after: 120 }
-        })
-      );
+      const paragraphs = documentText.split('\n').map(line => {
+        const isHeading = line.trim().length > 0 && line.trim().length < 85 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line.trim()) && /[A-Z]/.test(line.trim());
+        return new Paragraph({
+          text: line || ' ',
+          heading: isHeading ? HeadingLevel.HEADING_1 : undefined,
+          spacing: { before: isHeading ? 220 : 0, after: isHeading ? 100 : 140 },
+          keepNext: isHeading,
+          children: [new TextRun({ text: line || ' ', bold: isHeading })]
+        });
+      });
       const doc = new Document({
+        creator: 'DOCUMIND AI',
+        title: title || 'Untitled document',
+        description: 'Document created with DOCUMIND AI',
+        styles: {
+          default: {
+            document: {
+              run: { font: 'Aptos', size: 22, color: '26314B' },
+              paragraph: { spacing: { line: 300, after: 120 } }
+            }
+          },
+          paragraphStyles: [
+            { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
+              run: { font: 'Aptos Display', size: 28, bold: true, color: '5946B1' },
+              paragraph: { spacing: { before: 260, after: 120 }, outlineLevel: 0 } }
+          ]
+        },
         sections: [{
-          properties: { page: { margin: { top: 1000, right: 1000, bottom: 1000, left: 1000 } } },
+          properties: { page: { margin: { top: 1200, right: 1200, bottom: 1200, left: 1200 } } },
           children: [
-            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 32 })], spacing: { after: 300 } }),
+            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 36, color: '1E2947', font: 'Aptos Display' })], spacing: { after: 260 } }),
             ...paragraphs
           ]
         }]
@@ -156,7 +221,7 @@ function App() {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setNotice('Word document downloaded.');
+      setNotice('Professionally formatted Word document downloaded.');
     } catch {
       setNotice('Word export failed in this browser. Please try again.');
     }
