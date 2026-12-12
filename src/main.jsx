@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx';
 import { jsPDF } from 'jspdf';
+import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { createRoot } from 'react-dom/client';
-import { FileText, Sparkles, ArrowRight, Menu, X, FileCheck2, BriefcaseBusiness, CalendarDays, Calculator, Handshake, Mail, BookOpen, ClipboardList, Download, ShieldCheck, ChevronDown, Save, Printer, RotateCcw } from 'lucide-react';
+import { FileText, Sparkles, ArrowRight, Menu, X, FileCheck2, BriefcaseBusiness, CalendarDays, Calculator, Handshake, Mail, BookOpen, ClipboardList, Download, ShieldCheck, ChevronDown, Save, Printer, RotateCcw, Paperclip, FilePlus2 } from 'lucide-react';
 import './style.css';
 
 const categories = [
@@ -133,6 +134,9 @@ function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const [savedDrafts, setSavedDrafts] = useState([]);
+  const [attachments, setAttachments] = useState([]);
+  const [preparedBy, setPreparedBy] = useState('');
+  const [organisation, setOrganisation] = useState('');
   useEffect(() => {
     try { setSavedDrafts(JSON.parse(localStorage.getItem('documind-drafts') || '[]')); } catch { setSavedDrafts([]); }
   }, []);
@@ -191,7 +195,7 @@ function App() {
     return (title || 'documind-document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\s+/g, '-') || 'documind-document';
   }
 
-  function exportPdf() {
+  async function exportPdf() {
     if (!documentText.trim()) return;
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const margin = 22;
@@ -298,8 +302,35 @@ function App() {
     });
 
     drawFooter();
-    pdf.save(safeFileName() + '.pdf');
-    setNotice('Professional PDF downloaded with improved page flow, styled headings and page numbers.');
+    try {
+      const mainBytes=pdf.output('arraybuffer'), finalPdf=await PDFDocument.create();
+      const font=await finalPdf.embedFont(StandardFonts.Helvetica), bold=await finalPdf.embedFont(StandardFonts.HelveticaBold);
+      const size=[595.28,841.89], cover=finalPdf.addPage(size);
+      const navy=rgb(.07,.11,.23), violet=rgb(.43,.33,.78), muted=rgb(.42,.45,.53);
+      cover.drawRectangle({x:0,y:0,width:size[0],height:size[1],color:rgb(.98,.98,1)});
+      cover.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
+      cover.drawRectangle({x:0,y:0,width:15,height:size[1],color:violet});
+      cover.drawText('DOCUMIND AI',{x:58,y:760,size:15,font:bold,color:violet});
+      cover.drawText('INTELLIGENT DOCUMENT STUDIO',{x:58,y:742,size:8,font,color:muted});
+      cover.drawRectangle({x:58,y:650,width:78,height:4,color:violet});
+      const words=(title||'Untitled document').split(/\s+/);let lines=[],line='';
+      for(const word of words){const test=line?line+' '+word:word;if(bold.widthOfTextAtSize(test,29)>455&&line){lines.push(line);line=word;}else line=test;}
+      if(line)lines.push(line);let ty=600;lines.slice(0,4).forEach(t=>{cover.drawText(t,{x:58,y:ty,size:29,font:bold,color:navy});ty-=39;});
+      cover.drawText(kind.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:violet});
+      cover.drawText('PROFESSIONAL DOCUMENT',{x:58,y:ty-29,size:9,font,color:muted});
+      cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
+      [['PREPARED BY',preparedBy||'Not specified'],['ORGANISATION',organisation||'Not specified'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
+      cover.drawText('Create. Edit. Format. Download.',{x:58,y:55,size:9,font,color:muted});
+      if(attachments.length){const reg=finalPdf.addPage(size);reg.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});reg.drawText('ATTACHMENT REGISTER',{x:58,y:770,size:18,font:bold,color:navy});reg.drawText('Supporting files supplied with this document',{x:58,y:748,size:9,font,color:muted});
+        attachments.forEach((file,i)=>{const ext=file.name.split('.').pop().toLowerCase(),yy=700-i*48;reg.drawText((i+1)+'. '+file.name.slice(0,75),{x:65,y:yy,size:10,font:bold,color:navy});const desc=ext==='pdf'?'PDF pages appended':(['png','jpg','jpeg'].includes(ext)?'Image page appended':'Original Word file retained separately');reg.drawText(desc,{x:78,y:yy-16,size:8,font,color:muted});});
+        reg.drawText('Word files remain in their original format and are not converted into PDF pages.',{x:58,y:45,size:8,font,color:muted});}
+      const mainDoc=await PDFDocument.load(mainBytes);(await finalPdf.copyPages(mainDoc,mainDoc.getPageIndices())).forEach(pg=>finalPdf.addPage(pg));
+      for(const file of attachments){const name=file.name.toLowerCase(),bytes=await file.arrayBuffer();
+        if(name.endsWith('.pdf')){const ap=await PDFDocument.load(bytes);(await finalPdf.copyPages(ap,ap.getPageIndices())).forEach(pg=>finalPdf.addPage(pg));}
+        else if(/\.(png|jpg|jpeg)$/.test(name)){const img=name.endsWith('.png')?await finalPdf.embedPng(bytes):await finalPdf.embedJpg(bytes),pg=finalPdf.addPage(size);const scale=Math.min((size[0]-80)/img.width,(size[1]-100)/img.height),w=img.width*scale,h=img.height*scale;pg.drawText(file.name.slice(0,90),{x:40,y:size[1]-38,size:9,font,color:navy});pg.drawImage(img,{x:(size[0]-w)/2,y:(size[1]-h)/2,width:w,height:h});}}
+      const blob=new Blob([await finalPdf.save()],{type:'application/pdf'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=safeFileName()+'.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+      setNotice('PDF created with a professional cover, attachment register, and appended PDF/image files. Word files remain downloadable in their original format.');
+    }catch(error){console.error(error);setNotice('PDF export could not process an attachment. Check that PDF files are not password-protected and try again.');}
   }
 
   async function exportWord() {
@@ -427,6 +458,17 @@ function App() {
           <label htmlFor="doc-title">Document title</label>
           <input id="doc-title" className="title-input" value={title} onChange={e=>{setTitle(e.target.value);setSaved(false);}} placeholder="Enter document title"/>
           <div className="editor-toolbar"><span><FileText size={16}/> {kind}</span><span className="editor-status">{saved ? 'Saved on this device' : 'Unsaved changes'}</span></div>
+          <div className="cover-details">
+            <div><label htmlFor="prepared-by">Prepared by (cover page)</label><input id="prepared-by" value={preparedBy} onChange={e=>setPreparedBy(e.target.value)} placeholder="Name and position"/></div>
+            <div><label htmlFor="organisation-name">Organisation (cover page)</label><input id="organisation-name" value={organisation} onChange={e=>setOrganisation(e.target.value)} placeholder="Organisation or institution"/></div>
+          </div>
+          <div className="attachment-panel">
+            <div className="attachment-heading"><span><Paperclip size={17}/> Supporting attachments</span><small>PDF, Word and image files</small></div>
+            <label className="attachment-picker" htmlFor="attachment-upload"><FilePlus2 size={17}/> Add attachment files</label>
+            <input id="attachment-upload" className="attachment-input" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onChange={e=>{const incoming=Array.from(e.target.files||[]);setAttachments(old=>[...old,...incoming].filter((file,index,all)=>all.findIndex(x=>x.name===file.name&&x.size===file.size)===index));e.target.value='';}}/>
+            {attachments.length>0 && <div className="attachment-list">{attachments.map((file,index)=><div className="attachment-row" key={file.name+'-'+file.size}><span><FileText size={15}/>{file.name}<small>{(file.size/1024).toFixed(0)} KB</small></span><button type="button" onClick={()=>setAttachments(old=>old.filter((_,i)=>i!==index))} aria-label={'Remove '+file.name}><X size={15}/></button><button type="button" className="attachment-download" onClick={()=>{const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();URL.revokeObjectURL(url);}}>Download original</button></div>)}</div>}
+            <p>PDFs and JPG/PNG images are appended to the exported PDF. Word files are listed in the register and can be downloaded in their original format.</p>
+          </div>
           <textarea className="document-editor" aria-label="Document editor" value={documentText} onChange={e=>{setDocumentText(e.target.value);setSaved(false);}} spellCheck="true"/>
           <div className="editor-actions">
             <button type="button" className="primary-btn" onClick={saveDraft}><Save size={16}/> Save draft</button>
