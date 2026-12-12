@@ -32,3 +32,15 @@
 .nav-button:hover{color:var(--purple)}
 @media(max-width:680px){.workspace-section{padding-top:15px;padding-bottom:55px}.editor-card{padding:14px}.document-editor{min-height:390px;padding:12px}.editor-actions{flex-direction:column}.editor-actions>*{width:100%}.nav-button{text-align:left;font-size:12px}}
 @media print{.topbar,footer,.hero,.create-section,.categories-section,.features-section,.steps-section,.editor-actions,.editor-toolbar,.workspace-section .section-heading,.storage-note{display:none!important}.workspace-section{display:block!important;padding:0!important}.editor-card{border:0;box-shadow:none;padding:0;max-width:none}.title-input{border:0;padding:0;font-size:22px}.editor-card>label{display:none}.document-editor{border:0;min-height:0;resize:none;padding:12px 0;font-size:11pt;overflow:visible;white-space:pre-wrap}.notice{display:none}}
+
+.library-section{padding-top:10px;padding-bottom:75px;scroll-margin-top:20px}
+.library-card{max-width:900px;margin:auto;border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden}
+.empty-library{padding:22px;color:#8990a3;font-size:12px;text-align:center}
+.library-item{display:flex;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid #eff0f5}
+.library-item:last-child{border-bottom:0}
+.library-file-icon{width:39px;height:39px;flex:none;border-radius:10px;background:#f2efff;color:#755ce0;display:grid;place-items:center}
+.library-item-copy{min-width:0;flex:1}
+.library-item-copy b{display:block;font-size:12px;color:#283250;overflow-wrap:anywhere}
+.library-item-copy small{display:block;font-size:10px;color:#8990a3;margin-top:4px}
+.delete-draft{border:0;background:transparent;color:#a14f61;font-size:11px;font-weight:700;padding:10px;cursor:pointer}
+@media(max-width:680px){.library-item{gap:8px;padding:12px 10px;flex-wrap:wrap}.library-item-copy{min-width:calc(100% - 55px)}}
