@@ -193,71 +193,111 @@ function App() {
 
   function exportPdf() {
     if (!documentText.trim()) return;
-    const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-    const margin = 20;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const margin = 22;
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
     const contentWidth = pageWidth - margin * 2;
-    let y = 25;
-    let page = 1;
+    const footerY = pageHeight - 16;
+    let y = 20;
+    const headingNames = new Set(Object.values(sectionMap).flat().map(item => item.toLowerCase()));
     const addPage = () => {
       pdf.addPage();
-      page += 1;
-      y = 25;
-      drawPageHeader();
+      y = 27;
+      drawRunningHeader();
     };
-    const drawPageHeader = () => {
-      pdf.setDrawColor(225, 226, 237);
-      pdf.line(margin, 15, pageWidth - margin, 15);
+    const drawRunningHeader = () => {
+      pdf.setFillColor(31, 41, 71);
+      pdf.rect(0, 0, pageWidth, 3, 'F');
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(8);
-      pdf.setTextColor(105, 94, 170);
-      pdf.text('DOCUMIND AI  |  DOCUMENT STUDIO', margin, 11);
+      pdf.setTextColor(91, 70, 177);
+      pdf.text('DOCUMIND AI', margin, 13);
+      pdf.setFont('helvetica', 'normal');
+      pdf.setTextColor(125, 130, 148);
+      pdf.text((kind || 'DOCUMENT').toUpperCase(), pageWidth - margin, 13, { align: 'right' });
+      pdf.setDrawColor(226, 228, 237);
+      pdf.setLineWidth(0.25);
+      pdf.line(margin, 17, pageWidth - margin, 17);
     };
     const drawFooter = () => {
       const total = pdf.internal.getNumberOfPages();
       for (let i = 1; i <= total; i += 1) {
         pdf.setPage(i);
-        pdf.setDrawColor(225, 226, 237);
-        pdf.line(margin, pageHeight - 14, pageWidth - margin, pageHeight - 14);
+        pdf.setDrawColor(226, 228, 237);
+        pdf.setLineWidth(0.25);
+        pdf.line(margin, footerY, pageWidth - margin, footerY);
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(8);
         pdf.setTextColor(125, 130, 148);
-        pdf.text('Created with DOCUMIND AI', margin, pageHeight - 8);
-        pdf.text('Page ' + i + ' of ' + total, pageWidth - margin, pageHeight - 8, { align: 'right' });
+        pdf.text('Prepared with DOCUMIND AI', margin, pageHeight - 9);
+        pdf.text('Page ' + i + ' of ' + total, pageWidth - margin, pageHeight - 9, { align: 'right' });
       }
     };
-    drawPageHeader();
+
+    // Professional document title block
+    drawRunningHeader();
+    y = 43;
+    pdf.setFillColor(246, 244, 253);
+    pdf.roundedRect(margin, y - 8, contentWidth, 42, 2, 2, 'F');
     pdf.setFont('helvetica', 'bold');
-    pdf.setFontSize(18);
+    pdf.setFontSize(8);
+    pdf.setTextColor(103, 82, 184);
+    pdf.text((kind || 'DOCUMENT').toUpperCase(), margin + 7, y + 1);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(20);
     pdf.setTextColor(30, 39, 67);
-    const titleLines = pdf.splitTextToSize(title || 'Untitled document', contentWidth);
-    titleLines.forEach(line => { if (y > pageHeight - 25) addPage(); pdf.text(line, margin, y); y += 9; });
-    y += 4;
-    pdf.setDrawColor(125, 100, 220);
-    pdf.setLineWidth(0.7);
-    pdf.line(margin, y, margin + 28, y);
-    y += 9;
-    const paragraphs = documentText.split('\n');
+    const titleLines = pdf.splitTextToSize(title || 'Untitled document', contentWidth - 14);
+    let titleY = y + 12;
+    titleLines.forEach(line => {
+      pdf.text(line, margin + 7, titleY);
+      titleY += 8;
+    });
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(8);
+    pdf.setTextColor(110, 116, 133);
+    pdf.text('Generated ' + new Date().toLocaleDateString(), margin + 7, y + 27);
+    y = Math.max(y + 45, titleY + 8);
+
+    const paragraphs = documentText.split(/\r?\n/);
     paragraphs.forEach((paragraph) => {
       const line = paragraph.trim();
       if (!line) { y += 3; return; }
-      const isHeading = line.length < 85 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
+      const upperHeading = line.length < 90 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
+      const titleCaseHeading = line.length < 75 && headingNames.has(line.toLowerCase());
+      const isHeading = upperHeading || titleCaseHeading;
+      const isBullet = /^([•*-]|\d+[.)])\s+/.test(line);
+      const bodyText = isBullet ? line.replace(/^([•*-]|\d+[.)])\s+/, '') : line;
+      const textWidth = isBullet ? contentWidth - 7 : contentWidth;
       pdf.setFont('helvetica', isHeading ? 'bold' : 'normal');
-      pdf.setFontSize(isHeading ? 11.5 : 10.5);
-      pdf.setTextColor(isHeading ? 78 : 48, isHeading ? 61 : 57, isHeading ? 145 : 78);
-      const wrapped = pdf.splitTextToSize(line, contentWidth);
-      if (isHeading) y += 3;
-      wrapped.forEach(wrappedLine => {
-        if (y > pageHeight - 22) addPage();
-        pdf.text(wrappedLine, margin, y);
-        y += isHeading ? 6.5 : 5.3;
-      });
-      y += isHeading ? 2 : 1;
+      pdf.setFontSize(isHeading ? 11 : 10.2);
+      const wrapped = pdf.splitTextToSize(bodyText, textWidth);
+      const blockHeight = wrapped.length * (isHeading ? 6.4 : 5.2) + (isHeading ? 7 : 4);
+      if (y + blockHeight > footerY - 5) addPage();
+      if (isHeading) {
+        y += 3;
+        pdf.setFillColor(239, 236, 250);
+        pdf.roundedRect(margin, y - 4.2, 2, 6, 0.7, 0.7, 'F');
+        pdf.setTextColor(76, 61, 145);
+        wrapped.forEach((part, index) => {
+          pdf.text(part, margin + 5, y + index * 6.4);
+        });
+        y += wrapped.length * 6.4 + 3;
+      } else {
+        pdf.setTextColor(53, 60, 76);
+        if (isBullet) {
+          pdf.setFillColor(105, 85, 190);
+          pdf.circle(margin + 1.2, y - 1.2, 0.65, 'F');
+        }
+        wrapped.forEach((part, index) => {
+          pdf.text(part, margin + (isBullet ? 5 : 0), y + index * 5.2);
+        });
+        y += wrapped.length * 5.2 + 4;
+      }
     });
     drawFooter();
     pdf.save(safeFileName() + '.pdf');
-    setNotice('Professionally formatted PDF downloaded.');
+    setNotice('Professional PDF downloaded with styled headings, spacing and page numbers.');
   }
 
   async function exportWord() {
