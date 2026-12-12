@@ -135,6 +135,7 @@ function App() {
   const [saved, setSaved] = useState(false);
   const [savedDrafts, setSavedDrafts] = useState([]);
   const [attachments, setAttachments] = useState([]);
+  const [coverLogo, setCoverLogo] = useState(null);
   const [preparedBy, setPreparedBy] = useState('');
   const [organisation, setOrganisation] = useState('');
   useEffect(() => {
@@ -310,6 +311,12 @@ function App() {
       cover.drawRectangle({x:0,y:0,width:size[0],height:size[1],color:rgb(.98,.98,1)});
       cover.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
       cover.drawRectangle({x:0,y:0,width:15,height:size[1],color:violet});
+      if(coverLogo){
+        const logoBytes=await coverLogo.arrayBuffer();
+        const logoImage=coverLogo.type==='image/png'?await finalPdf.embedPng(logoBytes):await finalPdf.embedJpg(logoBytes);
+        const logoScale=Math.min(105/logoImage.width,65/logoImage.height);
+        cover.drawImage(logoImage,{x:size[0]-58-(logoImage.width*logoScale),y:727,width:logoImage.width*logoScale,height:logoImage.height*logoScale});
+      }
       cover.drawText('DOCUMIND AI',{x:58,y:760,size:15,font:bold,color:violet});
       cover.drawText('INTELLIGENT DOCUMENT STUDIO',{x:58,y:742,size:8,font,color:muted});
       cover.drawRectangle({x:58,y:650,width:78,height:4,color:violet});
@@ -458,6 +465,12 @@ function App() {
           <label htmlFor="doc-title">Document title</label>
           <input id="doc-title" className="title-input" value={title} onChange={e=>{setTitle(e.target.value);setSaved(false);}} placeholder="Enter document title"/>
           <div className="editor-toolbar"><span><FileText size={16}/> {kind}</span><span className="editor-status">{saved ? 'Saved on this device' : 'Unsaved changes'}</span></div>
+          <div className="cover-logo-panel">
+            <div><b>Cover logo</b><small>Upload your organisation logo (PNG or JPG) to display it on the PDF cover.</small></div>
+            <label className="attachment-picker" htmlFor="cover-logo-upload"><FilePlus2 size={16}/> {coverLogo?'Change logo':'Upload cover logo'}</label>
+            <input id="cover-logo-upload" className="attachment-input" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" onChange={e=>{const file=e.target.files?.[0];if(file)setCoverLogo(file);e.target.value='';}}/>
+            {coverLogo && <div className="cover-logo-selected"><img src={URL.createObjectURL(coverLogo)} alt="Selected cover logo"/><span>{coverLogo.name}</span><button type="button" onClick={()=>setCoverLogo(null)}>Remove</button></div>}
+          </div>
           <div className="cover-details">
             <div><label htmlFor="prepared-by">Prepared by (cover page)</label><input id="prepared-by" value={preparedBy} onChange={e=>setPreparedBy(e.target.value)} placeholder="Name and position"/></div>
             <div><label htmlFor="organisation-name">Organisation (cover page)</label><input id="organisation-name" value={organisation} onChange={e=>setOrganisation(e.target.value)} placeholder="Organisation or institution"/></div>
