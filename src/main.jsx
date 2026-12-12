@@ -97,7 +97,7 @@ function App() {
   }
 
   function safeFileName() {
-    return (title || 'documind-document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\\s+/g, '-') || 'documind-document';
+    return (title || 'documind-document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\s+/g, '-') || 'documind-document';
   }
 
   function exportPdf() {
@@ -127,7 +127,7 @@ function App() {
   async function exportWord() {
     if (!documentText.trim()) return;
     try {
-      const paragraphs = documentText.split('\\n').map(line =>
+      const paragraphs = documentText.split('\n').map(line =>
         new Paragraph({
           children: [new TextRun({ text: line || ' ', bold: /^[A-Z0-9][A-Z0-9 &-]{2,}$/.test(line) })],
           spacing: { after: 120 }
