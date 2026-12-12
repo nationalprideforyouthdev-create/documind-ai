@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
 import { jsPDF } from 'jspdf';
 import { createRoot } from 'react-dom/client';
@@ -35,6 +35,10 @@ function App() {
   const [documentText, setDocumentText] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [savedDrafts, setSavedDrafts] = useState([]);
+  useEffect(() => {
+    try { setSavedDrafts(JSON.parse(localStorage.getItem('documind-drafts') || '[]')); } catch { setSavedDrafts([]); }
+  }, []);
 
   function chooseCategory(name) {
     setKind(name);
@@ -75,6 +79,7 @@ function App() {
       const existing = JSON.parse(localStorage.getItem('documind-drafts') || '[]');
       const next = [item, ...existing.filter(d => d.title !== item.title)].slice(0, 20);
       localStorage.setItem('documind-drafts', JSON.stringify(next));
+      setSavedDrafts(next);
       setSaved(true);
       setNotice('Draft saved on this device.');
     } catch {
@@ -157,11 +162,11 @@ function App() {
     }
   }
 
-  function openSavedDraft() {
+  function openSavedDraft(item) {
     try {
       const existing = JSON.parse(localStorage.getItem('documind-drafts') || '[]');
       if (!existing.length) { setNotice('No saved drafts were found on this device yet.'); return; }
-      const latest = existing[0];
+      const latest = item || existing[0];
       setTitle(latest.title);
       setKind(latest.kind);
       setDocumentText(latest.content);
@@ -173,12 +178,20 @@ function App() {
     }
   }
 
+
+  function deleteSavedDraft(savedAt) {
+    const next = savedDrafts.filter(item => item.savedAt !== savedAt);
+    localStorage.setItem('documind-drafts', JSON.stringify(next));
+    setSavedDrafts(next);
+    setNotice('Saved draft deleted from this device.');
+  }
+
   return <div className="app">
     <header className="topbar">
       <a className="brand" href="#home" aria-label="DOCUMIND AI home"><span className="brand-mark"><FileText size={25}/></span><span><b>DOCUMIND <em>AI</em></b><small>INTELLIGENT DOCUMENT STUDIO</small></span></a>
       <button className="menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
       <nav className={mobileOpen ? 'nav open' : 'nav'}>
-        <a href="#home" onClick={() => setMobileOpen(false)}>Home</a><a href="#features" onClick={() => setMobileOpen(false)}>Features</a><a href="#templates" onClick={() => setMobileOpen(false)}>Templates</a><a href="#workspace" onClick={() => setMobileOpen(false)}>Editor</a>
+        <a href="#home" onClick={() => setMobileOpen(false)}>Home</a><a href="#features" onClick={() => setMobileOpen(false)}>Features</a><a href="#templates" onClick={() => setMobileOpen(false)}>Templates</a><a href="#workspace" onClick={() => setMobileOpen(false)}>Editor</a><a href="#library" onClick={() => setMobileOpen(false)}>My drafts</a>
         <button className="login-link nav-button" onClick={() => {setMobileOpen(false);setNotice('User accounts will be added in a later step.');}}>Log in</button>
         <a className="signup" href="#create" onClick={() => setMobileOpen(false)}>Create a document <ArrowRight size={16}/></a>
       </nav>
@@ -228,12 +241,26 @@ function App() {
             <button type="button" className="secondary-btn" onClick={exportPdf}><Download size={16}/> Download PDF</button>
             <button type="button" className="secondary-btn" onClick={exportWord}><FileText size={16}/> Download Word</button>
             <button type="button" className="secondary-btn" onClick={()=>window.print()}><Printer size={16}/> Print</button>
-            <button type="button" className="secondary-btn" onClick={openSavedDraft}><RotateCcw size={16}/> Open latest saved</button>
+            <button type="button" className="secondary-btn" onClick={() => openSavedDraft()}><RotateCcw size={16}/> Open latest saved</button>
           </div>
           <p className="storage-note">Drafts are saved only in this browser on this device. PDF and Word exports are generated in this app.</p>
           {notice && <p className="notice" role="status">{notice}</p>}
         </div>
       </section>}
+
+
+      <section className="library-section section-wrap" id="library">
+        <div className="section-heading left"><div className="eyebrow purple">YOUR DOCUMENTS</div><h2>Saved drafts library.</h2><p>Open or remove documents saved in this browser on this device.</p></div>
+        <div className="library-card">
+          {savedDrafts.length === 0 ? <p className="empty-library">No saved drafts yet. Create a document and select Save draft to see it here.</p> :
+            savedDrafts.map(item => <div className="library-item" key={item.savedAt}>
+              <div className="library-file-icon"><FileText size={20}/></div>
+              <div className="library-item-copy"><b>{item.title || 'Untitled document'}</b><small>{item.kind} · {new Date(item.savedAt).toLocaleString()}</small></div>
+              <button className="secondary-btn" onClick={() => openSavedDraft(item)} type="button">Open</button>
+              <button className="delete-draft" onClick={() => deleteSavedDraft(item.savedAt)} type="button">Delete</button>
+            </div>)}
+        </div>
+      </section>
 
       <section className="categories-section section-wrap" id="templates">
         <div className="section-heading left"><div className="eyebrow purple">ONE STUDIO, MANY POSSIBILITIES</div><h2>Documents for every goal.</h2><p>Choose a category to start with a focused document structure.</p></div>
