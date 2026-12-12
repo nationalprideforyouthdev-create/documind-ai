@@ -19,6 +19,8 @@ function App() {
   const [kind, setKind] = useState('Reports');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const [generatedPrompt, setGeneratedPrompt] = useState('');
+  const [documentText, setDocumentText] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   function chooseCategory(name) {
@@ -28,9 +30,23 @@ function App() {
   function startDraft(e) {
     e.preventDefault();
     if (!prompt.trim()) { setNotice('Please describe the document you want to create.'); return; }
-    setBusy(true);
-    setNotice('Your brief is ready. AI generation will be connected in the next development stage.');
-    setBusy(false);
+    const prepared = [
+      'Act as an expert professional document writer. Create a complete, detailed and well-structured ' + kind.toLowerCase() + '.',
+      '', 'DOCUMENT BRIEF:', prompt.trim(), '', 'REQUIREMENTS:',
+      '- Use clear, professional language and a logical structure.',
+      '- Include an appropriate title, introduction and relevant headings.',
+      '- Make the content practical, specific and ready for review.',
+      '- Use tables for budgets, work plans, timelines or structured information where appropriate.',
+      '- Do not invent facts, names, figures or dates. Mark missing information as [Information required].',
+      '- Include a conclusion and recommendations where appropriate.',
+      '- Return the complete document only, with clean formatting that can be copied into a document editor.'
+    ].join('\n');
+    setGeneratedPrompt(prepared);
+    setNotice('Your ChatGPT prompt is ready. Copy it, open ChatGPT Free, and paste it into a new chat.');
+  }
+  async function copyText(value, label) {
+    try { await navigator.clipboard.writeText(value); setNotice(label + ' copied. You can now paste it into the next step.'); }
+    catch { setNotice('Copy is unavailable in this browser. Select the text and copy it manually.'); }
   }
 
   return <div className="app">
@@ -71,6 +87,14 @@ function App() {
           <textarea id="prompt" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Example: Write a detailed project proposal for a youth skills development programme, including objectives, activities, budget and monitoring plan..." rows="5"/>
           <div className="prompt-bottom"><span>{prompt.length} characters</span><button className="primary-btn" type="submit" disabled={busy}><Sparkles size={17}/>{busy ? 'Preparing...' : 'Generate document'} <ArrowRight size={16}/></button></div>
           {notice && <p className="notice" role="status">{notice}</p>}
+          {generatedPrompt && <div className="ai-workflow">
+            <div className="workflow-title"><b>1. Your ChatGPT prompt is ready</b><small>Copy the prompt below, then open ChatGPT Free.</small></div>
+            <textarea className="generated-prompt" readOnly value={generatedPrompt} rows="9"/>
+            <div className="workflow-actions"><button type="button" className="primary-btn" onClick={()=>copyText(generatedPrompt,'Prompt')}><ClipboardList size={16}/> Copy prompt</button><a className="chatgpt-btn" href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT Free <ArrowRight size={16}/></a></div>
+            <div className="workflow-title response-title"><b>2. Paste your generated document here</b><small>After ChatGPT writes your document, copy its response and paste it below.</small></div>
+            <textarea value={documentText} onChange={e=>setDocumentText(e.target.value)} placeholder="Paste your completed document here..." rows="10"/>
+            <div className="workflow-actions"><button type="button" className="primary-btn" disabled={!documentText.trim()} onClick={()=>copyText(documentText,'Document')}><ClipboardList size={16}/> Copy document text</button><span className="word-count">{documentText.trim() ? documentText.trim().split(/\s+/).length : 0} words</span></div>
+          </div>}
         </form>
         <p className="helper-note">You will be able to review and edit your document before downloading it.</p>
       </section>
