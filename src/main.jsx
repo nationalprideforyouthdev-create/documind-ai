@@ -27,6 +27,103 @@ const sectionMap = {
   'Forms & policies': ['Purpose', 'Scope', 'Definitions', 'Policy Statement or Form Instructions', 'Roles and Responsibilities', 'Procedures', 'Records and Compliance', 'Review and Approval']
 };
 
+
+function buildProfessionalDraft(kind, brief, title) {
+  const blocks = {
+    Reports: [
+      "This report documents work relating to the stated brief and supports accountability, learning and decision-making. Reporting period: [start date] to [end date].",
+      "Explain the context, needs addressed, location, intended participants and relevant stakeholders. Use verified background information and identify the source of important facts.",
+      "State the approved objectives and link each one to a measurable indicator, baseline, target and timeframe.",
+      "For every activity, record what was delivered, when and where it took place, who participated and the evidence available. Insert verified achievements only; do not estimate results.",
+      "Describe implementation constraints, their effect on delivery, the response taken and lessons learned. Identify unresolved issues and actions required.",
+      "Present the approved budget, funds received, actual expenditure and balance. Reconcile totals with the financial records and attach supporting schedules.",
+      "Prioritise practical improvements, assign each action to a responsible person and set a completion date. Recommendations should respond directly to the findings.",
+      "Summarise overall progress against objectives and explain what remains outstanding. Confirm that all figures, dates and claims have been checked before approval."
+    ],
+    "Business plans": [
+      "This plan describes the business opportunity, operating model and financial requirements. It is intended to guide implementation and support decisions by owners, managers and potential partners.",
+      "Business name: [name]. Location: [location]. Ownership and registration: [details]. Describe the purpose of the business and the customer need it intends to meet.",
+      "List each product or service, its features, quality standard, selling price and customer benefit. Identify equipment, skills, licences and suppliers required.",
+      "Define target customers and geographic coverage. Research customer demand, competitors, prices, seasonality and barriers to entry. Support conclusions with local market evidence.",
+      "Explain pricing, promotion, sales channels, customer care and monthly sales targets. Describe how customer feedback will be collected and used.",
+      "Set out premises, procurement, production or service delivery, stock control, quality assurance, operating hours and record-keeping procedures.",
+      "Identify management roles, staffing needs, reporting lines and required skills. Explain who is responsible for finance, operations, sales and compliance.",
+      "Complete start-up costs, working capital, pricing, sales forecasts, operating expenses and cash-flow projections using current quotations and realistic assumptions. Currency: ZMW.",
+      "Assess market, financial, operational, supply and compliance risks. For each risk, state its likelihood, impact, mitigation and responsible person."
+    ],
+    "Work plans": [
+      "This work plan converts the stated priority into coordinated activities, responsibilities, resources and timelines. Implementation period: [dates]. Lead organisation/unit: [name].",
+      "Describe the need, operating context, target location and alignment with the organisation's mandate and strategic priorities.",
+      "State the overall goal and specific measurable objectives. Each objective should have a baseline, target, indicator and timeframe.",
+      "Define the expected outputs and outcomes. Specify how each result will be verified through registers, reports, monitoring records or other evidence.",
+      "Use an implementation matrix showing activity, timing, responsible person, required resources, deliverable and status. Sequence tasks realistically and include dependencies.",
+      "Name the lead officer and supporting team for each activity. Clarify who coordinates, approves expenditure, verifies completion and reports progress.",
+      "List staff, equipment, materials, venues, transport, communications and operating funds. Distinguish resources already available from those requiring procurement.",
+      "Review progress against indicators and milestones at agreed intervals. Record variances, corrective actions, responsible persons and deadlines.",
+      "Summarise costs by activity and budget line, funding source and in-kind contribution. Reconcile the summary with the detailed budget."
+    ],
+    "Budgets & BOQs": [
+      "This budget and bill of quantities provides a cost framework for the activities in the brief. Currency: Zambian kwacha (ZMW), unless otherwise stated.",
+      "State the scope, implementation period, location, price date, specifications, tax treatment and assumptions. Explain whether delivery, installation and transport are included.",
+      "For every item show description/specification, unit, quantity, unit rate and line total. Calculate line total as quantity multiplied by unit rate. Add subtotals by category.",
+      "Show staffing and operational costs by role or item, number of units, rate, duration and total. Separate salaries, allowances, transport, utilities and other running costs.",
+      "Set out procurement milestones, quotation requirements, order dates, delivery checks, payment approvals and responsible officers.",
+      "Reconcile all subtotals to the grand total. Separate confirmed funding, pending funding and organisational contributions. Attach current quotations and approval records."
+    ],
+    Proposals: [
+      "This proposal presents the need, proposed response, expected results, implementation arrangements and resources required for the initiative described in the brief.",
+      "Describe the specific problem, who is affected, where it occurs and why action is needed. Support the statement with reliable local data, consultation or documented evidence.",
+      "Explain why the proposed response is appropriate, how it addresses the identified need and how it complements existing services or initiatives.",
+      "State the overall goal and measurable objectives. Link each objective to indicators, baselines, targets and a realistic timeframe.",
+      "Define beneficiary groups, location, estimated numbers and selection criteria. Explain how inclusion, accessibility and participant consultation will be addressed.",
+      "Describe preparation, mobilisation, delivery, follow-up and reporting. Identify methods, locations, partners, staffing and safeguards.",
+      "Distinguish outputs from outcomes. Set measurable targets and identify the source and frequency of data collection for each result.",
+      "Explain monitoring responsibilities, reporting intervals, verification methods and how evaluation findings will inform improvements.",
+      "Describe local ownership, skills transfer, partnerships, maintenance and how recurrent costs or activities can continue after project funding.",
+      "Provide an itemised budget linked to activities and results. Justify quantities and rates, identify funding contributions and attach a detailed budget."
+    ],
+    Letters: [
+      "To: [Recipient name and title]\nOrganisation: [Organisation]\nAddress: [Postal or physical address]\nDate: [Day Month Year]",
+      "Subject: [Clear subject of the letter]",
+      "Dear [Title and surname / Sir or Madam],",
+      "I am writing on behalf of [name/organisation] regarding [matter]. The purpose of this letter is to [state the purpose clearly].",
+      "Set out the relevant background, facts and request in a logical order. Include accurate dates, reference numbers and supporting information where necessary. Keep the tone respectful and concise.",
+      "We would appreciate your consideration and guidance on the next steps. Kindly direct your response to [contact person and contact details] by [date, if applicable].",
+      "Yours faithfully,\n[Full name]\n[Position]\n[Organisation]\n[Telephone / Email]"
+    ],
+    "Training manuals": [
+      "This manual provides a structured guide for training on the subject in the brief. It is intended for [participant group] and should be adapted to learners' experience, language and local context.",
+      "By the end of the training, participants should be able to explain key concepts, demonstrate relevant skills and apply the learning in practical situations. Add measurable learning outcomes.",
+      "Describe participant profile, entry requirements, class size and any accessibility or prior-learning considerations.",
+      "Module 1: Introduction and key concepts. Module 2: Methods, procedures and demonstrations. Module 3: Practical application and problem-solving. Add subject-specific explanations, examples and technical content.",
+      "Prepare the venue and materials, introduce objectives, present content in manageable sessions, demonstrate procedures, encourage questions and check understanding.",
+      "Use discussions, case studies, demonstrations, role-play and individual or group exercises. Give clear instructions, time limits and feedback criteria.",
+      "Assess learning through pre/post questions, practical observation, exercises and participant feedback. Record attendance, completion and areas requiring further support.",
+      "List current references, technical standards, legislation and learning materials used. Verify each source before the manual is issued."
+    ],
+    "Forms & policies": [
+      "This document establishes the purpose and intended use of the policy or form. It is designed to support consistent practice, accountability and reliable record keeping within [organisation].",
+      "State the departments, staff, volunteers, members or other groups covered. Identify exclusions and explain how this document relates to existing organisational rules.",
+      "Define key terms in plain language. Include only definitions needed to interpret and apply the document consistently.",
+      "State the organisation's approved position and the standards expected of everyone covered. Requirements should be clear, fair and practical.",
+      "Define oversight, implementation, supervision, reporting and individual responsibilities. Match roles to the organisation's actual structure.",
+      "Set out the procedure in numbered steps, including who initiates, reviews, authorises, records and follows up each action. Include escalation routes for exceptions.",
+      "Specify required records, responsible custodian, storage arrangements, access restrictions, confidentiality and retention period.",
+      "Prepared by: [name]. Reviewed by: [name]. Approved by: [authorised body]. Effective date: [date]. Review date: [date]. Version: [number]."
+    ]
+  };
+  const headings = sectionMap[kind] || sectionMap.Reports;
+  const paragraphs = blocks[kind] || blocks.Reports;
+  const out = [title.toUpperCase(), kind.toUpperCase(), '', 'DOCUMENT PURPOSE',
+    'This is a detailed professional working draft prepared from the instructions supplied. Review it for accuracy, completeness and suitability before formal use.',
+    '', 'DOCUMENT BRIEF', brief, ''];
+  headings.forEach((heading, i) => { out.push(heading.toUpperCase()); out.push(paragraphs[i] || 'Add verified details relevant to this section.'); out.push(''); });
+  out.push('FINAL REVIEW AND APPROVAL');
+  out.push('Before issue, replace all square-bracketed fields, verify all names, dates, figures, legal references and factual claims, attach required supporting schedules, and obtain approval from the authorised person.');
+  out.push('', 'PREPARED BY: [Full name / Organisation]', 'POSITION: [Position / Title]', 'DATE: [Insert date]', 'APPROVED BY: [Name and authorised position]', 'SIGNATURE: ______________________________', 'DATE OF APPROVAL: ________________________');
+  return out.join('\n');
+}
+
 function App() {
   const [prompt, setPrompt] = useState('');
   const [kind, setKind] = useState('Reports');
@@ -53,22 +150,11 @@ function App() {
     }
     const heading = prompt.trim().split(/[.!?\n]/)[0].slice(0, 90);
     const docTitle = heading || kind + ' Draft';
-    const sections = sectionMap[kind] || sectionMap.Reports;
-    const draft = [
-      docTitle.toUpperCase(),
-      kind.toUpperCase(),
-      '',
-      'DOCUMENT BRIEF',
-      prompt.trim(),
-      '',
-      ...sections.flatMap((section, index) => [section.toUpperCase(), index === 0 ? '[Develop this section with the relevant details.]' : '[Add accurate information for this section. Replace this guidance with your content.]', '']),
-      'PREPARED BY: [Name / Organisation]',
-      'DATE: [Insert date]'
-    ].join('\n');
+    const draft = buildProfessionalDraft(kind, prompt.trim(), docTitle);
     setTitle(docTitle);
     setDocumentText(draft);
     setSaved(false);
-    setNotice('Your editable document structure is ready. Add your details in the editor below.');
+    setNotice('Your full professional working draft is ready. Review and replace bracketed fields before use.');
     setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
 
@@ -282,7 +368,7 @@ function App() {
       <section className="create-section section-wrap" id="create">
         <div className="section-heading"><div className="eyebrow purple">START CREATING</div><h2>What would you like to make?</h2><p>Choose a document type and describe what you need.</p></div>
         <form className="prompt-card" onSubmit={startDraft}>
-          <div className="prompt-head"><span className="sparkle-box"><Sparkles size={19}/></span><div><b>New document</b><small>Build an editable document structure</small></div><span className="draft-tag">NEW DRAFT</span></div>
+          <div className="prompt-head"><span className="sparkle-box"><Sparkles size={19}/></span><div><b>New document</b><small>Generate a complete professional working draft</small></div><span className="draft-tag">NEW DRAFT</span></div>
           <label htmlFor="document-type">Document type</label>
           <div className="select-wrap"><select id="document-type" value={kind} onChange={e=>setKind(e.target.value)}>{categories.map(c=><option key={c.name}>{c.name}</option>)}</select><ChevronDown size={17}/></div>
           <label htmlFor="prompt">Your instructions</label>
@@ -290,7 +376,7 @@ function App() {
           <div className="prompt-bottom"><span>{prompt.length} characters</span><button className="primary-btn" type="submit"><Sparkles size={17}/> Build document <ArrowRight size={16}/></button></div>
           {notice && <p className="notice" role="status">{notice}</p>}
         </form>
-        <p className="helper-note">This version builds an editable template structure. Live AI writing will be connected when an authorised AI service is available.</p>
+        <p className="helper-note">DOCUMIND currently uses an in-app drafting engine, not a connected live AI service. It creates detailed professional drafts from your brief; verify all facts and complete bracketed fields before use.</p>
       </section>
 
       {documentText && <section className="workspace-section section-wrap" id="workspace">
