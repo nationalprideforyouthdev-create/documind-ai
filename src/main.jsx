@@ -593,27 +593,28 @@ function App() {
       const mainBytes=pdf.output('arraybuffer'), finalPdf=await PDFDocument.create();
       const font=await finalPdf.embedFont(StandardFonts.Helvetica), bold=await finalPdf.embedFont(StandardFonts.HelveticaBold);
       const size=[595.28,841.89], cover=finalPdf.addPage(size);
-      const navy=rgb(.04,.30,.15), violet=rgb(.96,.77,.10), muted=rgb(.42,.45,.43);
-      cover.drawRectangle({x:0,y:0,width:size[0],height:size[1],color:rgb(.98,.98,1)});
-      cover.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
-      cover.drawRectangle({x:0,y:0,width:15,height:size[1],color:violet});
+      const green=rgb(.039,.361,.18), gold=rgb(.961,.773,.094), muted=rgb(.38,.41,.39);
+      cover.drawRectangle({x:0,y:0,width:size[0],height:size[1],color:rgb(1,1,1)});
+      cover.drawRectangle({x:32,y:78,width:size[0]-64,height:size[1]-156,color:green,borderColor:gold,borderWidth:2});
       if(coverLogo){
         const logoBytes=await coverLogo.arrayBuffer();
         const logoImage=coverLogo.type==='image/png'?await finalPdf.embedPng(logoBytes):await finalPdf.embedJpg(logoBytes);
-        const logoScale=Math.min(105/logoImage.width,65/logoImage.height);
-        cover.drawImage(logoImage,{x:size[0]-58-(logoImage.width*logoScale),y:727,width:logoImage.width*logoScale,height:logoImage.height*logoScale});
+        const logoScale=Math.min(78/logoImage.width,58/logoImage.height);
+        cover.drawImage(logoImage,{x:58,y:690,width:logoImage.width*logoScale,height:logoImage.height*logoScale});
+      } else {
+        cover.drawText('N',{x:270,y:700,size:44,font:bold,color:rgb(1,1,1)});
       }
-      cover.drawText('NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION',{x:58,y:760,size:12,font:bold,color:navy});
-      cover.drawText('NPYDF | NYDC 0008509 | CHIPATA, EASTERN PROVINCE, ZAMBIA',{x:58,y:742,size:7,font,color:muted});
-      cover.drawRectangle({x:58,y:650,width:78,height:4,color:violet});
-      const words=(title||'Untitled document').split(/\s+/);let lines=[],line='';
+      cover.drawText('NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION',{x:58,y:630,size:20,font:bold,color:rgb(1,1,1)});
+      cover.drawText((documentSubtype||kind||'DOCUMENT').toUpperCase(),{x:58,y:565,size:13,font,color:rgb(1,1,1)});
+      const words=(title||'Untitled document').split(/\\s+/);let lines=[],line='';
       for(const word of words){const test=line?line+' '+word:word;if(bold.widthOfTextAtSize(test,29)>455&&line){lines.push(line);line=word;}else line=test;}
-      if(line)lines.push(line);let ty=600;lines.slice(0,4).forEach(t=>{cover.drawText(t,{x:58,y:ty,size:29,font:bold,color:navy});ty-=39;});
-      cover.drawText(documentSubtype.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:navy});
-      cover.drawText('PROFESSIONAL DOCUMENT',{x:58,y:ty-29,size:9,font,color:muted});
-      cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
-      [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
-      cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:55,size:9,font,color:muted});
+      if(line)lines.push(line);let ty=510;lines.slice(0,4).forEach(t=>{cover.drawText(t,{x:58,y:ty,size:29,font:bold,color:rgb(1,1,1)});ty-=39;});
+      cover.drawText(period||'Period not specified',{x:58,y:ty-10,size:25,font:bold,color:rgb(1,1,1)});
+      cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:ty-53,size:11,font,color:rgb(1,1,1)});
+      cover.drawText('CHIPATA, EASTERN PROVINCE, ZAMBIA',{x:58,y:ty-82,size:9,font:bold,color:rgb(1,1,1)});
+      cover.drawLine({start:{x:58,y:ty-110},end:{x:537,y:ty-110},thickness:1,color:gold});
+      [['PREPARED BY',preparedBy||'To Be Confirmed'],['ORGANISATION',organisation||'NPYDF'],['HEAD OFFICE','Plot No. 5683/5 Off Kalindawalo Road, Kalongwezi Extension, Chipata']].forEach(([label,value],i)=>{const yy=ty-145-i*28;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:gold});cover.drawText(String(value).slice(0,90),{x:180,y:yy,size:9,font,color:rgb(1,1,1)});});
+      cover.drawText('NYDC Registration No. NYDC 0008509',{x:58,y:112,size:8,font,color:rgb(1,1,1)});
       const tocEntries = exportText.split(/\r?\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
       if(exportText.length>3500&&tocEntries.length>3){
         const toc=finalPdf.addPage(size);
