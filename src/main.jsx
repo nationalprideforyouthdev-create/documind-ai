@@ -182,26 +182,62 @@ function App() {
       setNotice('Please describe the document you want to create.');
       return;
     }
-    const heading = prompt.trim().split(/[.!?\n]/)[0].slice(0, 90);
+    const heading = prompt.trim().split(/[.!?\\n]/)[0].slice(0, 90);
     const docTitle = heading || documentSubtype + ' Draft';
     const brief = [
-      'DOCUMENT CATEGORY: '+kind,\n      'DOCUMENT TYPE: '+documentSubtype,
-      'PERIOD COVERED: '+(period||'Not specified'),
-      'PURPOSE AND INTENDED READERS: '+(purpose||'Not specified'),
-      'MAIN CONTENT: '+prompt.trim(),
-      'TABLES REQUIRED: '+(tablesNeeded||'Not specified'),
-      'BUDGET FIGURES: '+(budgetFigures||'Not specified; verify all arithmetic'),
-      'TARGETS AND COUNTING METHODS: '+(targets||'Not specified'),
-      'DATES, TIMELINES AND RESPONSIBLE PERSONS: '+(timelines||'Not specified'),
-      'PREPARED BY: '+(preparedBy||'Francis Banda, Executive Director and Chairperson'),
-      'REVIEWED BY: '+reviewedBy,
-      'APPROVED BY: '+approvedBy,
-      'SIGNATURE REQUIREMENTS: '+signatories,
-      'ANNEXES: '+(annexes||'Not specified')
+      'DOCUMENT CATEGORY: ' + kind,
+      'DOCUMENT TYPE: ' + documentSubtype,
+      'PERIOD COVERED: ' + (period || 'Not specified'),
+      'PURPOSE AND INTENDED READERS: ' + (purpose || 'Not specified'),
+      'MAIN CONTENT: ' + prompt.trim(),
+      'TABLES REQUIRED: ' + (tablesNeeded || 'Not specified'),
+      'BUDGET FIGURES: ' + (budgetFigures || 'Not specified'),
+      'TARGETS AND COUNTING METHODS: ' + (targets || 'Not specified'),
+      'DATES, TIMELINES AND RESPONSIBLE PERSONS: ' + (timelines || 'Not specified'),
+      'PREPARED BY: ' + (preparedBy || 'Francis Banda, Executive Director and Chairperson'),
+      'REVIEWED BY: ' + reviewedBy,
+      'APPROVED BY: ' + approvedBy,
+      'ANNEXES: ' + (annexes || 'Not specified')
     ].join('\\n\\n');
     const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
-    setPreparedBy(preparedBy||'Francis Banda, Executive Director and Chairperson');
-    setDocumentText(draft.replace('FINAL REVIEW AND APPROVAL', 'ANNEXES AND SUPPORTING DOCUMENTS\\n'+(annexes||'List and attach relevant supporting documents. Attach copies, not originals.')+'\\n\\nFINAL REVIEW AND APPROVAL').replace('PREPARED BY: [Full name / Organisation]\\nPOSITION: [Position / Title]\\nDATE: [Insert date]\\nAPPROVED BY: [Name and authorised position]\\nSIGNATURE: ______________________________\\nDATE OF APPROVAL: ________________________', signatories+'\\n\\nSIGNATURE: ______________________________\\nDATE: ______________________________'));
+    const approvalBlock = [
+      'PREPARED BY',
+      preparedBy || 'Francis Banda, Executive Director and Chairperson',
+      'Signature: ____________________________________',
+      'Date: _________________________________________',
+      '',
+      'REVIEWED BY',
+      reviewedBy || 'Artness Banda, Secretary',
+      'Signature: ____________________________________',
+      'Date: _________________________________________',
+      '',
+      'APPROVED BY',
+      approvedBy || 'Annie Mwanza, Treasurer',
+      'Signature: ____________________________________',
+      'Date: _________________________________________'
+    ].join('\\n');
+    const finalDraft = draft.replace(
+      /PREPARED BY: \\[Full name \\/ Organisation\\][\\s\\S]*$/,
+      approvalBlock
+    ).replace(
+      'FINAL REVIEW AND APPROVAL',
+      'ANNEXES AND SUPPORTING DOCUMENTS\\n' +
+      (annexes || 'List the supporting documents required. Attach copies, not originals.') +
+      '\\n\\nFINAL REVIEW AND APPROVAL'
+    );
+    setPreparedBy(preparedBy || 'Francis Banda, Executive Director and Chairperson');
+    setDocumentText(finalDraft);
+    const checks = [];
+    if (!period.trim()) checks.push('period not supplied');
+    if (!purpose.trim()) checks.push('purpose not supplied');
+    if (!timelines.trim()) checks.push('activity dates and responsible persons need review');
+    if (!targets.trim()) checks.push('measurable targets and counting methods need review');
+    if (!reviewedBy.trim() || !approvedBy.trim()) checks.push('reviewer or approver details are missing');
+    const arithmetic = [...budgetFigures.matchAll(/([0-9,]+(?:\\.[0-9]{1,2})?)\\s*\\+\\s*([0-9,]+(?:\\.[0-9]{1,2})?)\\s*=\\s*([0-9,]+(?:\\.[0-9]{1,2})?)/g)];
+    arithmetic.forEach(match => {
+      const a=Number(match[1].replace(/,/g,'')), b=Number(match[2].replace(/,/g,'')), total=Number(match[3].replace(/,/g,''));
+      if (Math.abs(a+b-total)>0.01) checks.push('budget arithmetic mismatch: ' + match[0]);
+    });
     setTitle(docTitle);
     setDocumentText(draft);
     setSaved(false);
@@ -262,7 +298,7 @@ function App() {
       pdf.text('NPYDF | NYDC 0008509 | CHIPATA, EASTERN PROVINCE, ZAMBIA', margin, 13);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(125, 130, 148);
-      pdf.text((kind || 'DOCUMENT').toUpperCase(), pageWidth - margin, 13, { align: 'right' });
+      pdf.text((documentSubtype || kind || 'DOCUMENT').toUpperCase(), pageWidth - margin, 13, { align: 'right' });
       pdf.setDrawColor(226, 228, 237);
       pdf.setLineWidth(0.25);
       pdf.line(margin, 17, pageWidth - margin, 17);
@@ -282,21 +318,21 @@ function App() {
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(8);
         pdf.setTextColor(125, 130, 148);
-        pdf.text('National Pride for Youth Development Foundation | Building a Pride of Empowered Youths, One Youth at a Time.', margin, pageHeight - 9);
+        pdf.text('NPYDF | Building a Pride of Empowered Youths, One Youth at a Time.', margin, pageHeight - 9);
         pdf.text('Page ' + i + ' of ' + total, pageWidth - margin, pageHeight - 9, { align: 'right' });
       }
     };
 
     drawRunningHeader();
     y = 43;
-    pdf.setFillColor(246, 244, 253);
+    pdf.setFillColor(248, 251, 248);
     pdf.roundedRect(margin, y - 8, contentWidth, 42, 2, 2, 'F');
     pdf.setFont('helvetica', 'bold');
     pdf.setFontSize(8);
-    pdf.setTextColor(103, 82, 184);
+    pdf.setTextColor(10, 92, 46);
     pdf.text((kind || 'DOCUMENT').toUpperCase(), margin + 7, y + 1);
     pdf.setFontSize(20);
-    pdf.setTextColor(30, 39, 67);
+    pdf.setTextColor(10, 92, 46);
     const titleLines = pdf.splitTextToSize(title || 'Untitled document', contentWidth - 14);
     let titleY = y + 12;
     titleLines.forEach(line => {
@@ -335,7 +371,7 @@ function App() {
         return;
       }
 
-      pdf.setTextColor(53, 60, 76);
+      pdf.setTextColor(48, 55, 50);
       wrapped.forEach((part, index) => {
         if (y + lineHeight > bottomLimit) addPage();
         if (index === 0 && isBullet) {
@@ -369,7 +405,7 @@ function App() {
       const words=(title||'Untitled document').split(/\s+/);let lines=[],line='';
       for(const word of words){const test=line?line+' '+word:word;if(bold.widthOfTextAtSize(test,29)>455&&line){lines.push(line);line=word;}else line=test;}
       if(line)lines.push(line);let ty=600;lines.slice(0,4).forEach(t=>{cover.drawText(t,{x:58,y:ty,size:29,font:bold,color:navy});ty-=39;});
-      cover.drawText(kind.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:navy});
+      cover.drawText(documentSubtype.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:navy});
       cover.drawText('PROFESSIONAL DOCUMENT',{x:58,y:ty-29,size:9,font,color:muted});
       cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
       [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
