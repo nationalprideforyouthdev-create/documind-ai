@@ -172,6 +172,7 @@ function App() {
 
   function chooseCategory(name) {
     setKind(name);
+    setDocumentSubtype(documentOptions[name]?.[0] || 'Annual Report');
     document.getElementById('create')?.scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -258,7 +259,7 @@ function App() {
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(8);
       pdf.setTextColor(10, 92, 46);
-      pdf.text('DOCUMIND AI', margin, 13);
+      pdf.text('NPYDF | NYDC 0008509 | CHIPATA, EASTERN PROVINCE, ZAMBIA', margin, 13);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(125, 130, 148);
       pdf.text((kind || 'DOCUMENT').toUpperCase(), pageWidth - margin, 13, { align: 'right' });
@@ -281,7 +282,7 @@ function App() {
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(8);
         pdf.setTextColor(125, 130, 148);
-        pdf.text('Prepared with DOCUMIND AI', margin, pageHeight - 9);
+        pdf.text('National Pride for Youth Development Foundation | Building a Pride of Empowered Youths, One Youth at a Time.', margin, pageHeight - 9);
         pdf.text('Page ' + i + ' of ' + total, pageWidth - margin, pageHeight - 9, { align: 'right' });
       }
     };
