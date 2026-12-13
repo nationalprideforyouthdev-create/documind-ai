@@ -310,7 +310,7 @@ function App() {
 
   async function exportPdf() {
     if (!documentText.trim()) return;
-    const exportText = documentText.replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
+    const exportText = documentText.replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const margin = 22;
     const pageWidth = pdf.internal.pageSize.getWidth();
@@ -377,7 +377,7 @@ function App() {
     pdf.text('Generated ' + new Date().toLocaleDateString(), margin + 7, y + 27);
     y = Math.max(y + 45, titleY + 8);
 
-    documentText.split(/\r?\n/).forEach(paragraph => {
+    exportText.split(/\r?\n/).forEach(paragraph => {
       const line = paragraph.trim();
       if (!line) { y += 3; return; }
       const upperHeading = line.length < 90 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
