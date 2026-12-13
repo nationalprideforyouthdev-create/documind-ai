@@ -432,6 +432,14 @@ function App() {
       cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
       [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
       cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:55,size:9,font,color:muted});
+      const tocEntries = documentText.split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
+      if(documentText.length>3500&&tocEntries.length>3){
+        const toc=finalPdf.addPage(size);
+        toc.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
+        toc.drawText('TABLE OF CONTENTS',{x:58,y:770,size:20,font:bold,color:navy});
+        let yy=730;
+        tocEntries.slice(0,32).forEach((entry,i)=>{if(yy<55)return;toc.drawText(String(i+1).padStart(2,'0')+'.',{x:62,y:yy,size:9,font:bold,color:navy});toc.drawText(entry.slice(0,75),{x:88,y:yy,size:9,font,color:navy});yy-=21;});
+      }
       if(attachments.length){const reg=finalPdf.addPage(size);reg.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});reg.drawText('ATTACHMENT REGISTER',{x:58,y:770,size:18,font:bold,color:navy});reg.drawText('Supporting files supplied with this document',{x:58,y:748,size:9,font,color:muted});
         attachments.forEach((file,i)=>{const ext=file.name.split('.').pop().toLowerCase(),yy=700-i*48;reg.drawText((i+1)+'. '+file.name.slice(0,75),{x:65,y:yy,size:10,font:bold,color:navy});const desc=ext==='pdf'?'PDF pages appended':(['png','jpg','jpeg'].includes(ext)?'Image page appended':'Original Word file retained separately');reg.drawText(desc,{x:78,y:yy-16,size:8,font,color:muted});});
         reg.drawText('Word files remain in their original format and are not converted into PDF pages.',{x:58,y:45,size:8,font,color:muted});}
@@ -489,6 +497,12 @@ function App() {
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 150 }, children: [new TextRun({ text: 'Registered Youth Organisation  |  Registered 22 June 2026', font: 'Calibri', size: 16, color: '555555' })] }),
         new Paragraph({ children: [new PageBreak()] })
       ];
+      const tocEntries = documentText.split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
+      const contentsPage = documentText.length>3500&&tocEntries.length>3 ? [
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 260 }, children: [new TextRun({ text: 'TABLE OF CONTENTS', bold: true, font: 'Calibri', size: 30, color: '0A5C2E' })] }),
+        ...tocEntries.slice(0,32).map((entry,i)=>new Paragraph({ children:[new TextRun({text:String(i+1).padStart(2,'0')+'.  '+entry,font:'Calibri',size:21,color:'0A5C2E'})], spacing:{after:110} })),
+        new Paragraph({ children: [new PageBreak()] })
+      ] : [];
       const doc = new Document({
         creator: 'National Pride for Youth Development Foundation',
         title: title || documentSubtype,
@@ -503,7 +517,7 @@ function App() {
           properties: { page: { margin: { top: 1200, right: 1200, bottom: 1200, left: 1200 } } },
           headers: { default: header },
           footers: { default: footer },
-          children: [...cover, ...bodyParagraphs]
+          children: [...cover, ...contentsPage, ...bodyParagraphs]
         }]
       });
       const blob = await Packer.toBlob(doc);
