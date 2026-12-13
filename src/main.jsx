@@ -222,6 +222,8 @@ function App() {
   const [kind, setKind] = useState('Reporting');
   const [documentSubtype, setDocumentSubtype] = useState('Annual Report');
   const [notice, setNotice] = useState('');
+  const [aiPromptText, setAiPromptText] = useState('');
+  const [aiResponseText, setAiResponseText] = useState('');
   const [title, setTitle] = useState('');
   const [documentText, setDocumentText] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -273,7 +275,20 @@ function App() {
       'REVIEWED BY: ' + reviewedBy,
       'APPROVED BY: ' + approvedBy,
       'ANNEXES: ' + (annexes || 'Not specified')
-    ].join('\n\n');
+    ].join('\\n\\n');
+    const generatedAiPrompt = [
+      'You are helping prepare a formal document for National Pride for Youth Development Foundation (NPYDF), Zambia.',
+      'Follow the supplied facts exactly. Do not invent names, dates, figures, legal status, signatures or evidence. Mark missing information To Be Confirmed.',
+      'Use formal professional language. Return a complete, structured document with numbered sections, clear tables, budget calculations, timelines, responsible persons, evidence, approval signatures and annexes where relevant.',
+      'Use NPYDF identity accurately. Legal status is Registered Youth Organisation under NYDC, registration number NYDC 0008509. Do not call NPYDF an NGO.',
+      'Do not include markdown symbols in the final Word/PDF document content. Avoid unsupported claims.',
+      '',
+      'DOCUMENT REQUEST',
+      brief,
+      '',
+      'Return the complete document text, including tables in pipe-separated rows so they can be converted into formatted Word and PDF tables.'
+    ].join('\\n');
+    setAiPromptText(generatedAiPrompt);
     const draft = buildProfessionalDraft(kind, brief, docTitle, documentSubtype).replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
     const approvalBlock = [
       'PREPARED BY',
@@ -311,6 +326,24 @@ function App() {
     setSaved(false);
     setNotice('Professional draft created. ' + (checks.length ? 'Quality review required: ' + checks.join('; ') + '.' : 'Initial completeness checks passed. Verify source records before approval.'));
     setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+
+  async function copyAiPrompt() {
+    if (!aiPromptText.trim()) { setNotice('Build a document first to prepare the ChatGPT prompt.'); return; }
+    try {
+      await navigator.clipboard.writeText(aiPromptText);
+      setNotice('ChatGPT prompt copied. Open ChatGPT, paste it and generate the full document.');
+    } catch {
+      setNotice('Copy was blocked by this browser. Select and copy the prompt text manually.');
+    }
+  }
+
+  function applyAiResponse() {
+    if (!aiResponseText.trim()) { setNotice('Paste the completed ChatGPT response first.'); return; }
+    setDocumentText(aiResponseText.trim());
+    setSaved(false);
+    setNotice('ChatGPT response added to the document editor. Review it before exporting.');
+    document.getElementById('workspace')?.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
   function saveDraft() {
@@ -809,7 +842,18 @@ function App() {
           <div className="prompt-bottom"><span>{prompt.length} characters</span><button className="primary-btn" type="submit"><Sparkles size={17}/> Build document <ArrowRight size={16}/></button></div>
           {notice && <p className="notice" role="status">{notice}</p>}
         </form>
-        <p className="helper-note">DOCUMIND currently uses an in-app drafting engine, not a connected live AI service. It creates detailed professional drafts from your brief; verify all facts and complete bracketed fields before use.</p>
+        {aiPromptText && <div className="ai-workflow">
+          <div className="workflow-title"><b>ChatGPT Free document enhancement</b><small>Use the free ChatGPT website without an API key or paid integration. Copy the prepared prompt, generate the full document in ChatGPT, then paste the result back here.</small></div>
+          <textarea className="generated-prompt" rows="6" readOnly value={aiPromptText} aria-label="Prepared ChatGPT prompt"/>
+          <div className="workflow-actions">
+            <button type="button" className="primary-btn" onClick={copyAiPrompt}>Copy ChatGPT prompt</button>
+            <a className="chatgpt-btn" href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT <ArrowRight size={15}/></a>
+          </div>
+          <label htmlFor="chatgpt-response">Paste the completed ChatGPT document here</label>
+          <textarea id="chatgpt-response" rows="7" value={aiResponseText} onChange={e=>setAiResponseText(e.target.value)} placeholder="Paste the full response from ChatGPT. Then select Use ChatGPT response."/>
+          <div className="workflow-actions"><button type="button" className="primary-btn" onClick={applyAiResponse}>Use ChatGPT response in editor</button></div>
+        </div>}
+        <p className="helper-note">ChatGPT Free is connected through a copy-and-paste workflow. No API key, subscription or payment details are required. Review all facts and calculations before approval.</p>
       </section>
 
       {documentText && <section className="workspace-section section-wrap" id="workspace">
