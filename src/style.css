@@ -83,3 +83,60 @@
 .prompt-card .primary-btn{background:#0a5c2e;box-shadow:0 8px 20px #0a5c2e20}
 .prompt-card .primary-btn:hover{background:#084b25}
 @media(max-width:680px){.universal-fields{grid-template-columns:1fr;padding:12px}.universal-fields .wide-field{grid-column:auto}}
+
+
+/* LOCKED NPYDF DESIGN SYSTEM — Helvetica / Arial, green and gold */
+:root{font-family:Arial,Helvetica,sans-serif;color:#292d2b;background:#fff;--navy:#0a5c2e;--purple:#0a5c2e;--muted:#666b68;--line:#e2e7e3}
+html,body,button,input,select,textarea{font-family:Arial,Helvetica,sans-serif}
+.brand b,.hero h1,.section-heading h2,.feature-grid h3,.steps h3{font-family:Arial,Helvetica,sans-serif}
+.brand-mark{background:#0a5c2e;color:#f5c518;border-radius:4px}
+.brand em{color:#0a5c2e}
+.brand small{color:#6e756f}
+.nav{color:#4e5a51}
+.nav a:hover,.nav-button:hover{color:#0a5c2e}
+.nav .signup,.primary-btn,.attachment-picker{background:#0a5c2e;color:#fff;border-radius:4px;box-shadow:none}
+.nav .signup:hover,.primary-btn:hover,.attachment-picker:hover{background:#084b25}
+.menu-toggle{background:#fdf7dc;color:#0a5c2e}
+.hero{background:#0a5c2e;border:2px solid #f5c518;border-radius:0;color:#fff}
+.hero-glow{background:#f5c51820}
+.eyebrow{color:#f5d85b}
+.pulse{background:#f5c518;box-shadow:0 0 0 5px #f5c51825}
+.hero h1 span{color:#f5c518}
+.hero-lead,.trust-line{color:#e5eee7}
+.hero .primary-btn{background:#f5c518;color:#173b25}
+.text-btn{color:#fff}
+.doc-sheet{color:#0a5c2e;border-radius:3px}
+.doc-symbol{background:#fff7d9;color:#0a5c2e}
+.doc-highlight{background:#fff7d9;color:#0a5c2e}
+.float-chip svg{color:#0a5c2e}
+.eyebrow.purple{color:#0a5c2e}
+.section-heading h2{color:#173b25}
+.prompt-card,.editor-card,.library-card{border-color:#dce5dd;border-radius:5px;box-shadow:0 8px 25px #0a5c2e0b}
+.prompt-head .sparkle-box,.category-icon,.library-file-icon{background:#fdf7dc;color:#0a5c2e;border-radius:4px}
+.draft-tag{background:#fff7d9;color:#0a5c2e;border-radius:3px}
+.prompt-card label,.editor-card label{color:#285b3b}
+.prompt-card textarea:focus,.select-wrap select:focus,.title-input:focus,.document-editor:focus{border-color:#0a5c2e;box-shadow:0 0 0 2px #0a5c2e14}
+.category-card{border-radius:4px}
+.category-card:hover{border-color:#c9a82c;box-shadow:0 8px 20px #0a5c2e12}
+.category-arrow{color:#0a5c2e}
+.features-section{background:#0a5c2e}
+.features-section .section-heading h2,.features-section .section-heading p{color:#fff}
+.features-section .eyebrow{color:#f5c518}
+.feature-grid article{border-color:#ffffff38;background:#ffffff0a;border-radius:4px}
+.feature-grid article>span{background:#f5c518;color:#0a5c2e;border-radius:4px}
+.feature-grid p,.steps p{color:#e0e9e2}
+.steps>div{border-color:#dfe6df}
+.steps strong{color:#0a5c2e}
+footer{background:#f7f9f7;border-top:1px solid #dfe6df}
+.secondary-btn{border-color:#cdd9cf;color:#0a5c2e;border-radius:4px}
+.secondary-btn:hover{background:#fff9e4;border-color:#c9a82c}
+.notice{background:#fff7d9;color:#315a3c;border-left:3px solid #f5c518;border-radius:3px}
+.ai-workflow{background:#f8fbf8;border-color:#dce9df;border-radius:4px}
+.chatgpt-btn{border-color:#cdd9cf;color:#0a5c2e;border-radius:4px}
+.editor-toolbar{background:#f3f7f3;color:#315a3c;border-radius:3px}
+.cover-logo-panel,.cover-details,.attachment-panel{background:#f8fbf8;border-color:#dce9df;border-radius:4px}
+.universal-fields{background:#f8fbf8;border-color:#dce9df;border-radius:4px}
+.universal-fields label{color:#285b3b}
+.library-item{border-color:#e8eee9}
+.delete-draft{color:#9b4b39}
+@media print{body{font-family:Arial,Helvetica,sans-serif}}
