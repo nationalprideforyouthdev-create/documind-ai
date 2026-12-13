@@ -310,6 +310,7 @@ function App() {
 
   async function exportPdf() {
     if (!documentText.trim()) return;
+    const exportText = documentText.replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
     const margin = 22;
     const pageWidth = pdf.internal.pageSize.getWidth();
@@ -441,7 +442,7 @@ function App() {
       [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
       cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:55,size:9,font,color:muted});
       const tocEntries = documentText.split(/\r?\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
-      if(documentText.length>3500&&tocEntries.length>3){
+      if(exportText.length>3500&&tocEntries.length>3){
         const toc=finalPdf.addPage(size);
         toc.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
         toc.drawText('TABLE OF CONTENTS',{x:58,y:770,size:20,font:bold,color:navy});
