@@ -164,7 +164,7 @@ function App() {
   const [budgetFigures, setBudgetFigures] = useState('');
   const [targets, setTargets] = useState('');
   const [timelines, setTimelines] = useState('');
-  const [signatories, setSignatories] = useState('Prepared By: Francis Banda, Executive Director and Chairperson\\nReviewed By: Artness Banda, Secretary\\nApproved By: Annie Mwanza, Treasurer');
+  const [signatories, setSignatories] = useState('Prepared By: Francis Banda, Executive Director and Chairperson\nReviewed By: Artness Banda, Secretary\nApproved By: Annie Mwanza, Treasurer');
   const [annexes, setAnnexes] = useState('');
   useEffect(() => {
     try { setSavedDrafts(JSON.parse(localStorage.getItem('documind-drafts') || '[]')); } catch { setSavedDrafts([]); }
@@ -182,7 +182,7 @@ function App() {
       setNotice('Please describe the document you want to create.');
       return;
     }
-    const heading = prompt.trim().split(/[.!?\\n]/)[0].slice(0, 90);
+    const heading = prompt.trim().split(/[.!?\n]/)[0].slice(0, 90);
     const docTitle = heading || documentSubtype + ' Draft';
     const brief = [
       'DOCUMENT CATEGORY: ' + kind,
@@ -198,7 +198,7 @@ function App() {
       'REVIEWED BY: ' + reviewedBy,
       'APPROVED BY: ' + approvedBy,
       'ANNEXES: ' + (annexes || 'Not specified')
-    ].join('\\n\\n');
+    ].join('\n\n');
     const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
     const approvalBlock = [
       'PREPARED BY',
@@ -215,15 +215,15 @@ function App() {
       approvedBy || 'Annie Mwanza, Treasurer',
       'Signature: ____________________________________',
       'Date: _________________________________________'
-    ].join('\\n');
+    ].join('\n');
     const finalDraft = draft.replace(
       /PREPARED BY: \\[Full name \\/ Organisation\\][\\s\\S]*$/,
       approvalBlock
     ).replace(
       'FINAL REVIEW AND APPROVAL',
-      'ANNEXES AND SUPPORTING DOCUMENTS\\n' +
+      'ANNEXES AND SUPPORTING DOCUMENTS\n' +
       (annexes || 'List the supporting documents required. Attach copies, not originals.') +
-      '\\n\\nFINAL REVIEW AND APPROVAL'
+      '\n\nFINAL REVIEW AND APPROVAL'
     );
     setPreparedBy(preparedBy || 'Francis Banda, Executive Director and Chairperson');
     setDocumentText(finalDraft);
@@ -275,7 +275,9 @@ function App() {
   }
 
   function safeFileName() {
-    return (title || 'documind-document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\s+/g, '-') || 'documind-document';
+    const clean = (documentSubtype || kind || title || 'Document').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\s+/g, '_');
+    const span = (period || '').replace(/[^a-z0-9-_ ]/gi, '').trim().replace(/\s+/g, '_');
+    return 'NPYDF_' + clean + (span ? '_' + span : '');
   }
 
   async function exportPdf() {
@@ -481,7 +483,8 @@ function App() {
       if (!existing.length) { setNotice('No saved drafts were found on this device yet.'); return; }
       const latest = item || existing[0];
       setTitle(latest.title);
-      setDocumentSubtype(latest.kind || 'Annual Report');\n      setKind(Object.entries(documentOptions).find(([,items])=>items.includes(latest.kind))?.[0]||'Reporting');
+      setDocumentSubtype(latest.kind || 'Annual Report');
+      setKind(Object.entries(documentOptions).find(([,items])=>items.includes(latest.kind))?.[0]||'Reporting');
       setDocumentText(latest.content);
       setSaved(true);
       setNotice('Your most recently saved draft is open.');
