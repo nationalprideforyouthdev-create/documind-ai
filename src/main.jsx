@@ -7,14 +7,30 @@ import { FileText, Sparkles, ArrowRight, Menu, X, FileCheck2, BriefcaseBusiness,
 import './style.css';
 
 const categories = [
-  { name: 'Reports', detail: 'Annual, impact and progress reports', icon: FileText },
-  { name: 'Business plans', detail: 'Business plans and strategies', icon: BriefcaseBusiness },
-  { name: 'Work plans', detail: 'Activities, milestones and timelines', icon: CalendarDays },
-  { name: 'Budgets & BOQs', detail: 'Cost estimates and financial tables', icon: Calculator },
-  { name: 'Proposals', detail: 'Funding and project proposals', icon: Handshake },
-  { name: 'Letters', detail: 'Formal letters and correspondence', icon: Mail },
-  { name: 'Training manuals', detail: 'Guides, modules and learning material', icon: BookOpen },
-  { name: 'Forms & policies', detail: 'Organisational forms and policies', icon: ClipboardList }
+  { name: 'Governance', detail: 'Constitution, policies, minutes and resolutions', icon: ShieldCheck },
+  { name: 'Planning', detail: 'Strategic, annual, project and activity plans', icon: CalendarDays },
+  { name: 'Funding', detail: 'Donor proposals, concept notes, CDF and MYSA', icon: Handshake },
+  { name: 'Reporting', detail: 'Monthly, quarterly, annual and impact reports', icon: FileText },
+  { name: 'Programmes', detail: 'Training, mentorship and enterprise manuals', icon: BookOpen },
+  { name: 'Administration', detail: 'Forms, registers, procurement and records', icon: ClipboardList },
+  { name: 'Communications', detail: 'Official, invitation and partnership letters', icon: Mail }
+];
+const documentOptions = {
+  Governance: ['Constitution','Policies','Board Minutes','AGM Reports','Resolutions','Appointment Letters','Safeguarding Policy'],
+  Planning: ['Work Plan','Strategic Plan','Annual Plan','Project Plan','Activity Plan'],
+  Funding: ['Donor Proposal','Concept Note','CDF Application','MYSA Application','Budget','Budget Narrative'],
+  Reporting: ['Monthly Report','Quarterly Report','Annual Report','Impact Report','Evaluation Report'],
+  Programmes: ['Training Manual','Mentorship Guide','Farm Business Plan','Enterprise Business Plan'],
+  Administration: ['Membership Form','Attendance Register','Asset Register','Cash Book','Procurement Record'],
+  Communications: ['Official Letter','Invitation Letter','Partnership Letter','Recommendation Request','Press Statement','Brochure']
+};
+const npydfIdentity = [
+  'National Pride for Youth Development Foundation (NPYDF)',
+  'Head Office: Plot No. 5683/5 Off Kalindawalo Road, Kalongwezi Extension, Chipata, Eastern Province, Zambia',
+  'Operational Base: Chinjala Central, Kasenengwa, Chipata',
+  'Registered Youth Organisation | NYDC Registration No. NYDC 0008509 | Registered 22 June 2026',
+  'NYDC Act No. 7 of 1986 (as amended by Act No. 13 of 1994)',
+  'Motto: Building a Pride of Empowered Youths, One Youth at a Time.'
 ];
 
 const sectionMap = {
@@ -113,9 +129,10 @@ function buildProfessionalDraft(kind, brief, title) {
       "Prepared by: [name]. Reviewed by: [name]. Approved by: [authorised body]. Effective date: [date]. Review date: [date]. Version: [number]."
     ]
   };
-  const headings = sectionMap[kind] || sectionMap.Reports;
-  const paragraphs = blocks[kind] || blocks.Reports;
-  const out = [title.toUpperCase(), kind.toUpperCase(), '', 'DOCUMENT PURPOSE',
+  const templateKind = ({Governance:'Forms & policies',Planning:'Work plans',Funding:'Proposals',Reporting:'Reports',Programmes:'Training manuals',Administration:'Forms & policies',Communications:'Letters'})[kind] || kind;
+  const headings = sectionMap[templateKind] || sectionMap.Reports;
+  const paragraphs = blocks[templateKind] || blocks.Reports;
+  const out = [...npydfIdentity, '', title.toUpperCase(), kind.toUpperCase(), '', 'DOCUMENT PURPOSE',
     'This is a detailed professional working draft prepared from the instructions supplied. Review it for accuracy, completeness and suitability before formal use.',
     '', 'DOCUMENT BRIEF', brief, ''];
   headings.forEach((heading, i) => { out.push(heading.toUpperCase()); out.push(paragraphs[i] || 'Add verified details relevant to this section.'); out.push(''); });
@@ -137,7 +154,17 @@ function App() {
   const [attachments, setAttachments] = useState([]);
   const [coverLogo, setCoverLogo] = useState(null);
   const [preparedBy, setPreparedBy] = useState('');
-  const [organisation, setOrganisation] = useState('');
+  const [organisation, setOrganisation] = useState('National Pride for Youth Development Foundation (NPYDF)');
+  const [period, setPeriod] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [reviewedBy, setReviewedBy] = useState('Artness Banda, Secretary');
+  const [approvedBy, setApprovedBy] = useState('Annie Mwanza, Treasurer');
+  const [tablesNeeded, setTablesNeeded] = useState('');
+  const [budgetFigures, setBudgetFigures] = useState('');
+  const [targets, setTargets] = useState('');
+  const [timelines, setTimelines] = useState('');
+  const [signatories, setSignatories] = useState('Prepared By: Francis Banda, Executive Director and Chairperson\\nReviewed By: Artness Banda, Secretary\\nApproved By: Annie Mwanza, Treasurer');
+  const [annexes, setAnnexes] = useState('');
   useEffect(() => {
     try { setSavedDrafts(JSON.parse(localStorage.getItem('documind-drafts') || '[]')); } catch { setSavedDrafts([]); }
   }, []);
@@ -155,7 +182,24 @@ function App() {
     }
     const heading = prompt.trim().split(/[.!?\n]/)[0].slice(0, 90);
     const docTitle = heading || kind + ' Draft';
-    const draft = buildProfessionalDraft(kind, prompt.trim(), docTitle);
+    const brief = [
+      'DOCUMENT TYPE: '+kind,
+      'PERIOD COVERED: '+(period||'Not specified'),
+      'PURPOSE AND INTENDED READERS: '+(purpose||'Not specified'),
+      'MAIN CONTENT: '+prompt.trim(),
+      'TABLES REQUIRED: '+(tablesNeeded||'Not specified'),
+      'BUDGET FIGURES: '+(budgetFigures||'Not specified; verify all arithmetic'),
+      'TARGETS AND COUNTING METHODS: '+(targets||'Not specified'),
+      'DATES, TIMELINES AND RESPONSIBLE PERSONS: '+(timelines||'Not specified'),
+      'PREPARED BY: '+(preparedBy||'Francis Banda, Executive Director and Chairperson'),
+      'REVIEWED BY: '+reviewedBy,
+      'APPROVED BY: '+approvedBy,
+      'SIGNATURE REQUIREMENTS: '+signatories,
+      'ANNEXES: '+(annexes||'Not specified')
+    ].join('\\n\\n');
+    const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
+    setPreparedBy(preparedBy||'Francis Banda, Executive Director and Chairperson');
+    setDocumentText(draft.replace('FINAL REVIEW AND APPROVAL', 'ANNEXES AND SUPPORTING DOCUMENTS\\n'+(annexes||'List and attach relevant supporting documents. Attach copies, not originals.')+'\\n\\nFINAL REVIEW AND APPROVAL').replace('PREPARED BY: [Full name / Organisation]\\nPOSITION: [Position / Title]\\nDATE: [Insert date]\\nAPPROVED BY: [Name and authorised position]\\nSIGNATURE: ______________________________\\nDATE OF APPROVAL: ________________________', signatories+'\\n\\nSIGNATURE: ______________________________\\nDATE: ______________________________'));
     setTitle(docTitle);
     setDocumentText(draft);
     setSaved(false);
@@ -208,11 +252,11 @@ function App() {
     let y = 20;
     const headingNames = new Set(Object.values(sectionMap).flat().map(item => item.toLowerCase()));
     const drawRunningHeader = () => {
-      pdf.setFillColor(31, 41, 71);
+      pdf.setFillColor(10, 92, 46);
       pdf.rect(0, 0, pageWidth, 3, 'F');
       pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(8);
-      pdf.setTextColor(91, 70, 177);
+      pdf.setTextColor(10, 92, 46);
       pdf.text('DOCUMIND AI', margin, 13);
       pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(125, 130, 148);
@@ -281,9 +325,9 @@ function App() {
       if (isHeading) {
         if (y + lineHeight * wrapped.length + 8 > bottomLimit) addPage();
         y += 3;
-        pdf.setFillColor(239, 236, 250);
+        pdf.setFillColor(245, 197, 24);
         pdf.roundedRect(margin, y - 4.2, 2, 6, 0.7, 0.7, 'F');
-        pdf.setTextColor(76, 61, 145);
+        pdf.setTextColor(10, 92, 46);
         wrapped.forEach((part, index) => pdf.text(part, margin + 5, y + index * lineHeight));
         y += wrapped.length * lineHeight + 3;
         return;
@@ -293,7 +337,7 @@ function App() {
       wrapped.forEach((part, index) => {
         if (y + lineHeight > bottomLimit) addPage();
         if (index === 0 && isBullet) {
-          pdf.setFillColor(105, 85, 190);
+          pdf.setFillColor(10, 92, 46);
           pdf.circle(margin + 1.2, y - 1.2, 0.65, 'F');
         }
         pdf.text(part, margin + (isBullet ? 5 : 0), y);
@@ -307,7 +351,7 @@ function App() {
       const mainBytes=pdf.output('arraybuffer'), finalPdf=await PDFDocument.create();
       const font=await finalPdf.embedFont(StandardFonts.Helvetica), bold=await finalPdf.embedFont(StandardFonts.HelveticaBold);
       const size=[595.28,841.89], cover=finalPdf.addPage(size);
-      const navy=rgb(.07,.11,.23), violet=rgb(.43,.33,.78), muted=rgb(.42,.45,.53);
+      const navy=rgb(.04,.30,.15), violet=rgb(.96,.77,.10), muted=rgb(.42,.45,.43);
       cover.drawRectangle({x:0,y:0,width:size[0],height:size[1],color:rgb(.98,.98,1)});
       cover.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
       cover.drawRectangle({x:0,y:0,width:15,height:size[1],color:violet});
@@ -317,17 +361,17 @@ function App() {
         const logoScale=Math.min(105/logoImage.width,65/logoImage.height);
         cover.drawImage(logoImage,{x:size[0]-58-(logoImage.width*logoScale),y:727,width:logoImage.width*logoScale,height:logoImage.height*logoScale});
       }
-      cover.drawText('DOCUMIND AI',{x:58,y:760,size:15,font:bold,color:violet});
-      cover.drawText('INTELLIGENT DOCUMENT STUDIO',{x:58,y:742,size:8,font,color:muted});
+      cover.drawText('NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION',{x:58,y:760,size:12,font:bold,color:navy});
+      cover.drawText('NPYDF | NYDC 0008509 | CHIPATA, EASTERN PROVINCE, ZAMBIA',{x:58,y:742,size:7,font,color:muted});
       cover.drawRectangle({x:58,y:650,width:78,height:4,color:violet});
       const words=(title||'Untitled document').split(/\s+/);let lines=[],line='';
       for(const word of words){const test=line?line+' '+word:word;if(bold.widthOfTextAtSize(test,29)>455&&line){lines.push(line);line=word;}else line=test;}
       if(line)lines.push(line);let ty=600;lines.slice(0,4).forEach(t=>{cover.drawText(t,{x:58,y:ty,size:29,font:bold,color:navy});ty-=39;});
-      cover.drawText(kind.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:violet});
+      cover.drawText(kind.toUpperCase(),{x:58,y:ty-8,size:11,font:bold,color:navy});
       cover.drawText('PROFESSIONAL DOCUMENT',{x:58,y:ty-29,size:9,font,color:muted});
       cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
-      [['PREPARED BY',preparedBy||'Not specified'],['ORGANISATION',organisation||'Not specified'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
-      cover.drawText('Create. Edit. Format. Download.',{x:58,y:55,size:9,font,color:muted});
+      [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
+      cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:55,size:9,font,color:muted});
       if(attachments.length){const reg=finalPdf.addPage(size);reg.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});reg.drawText('ATTACHMENT REGISTER',{x:58,y:770,size:18,font:bold,color:navy});reg.drawText('Supporting files supplied with this document',{x:58,y:748,size:9,font,color:muted});
         attachments.forEach((file,i)=>{const ext=file.name.split('.').pop().toLowerCase(),yy=700-i*48;reg.drawText((i+1)+'. '+file.name.slice(0,75),{x:65,y:yy,size:10,font:bold,color:navy});const desc=ext==='pdf'?'PDF pages appended':(['png','jpg','jpeg'].includes(ext)?'Image page appended':'Original Word file retained separately');reg.drawText(desc,{x:78,y:yy-16,size:8,font,color:muted});});
         reg.drawText('Word files remain in their original format and are not converted into PDF pages.',{x:58,y:45,size:8,font,color:muted});}
@@ -360,20 +404,20 @@ function App() {
         styles: {
           default: {
             document: {
-              run: { font: 'Aptos', size: 22, color: '26314B' },
+              run: { font: 'Calibri', size: 21, color: '333333' },
               paragraph: { spacing: { line: 300, after: 120 } }
             }
           },
           paragraphStyles: [
             { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-              run: { font: 'Aptos Display', size: 28, bold: true, color: '5946B1' },
+              run: { font: 'Calibri', size: 28, bold: true, color: '0A5C2E' },
               paragraph: { spacing: { before: 260, after: 120 }, outlineLevel: 0 } }
           ]
         },
         sections: [{
           properties: { page: { margin: { top: 1200, right: 1200, bottom: 1200, left: 1200 } } },
           children: [
-            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 36, color: '1E2947', font: 'Aptos Display' })], spacing: { after: 260 } }),
+            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 36, color: '0A5C2E', font: 'Calibri' })], spacing: { after: 260 } }),
             ...paragraphs
           ]
         }]
@@ -446,13 +490,26 @@ function App() {
       </section>
 
       <section className="create-section section-wrap" id="create">
-        <div className="section-heading"><div className="eyebrow purple">START CREATING</div><h2>What would you like to make?</h2><p>Choose a document type and describe what you need.</p></div>
+        <div className="section-heading"><div className="eyebrow purple">START CREATING</div><h2>What would you like to make?</h2><p>Choose a document type, complete the relevant details and provide the source content. NPYDF styling is applied automatically.</p></div>
         <form className="prompt-card" onSubmit={startDraft}>
           <div className="prompt-head"><span className="sparkle-box"><Sparkles size={19}/></span><div><b>New document</b><small>Generate a complete professional working draft</small></div><span className="draft-tag">NEW DRAFT</span></div>
           <label htmlFor="document-type">Document type</label>
-          <div className="select-wrap"><select id="document-type" value={kind} onChange={e=>setKind(e.target.value)}>{categories.map(c=><option key={c.name}>{c.name}</option>)}</select><ChevronDown size={17}/></div>
-          <label htmlFor="prompt">Your instructions</label>
-          <textarea id="prompt" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Example: Create a five-year youth development work plan with objectives, activities, timelines, responsibilities and a budget..." rows="5"/>
+          <div className="select-wrap"><select id="document-type" value={kind} onChange={e=>setKind(e.target.value)}>{Object.entries(documentOptions).flatMap(([group,items])=>[<optgroup key={group} label={group}>{items.map(item=><option key={item} value={group}>{item}</option>)}</optgroup>])}</select><ChevronDown size={17}/></div>
+          <div className="universal-fields">
+            <div><label htmlFor="period">Period covered</label><input id="period" value={period} onChange={e=>setPeriod(e.target.value)} placeholder="e.g. January–December 2027"/></div>
+            <div><label htmlFor="prepared-by-input">Prepared by</label><input id="prepared-by-input" value={preparedBy} onChange={e=>setPreparedBy(e.target.value)} placeholder="Francis Banda, Executive Director"/></div>
+            <div><label htmlFor="reviewed-by">Reviewed by</label><input id="reviewed-by" value={reviewedBy} onChange={e=>setReviewedBy(e.target.value)}/></div>
+            <div><label htmlFor="approved-by">Approved by</label><input id="approved-by" value={approvedBy} onChange={e=>setApprovedBy(e.target.value)}/></div>
+            <div className="wide-field"><label htmlFor="purpose">Purpose and intended readers</label><textarea id="purpose" rows="2" value={purpose} onChange={e=>setPurpose(e.target.value)} placeholder="What is this document for and who will read it?"/></div>
+            <div className="wide-field"><label htmlFor="tables-needed">Tables required</label><textarea id="tables-needed" rows="2" value={tablesNeeded} onChange={e=>setTablesNeeded(e.target.value)} placeholder="List table headings and rows."/></div>
+            <div className="wide-field"><label htmlFor="budget-figures">Budget figures and calculations</label><textarea id="budget-figures" rows="2" value={budgetFigures} onChange={e=>setBudgetFigures(e.target.value)} placeholder="Enter each amount, quantity, rate and total."/></div>
+            <div className="wide-field"><label htmlFor="targets">Targets and counting methods</label><textarea id="targets" rows="2" value={targets} onChange={e=>setTargets(e.target.value)} placeholder="State each target and how it will be counted."/></div>
+            <div className="wide-field"><label htmlFor="timelines">Dates, timelines and responsible persons</label><textarea id="timelines" rows="2" value={timelines} onChange={e=>setTimelines(e.target.value)} placeholder="Activity, date, target and owner."/></div>
+            <div className="wide-field"><label htmlFor="signatories">Signatures required</label><textarea id="signatories" rows="2" value={signatories} onChange={e=>setSignatories(e.target.value)}/></div>
+            <div className="wide-field"><label htmlFor="annexes">Annexes and attachments</label><textarea id="annexes" rows="2" value={annexes} onChange={e=>setAnnexes(e.target.value)} placeholder="List supporting documents to attach."/></div>
+          </div>
+          <label htmlFor="prompt">Main content and facts (plain sentences)</label>
+          <textarea id="prompt" value={prompt} onChange={e=>setPrompt(e.target.value)} placeholder="Enter the facts, headings, activities, decisions, evidence and other content to include. Use plain sentences; the NPYDF format is applied automatically..." rows="5"/>
           <div className="prompt-bottom"><span>{prompt.length} characters</span><button className="primary-btn" type="submit"><Sparkles size={17}/> Build document <ArrowRight size={16}/></button></div>
           {notice && <p className="notice" role="status">{notice}</p>}
         </form>
@@ -517,7 +574,7 @@ function App() {
 
       <section className="features-section" id="features"><div className="section-wrap"><div className="section-heading"><div className="eyebrow">A BETTER WAY TO WORK</div><h2>From first thought to final file.</h2><p>Build, edit and manage your documents in one workspace.</p></div><div className="feature-grid"><article><span><FileCheck2/></span><h3>Structured templates</h3><p>Start with sections suited to your document type.</p></article><article><span><Save/></span><h3>In-app editing</h3><p>Write and revise your content in the document editor.</p></article><article><span><Download/></span><h3>Save and export</h3><p>Save drafts locally or download your document text.</p></article></div></div></section>
 
-      <section className="steps-section section-wrap" id="about"><div className="section-heading"><div className="eyebrow purple">SIMPLE BY DESIGN</div><h2>Three steps. A clearer document.</h2></div><div className="steps"><div><strong>01</strong><h3>Describe</h3><p>Tell DOCUMIND what you want to create.</p></div><div><strong>02</strong><h3>Review & edit</h3><p>Improve the document in your workspace.</p></div><div><strong>03</strong><h3>Save or download</h3><p>Keep a draft or export your work.</p></div></div></section>
+      <section className="steps-section section-wrap" id="about"><div className="section-heading"><div className="eyebrow purple">SIMPLE BY DESIGN</div><h2>Three steps. A clearer document.</h2></div><div className="steps"><div><strong>01</strong><h3>Describe</h3><p>Enter the document details and source content.</p></div><div><strong>02</strong><h3>Review & edit</h3><p>Improve the document in your workspace.</p></div><div><strong>03</strong><h3>Save or download</h3><p>Keep a draft or export your work.</p></div></div></section>
     </main>
     <footer><a className="brand footer-brand" href="#home"><span className="brand-mark"><FileText size={22}/></span><span><b>DOCUMIND <em>AI</em></b><small>INTELLIGENT DOCUMENT STUDIO</small></span></a><p>Ideas into documents. Made simpler.</p><span className="copyright">© {new Date().getFullYear()} DOCUMIND AI</span></footer>
   </div>;
