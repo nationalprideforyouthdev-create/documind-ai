@@ -199,7 +199,7 @@ function App() {
       'APPROVED BY: ' + approvedBy,
       'ANNEXES: ' + (annexes || 'Not specified')
     ].join('\n\n');
-    const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\\s*[-•]\\s+/gm, '');
+    const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
     const approvalBlock = [
       'PREPARED BY',
       preparedBy || 'Francis Banda, Executive Director and Chairperson',
@@ -217,7 +217,7 @@ function App() {
       'Date: _________________________________________'
     ].join('\n');
     const finalDraft = draft.replace(
-      /PREPARED BY: \\[Full name \\/ Organisation\\][\\s\\S]*$/,
+      /PREPARED BY: \[Full name \/ Organisation\][\s\S]*$/,
       approvalBlock
     ).replace(
       'FINAL REVIEW AND APPROVAL',
@@ -233,15 +233,15 @@ function App() {
     if (!timelines.trim()) checks.push('activity dates and responsible persons need review');
     if (!targets.trim()) checks.push('measurable targets and counting methods need review');
     if (!reviewedBy.trim() || !approvedBy.trim()) checks.push('reviewer or approver details are missing');
-    const arithmetic = [...budgetFigures.matchAll(/([0-9,]+(?:\\.[0-9]{1,2})?)\\s*\\+\\s*([0-9,]+(?:\\.[0-9]{1,2})?)\\s*=\\s*([0-9,]+(?:\\.[0-9]{1,2})?)/g)];
+    const arithmetic = [...budgetFigures.matchAll(/([0-9,]+(?:\.[0-9]{1,2})?)\s*\+\s*([0-9,]+(?:\.[0-9]{1,2})?)\s*=\s*([0-9,]+(?:\.[0-9]{1,2})?)/g)];
     arithmetic.forEach(match => {
       const a=Number(match[1].replace(/,/g,'')), b=Number(match[2].replace(/,/g,'')), total=Number(match[3].replace(/,/g,''));
       if (Math.abs(a+b-total)>0.01) checks.push('budget arithmetic mismatch: ' + match[0]);
     });
     setTitle(docTitle);
-    setDocumentText(draft);
+    setDocumentText(finalDraft);
     setSaved(false);
-    setNotice('Your full professional working draft is ready. Review and replace bracketed fields before use.');
+    setNotice('Professional draft created. ' + (checks.length ? 'Quality review required: ' + checks.join('; ') + '.' : 'Initial completeness checks passed. Verify source records before approval.'));
     setTimeout(() => document.getElementById('workspace')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
 
