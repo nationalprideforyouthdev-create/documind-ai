@@ -165,9 +165,9 @@ function buildProfessionalDraft(kind, brief, title, subtype) {
 
 function buildUniversalAutoSections({budgetFigures, targets, timelines, tablesNeeded}) {
   const makeRows = (raw, headers) => {
-    const lines = String(raw || '').split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+    const lines = String(raw || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
     if (!lines.length) return [headers, ['To Be Confirmed', 'No verified information supplied']];
-    const parsed = lines.map(line => line.includes('|') ? line.split('|').map(x => x.trim()) : line.includes('\\t') ? line.split('\\t').map(x => x.trim()) : [line]);
+    const parsed = lines.map(line => line.includes('|') ? line.split('|').map(x => x.trim()) : line.includes('\t') ? line.split('\t').map(x => x.trim()) : [line]);
     const first = parsed[0];
     const headerLike = first.length > 1 && first.some(x => /activity|date|owner|responsible|amount|budget|target|indicator|evidence|item|quantity|rate|total|method/i.test(x));
     const out = headerLike ? [first, ...parsed.slice(1)] : [headers, ...parsed.map(row => row.length === 1 ? [row[0], 'To Be Confirmed'] : row)];
@@ -187,7 +187,7 @@ function buildUniversalAutoSections({budgetFigures, targets, timelines, tablesNe
   parts.push('Budget chart: use only verified numeric budget rows. If amounts cannot be extracted reliably, mark Chart To Be Confirmed.');
   parts.push('Targets chart: use verified targets and keep cumulative and unique counts separate.');
   parts.push('Gantt timeline: use confirmed dates and activities. Missing dates remain To Be Confirmed.');
-  return parts.join('\\n');
+  return parts.join('\n');
 }
 function runUniversalQualityChecks({period, purpose, budgetFigures, targets, timelines, preparedBy, reviewedBy, approvedBy, documentText}) {
   const checks = [];
@@ -199,20 +199,20 @@ function runUniversalQualityChecks({period, purpose, budgetFigures, targets, tim
   if (!budgetFigures.trim()) add('Budget', 'Budget To Be Confirmed; no amounts have been invented');
   if (!targets.trim()) add('Targets', 'Targets To Be Confirmed; no targets have been invented');
   if (!timelines.trim()) add('Responsibility', 'dates, owners and evidence need confirmation');
-  const equations = [...String(budgetFigures).matchAll(/([0-9,]+(?:\\.[0-9]{1,2})?)\\s*\\+\\s*([0-9,]+(?:\\.[0-9]{1,2})?)\\s*=\\s*([0-9,]+(?:\\.[0-9]{1,2})?)/g)];
+  const equations = [...String(budgetFigures).matchAll(/([0-9,]+(?:\.[0-9]{1,2})?)\s*\+\s*([0-9,]+(?:\.[0-9]{1,2})?)\s*=\s*([0-9,]+(?:\.[0-9]{1,2})?)/g)];
   equations.forEach(m => {
     const a=Number(m[1].replace(/,/g,'')), b=Number(m[2].replace(/,/g,'')), total=Number(m[3].replace(/,/g,''));
     if (Math.abs(a+b-total)>0.01) add('Mathematics', 'calculation does not reconcile: ' + m[0]);
   });
-  if (budgetFigures.trim() && !equations.length && !/\\btotal\\b|=/.test(budgetFigures)) add('Mathematics', 'show calculations and reconciled totals for each budget subtotal');
-  const dates=[...String(timelines).matchAll(/\\b(20\\d{2}-\\d{2}-\\d{2})\\b/g)].map(m=>m[1]);
+  if (budgetFigures.trim() && !equations.length && !/\btotal\b|=/.test(budgetFigures)) add('Mathematics', 'show calculations and reconciled totals for each budget subtotal');
+  const dates=[...String(timelines).matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].map(m=>m[1]);
   for(let i=1;i<dates.length;i++) if(new Date(dates[i])<new Date(dates[i-1])) { add('Date Logic', 'timeline dates are not chronological'); break; }
   if (timelines.trim()) {
-    const rows=timelines.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-    if (rows.length && rows.some(row => !/(responsible|owner|lead|person|assigned|\\|)/i.test(row))) add('Activity Ownership', 'confirm a named owner for every activity');
+    const rows=timelines.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+    if (rows.length && rows.some(row => !/(responsible|owner|lead|person|assigned|\|)/i.test(row))) add('Activity Ownership', 'confirm a named owner for every activity');
     if (!/evidence|verification|register|report|photo|receipt/i.test(timelines)) add('Evidence', 'identify evidence for each activity');
   }
-  if (documentText && /(^|\\n)\\s*[#*_]/m.test(documentText)) add('Clean Text', 'remove markdown symbols from the final document');
+  if (documentText && /(^|\n)\s*[#*_]/m.test(documentText)) add('Clean Text', 'remove markdown symbols from the final document');
   if (documentText && !/ANNEXES AND SUPPORTING DOCUMENTS/i.test(documentText)) add('Annex', 'add annex list or state None');
   return checks;
 }
