@@ -144,7 +144,8 @@ function buildProfessionalDraft(kind, brief, title) {
 
 function App() {
   const [prompt, setPrompt] = useState('');
-  const [kind, setKind] = useState('Reports');
+  const [kind, setKind] = useState('Reporting');
+  const [documentSubtype, setDocumentSubtype] = useState('Annual Report');
   const [notice, setNotice] = useState('');
   const [title, setTitle] = useState('');
   const [documentText, setDocumentText] = useState('');
@@ -181,9 +182,9 @@ function App() {
       return;
     }
     const heading = prompt.trim().split(/[.!?\n]/)[0].slice(0, 90);
-    const docTitle = heading || kind + ' Draft';
+    const docTitle = heading || documentSubtype + ' Draft';
     const brief = [
-      'DOCUMENT TYPE: '+kind,
+      'DOCUMENT CATEGORY: '+kind,\n      'DOCUMENT TYPE: '+documentSubtype,
       'PERIOD COVERED: '+(period||'Not specified'),
       'PURPOSE AND INTENDED READERS: '+(purpose||'Not specified'),
       'MAIN CONTENT: '+prompt.trim(),
@@ -209,7 +210,7 @@ function App() {
 
   function saveDraft() {
     if (!documentText.trim()) return;
-    const item = { title: title || 'Untitled document', kind, content: documentText, savedAt: new Date().toISOString() };
+    const item = { title: title || 'Untitled document', kind: documentSubtype, content: documentText, savedAt: new Date().toISOString() };
     try {
       const existing = JSON.parse(localStorage.getItem('documind-drafts') || '[]');
       const next = [item, ...existing.filter(d => d.title !== item.title)].slice(0, 20);
@@ -443,7 +444,7 @@ function App() {
       if (!existing.length) { setNotice('No saved drafts were found on this device yet.'); return; }
       const latest = item || existing[0];
       setTitle(latest.title);
-      setKind(latest.kind);
+      setDocumentSubtype(latest.kind || 'Annual Report');\n      setKind(Object.entries(documentOptions).find(([,items])=>items.includes(latest.kind))?.[0]||'Reporting');
       setDocumentText(latest.content);
       setSaved(true);
       setNotice('Your most recently saved draft is open.');
@@ -494,7 +495,7 @@ function App() {
         <form className="prompt-card" onSubmit={startDraft}>
           <div className="prompt-head"><span className="sparkle-box"><Sparkles size={19}/></span><div><b>New document</b><small>Generate a complete professional working draft</small></div><span className="draft-tag">NEW DRAFT</span></div>
           <label htmlFor="document-type">Document type</label>
-          <div className="select-wrap"><select id="document-type" value={kind} onChange={e=>setKind(e.target.value)}>{Object.entries(documentOptions).flatMap(([group,items])=>[<optgroup key={group} label={group}>{items.map(item=><option key={item} value={group}>{item}</option>)}</optgroup>])}</select><ChevronDown size={17}/></div>
+          <div className="select-wrap"><select id="document-type" value={documentSubtype} onChange={e=>{const selected=e.target.value;setDocumentSubtype(selected);setKind(Object.entries(documentOptions).find(([,items])=>items.includes(selected))?.[0]||'Reporting');}}>{Object.entries(documentOptions).flatMap(([group,items])=>[<optgroup key={group} label={group}>{items.map(item=><option key={item} value={item}>{item}</option>)}</optgroup>])}</select><ChevronDown size={17}/></div>
           <div className="universal-fields">
             <div><label htmlFor="period">Period covered</label><input id="period" value={period} onChange={e=>setPeriod(e.target.value)} placeholder="e.g. January–December 2027"/></div>
             <div><label htmlFor="prepared-by-input">Prepared by</label><input id="prepared-by-input" value={preparedBy} onChange={e=>setPreparedBy(e.target.value)} placeholder="Francis Banda, Executive Director"/></div>
