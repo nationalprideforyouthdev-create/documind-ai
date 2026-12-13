@@ -516,6 +516,39 @@ function App() {
     drawSimpleBarChart('TARGET INDICATORS - BAR CHART', targets, '');
     pdf.setFont('helvetica','italic'); pdf.setFontSize(7.5); pdf.setTextColor(110,116,133);
     pdf.text('Source: Budget Detail and Targets and Counting Methods tables supplied in this document.', margin, Math.min(y+1,bottomLimit));
+
+    const timelineRows = String(timelines || '').split(/\r?\n/).map(line => line.trim()).filter(line => line.includes('|')).map(line => {
+      const cells = line.split('|').map(cell => cell.trim());
+      const dates = cells.slice(1).flatMap(cell => (cell.match(/20\d{2}-\d{2}-\d{2}/g) || []).map(value => new Date(value))).filter(date => !Number.isNaN(date.getTime()));
+      return dates.length >= 2 ? {label: cells[0], start: dates[0], end: dates[1]} : null;
+    }).filter(Boolean).slice(0,10);
+    if (timelineRows.length) {
+      const minDate = Math.min(...timelineRows.map(row => row.start.getTime()));
+      const maxDate = Math.max(...timelineRows.map(row => row.end.getTime()));
+      const span = Math.max(1, maxDate - minDate);
+      if (y + 25 + timelineRows.length * 12 > bottomLimit) addPage();
+      y += 5; pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(10,92,46);
+      pdf.text('MASTER IMPLEMENTATION GANTT CHART', margin, y); y += 8;
+      const labelWidth = 48, chartWidth = contentWidth - labelWidth;
+      timelineRows.forEach(row => {
+        if (y + 10 > bottomLimit) addPage();
+        pdf.setFont('helvetica','normal'); pdf.setFontSize(7.2); pdf.setTextColor(74,74,74);
+        pdf.text(pdf.splitTextToSize(row.label,labelWidth-3)[0] || '', margin, y+3);
+        pdf.setFillColor(235,241,237); pdf.rect(margin+labelWidth,y,chartWidth,4,'F');
+        const left = (row.start.getTime()-minDate)/span*chartWidth;
+        const width = Math.max(1.5,(row.end.getTime()-row.start.getTime())/span*chartWidth);
+        pdf.setFillColor(10,92,46); pdf.rect(margin+labelWidth+left,y,width,4,'F');
+        pdf.setFontSize(6.5); pdf.setTextColor(110,116,133);
+        pdf.text(row.start.toISOString().slice(0,10)+' to '+row.end.toISOString().slice(0,10),margin+labelWidth,y+9);
+        y += 12;
+      });
+      y += 6;
+    } else {
+      pdf.setFont('helvetica','italic'); pdf.setFontSize(8); pdf.setTextColor(110,116,133);
+      if (y + 12 > bottomLimit) addPage();
+      pdf.text('Gantt chart: To Be Confirmed. Provide start and end dates for each activity in the timeline input.', margin, y+2);
+      y += 8;
+    }
     drawFooter();
     try {
       const mainBytes=pdf.output('arraybuffer'), finalPdf=await PDFDocument.create();
