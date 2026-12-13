@@ -71,3 +71,15 @@
 .cover-logo-selected img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid #e5e2ee;border-radius:7px;padding:3px}
 .cover-logo-selected span{flex:1;overflow-wrap:anywhere}
 .cover-logo-selected button{border:0;background:transparent;color:#9a5264;font-weight:700;cursor:pointer}
+
+/* NPYDF Universal Edition */
+.universal-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 8px;padding:16px;border:1px solid #dce9df;border-radius:11px;background:#f8fbf8}
+.universal-fields>div{min-width:0}
+.universal-fields .wide-field{grid-column:1/-1}
+.universal-fields label{color:#285b3b}
+.universal-fields input,.universal-fields textarea{width:100%;padding:10px 11px;border:1px solid #d7e1d9;border-radius:8px;background:#fff;color:#263b2c;font:12px/1.5 'DM Sans',sans-serif;resize:vertical}
+.universal-fields input:focus,.universal-fields textarea:focus{outline:none;border-color:#0a5c2e;box-shadow:0 0 0 3px #0a5c2e15}
+.prompt-card .select-wrap select{border-color:#d7e1d9}
+.prompt-card .primary-btn{background:#0a5c2e;box-shadow:0 8px 20px #0a5c2e20}
+.prompt-card .primary-btn:hover{background:#084b25}
+@media(max-width:680px){.universal-fields{grid-template-columns:1fr;padding:12px}.universal-fields .wide-field{grid-column:auto}}
