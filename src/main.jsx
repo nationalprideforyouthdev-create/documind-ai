@@ -484,6 +484,38 @@ function App() {
       y += 4;
     }
 
+
+    const drawSimpleBarChart = (chartTitle, raw, unitLabel) => {
+      const items = String(raw || '').split(/\r?\n/).map(line => line.trim()).filter(line => line.includes('|')).map(line => {
+        const cells = line.split('|').map(x => x.trim());
+        if (cells.length < 2 || /^(item|category|indicator|target|budget)/i.test(cells[0])) return null;
+        const amountText = cells.slice(1).join(' ');
+        const match = amountText.match(/(?:K|ZMW|USD)?\s*([0-9][0-9,]*(?:\.[0-9]+)?)/i);
+        if (!match) return null;
+        return {label: cells[0], value: Number(match[1].replace(/,/g,''))};
+      }).filter(item => item && Number.isFinite(item.value) && item.value > 0).slice(0,10);
+      if (!items.length) return;
+      if (y + 28 + items.length * 12 > bottomLimit) addPage();
+      y += 5;
+      pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(10,92,46);
+      pdf.text(chartTitle, margin, y); y += 8;
+      const maxValue = Math.max(...items.map(item=>item.value));
+      const labelWidth = 43, valueWidth = 24, barMax = contentWidth-labelWidth-valueWidth-5;
+      items.forEach(item => {
+        if (y + 9 > bottomLimit) addPage();
+        pdf.setFont('helvetica','normal'); pdf.setFontSize(7.5); pdf.setTextColor(74,74,74);
+        pdf.text(pdf.splitTextToSize(item.label,labelWidth-2)[0] || '', margin, y+3);
+        pdf.setFillColor(235,241,237); pdf.rect(margin+labelWidth,y,barMax,4,'F');
+        pdf.setFillColor(10,92,46); pdf.rect(margin+labelWidth,y,Math.max(1,barMax*item.value/maxValue),4,'F');
+        pdf.setTextColor(74,74,74); pdf.text(unitLabel + item.value.toLocaleString(), margin+labelWidth+barMax+3, y+3);
+        y += 10;
+      });
+      y += 7;
+    };
+    drawSimpleBarChart('BUDGET ALLOCATION - BAR CHART', budgetFigures, 'K');
+    drawSimpleBarChart('TARGET INDICATORS - BAR CHART', targets, '');
+    pdf.setFont('helvetica','italic'); pdf.setFontSize(7.5); pdf.setTextColor(110,116,133);
+    pdf.text('Source: Budget Detail and Targets and Counting Methods tables supplied in this document.', margin, Math.min(y+1,bottomLimit));
     drawFooter();
     try {
       const mainBytes=pdf.output('arraybuffer'), finalPdf=await PDFDocument.create();
