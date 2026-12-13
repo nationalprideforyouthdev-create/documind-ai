@@ -417,9 +417,47 @@ function App() {
     pdf.text('Generated ' + new Date().toLocaleDateString(), margin + 7, y + 27);
     y = Math.max(y + 45, titleY + 8);
 
-    exportText.split(/\r?\n/).forEach(paragraph => {
-      const line = paragraph.trim();
-      if (!line) { y += 3; return; }
+    const exportLines = exportText.split(/\r?\n/);
+    for (let lineIndex = 0; lineIndex < exportLines.length; lineIndex += 1) {
+      const line = exportLines[lineIndex].trim();
+      if (!line) { y += 3; continue; }
+      if (line.startsWith('AUTO TABLE - ')) {
+        const tableTitle = line.replace('AUTO TABLE - ', '');
+        const tableRows = [];
+        let cursor = lineIndex + 1;
+        while (cursor < exportLines.length && exportLines[cursor].includes('|')) {
+          tableRows.push(exportLines[cursor].split('|').map(cell => cell.trim()));
+          cursor += 1;
+        }
+        if (tableRows.length) {
+          if (y + 12 > bottomLimit) addPage();
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.setTextColor(10, 92, 46);
+          pdf.text(tableTitle, margin, y + 2); y += 7;
+          const cols = Math.max(...tableRows.map(row => row.length));
+          const colWidth = contentWidth / cols;
+          tableRows.forEach((row, rowIndex) => {
+            const cells = Array.from({length: cols}, (_, col) => pdf.splitTextToSize(row[col] || 'To Be Confirmed', colWidth - 4));
+            const rowHeight = Math.max(9, ...cells.map(cell => cell.length * 3.4 + 4));
+            if (y + rowHeight > bottomLimit) addPage();
+            if (rowIndex === 0) pdf.setFillColor(11, 61, 46);
+            else if (rowIndex % 2 === 0) pdf.setFillColor(244, 247, 245);
+            else pdf.setFillColor(255, 255, 255);
+            pdf.setDrawColor(184, 200, 190); pdf.setLineWidth(0.2);
+            pdf.rect(margin, y, contentWidth, rowHeight, 'FD');
+            for (let col = 0; col < cols; col += 1) {
+              if (col > 0) pdf.line(margin + col * colWidth, y, margin + col * colWidth, y + rowHeight);
+              pdf.setFont('helvetica', rowIndex === 0 ? 'bold' : 'normal');
+              pdf.setFontSize(7.5);
+              pdf.setTextColor(rowIndex === 0 ? 255 : 74, rowIndex === 0 ? 255 : 74, rowIndex === 0 ? 255 : 74);
+              pdf.text(cells[col], margin + col * colWidth + 2, y + 4 + (rowIndex === 0 ? 0 : 0));
+            }
+            y += rowHeight;
+          });
+          y += 5;
+          lineIndex = cursor - 1;
+          continue;
+        }
+      }
       const upperHeading = line.length < 90 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line) && /[A-Z]/.test(line);
       const titleCaseHeading = line.length < 75 && headingNames.has(line.toLowerCase());
       const isHeading = upperHeading || titleCaseHeading;
@@ -430,30 +468,21 @@ function App() {
       pdf.setFont('helvetica', isHeading ? 'bold' : 'normal');
       pdf.setFontSize(isHeading ? 11 : 10.2);
       const wrapped = pdf.splitTextToSize(bodyText, textWidth);
-
       if (isHeading) {
         if (y + lineHeight * wrapped.length + 8 > bottomLimit) addPage();
-        y += 3;
-        pdf.setFillColor(245, 197, 24);
-        pdf.roundedRect(margin, y - 4.2, 2, 6, 0.7, 0.7, 'F');
+        y += 3; pdf.setFillColor(197, 150, 26); pdf.roundedRect(margin, y - 4.2, 2, 6, 0.7, 0.7, 'F');
         pdf.setTextColor(10, 92, 46);
         wrapped.forEach((part, index) => pdf.text(part, margin + 5, y + index * lineHeight));
-        y += wrapped.length * lineHeight + 3;
-        return;
+        y += wrapped.length * lineHeight + 3; continue;
       }
-
       pdf.setTextColor(48, 55, 50);
       wrapped.forEach((part, index) => {
         if (y + lineHeight > bottomLimit) addPage();
-        if (index === 0 && isBullet) {
-          pdf.setFillColor(10, 92, 46);
-          pdf.circle(margin + 1.2, y - 1.2, 0.65, 'F');
-        }
-        pdf.text(part, margin + (isBullet ? 5 : 0), y);
-        y += lineHeight;
+        if (index === 0 && isBullet) { pdf.setFillColor(10, 92, 46); pdf.circle(margin + 1.2, y - 1.2, 0.65, 'F'); }
+        pdf.text(part, margin + (isBullet ? 5 : 0), y); y += lineHeight;
       });
       y += 4;
-    });
+    }
 
     drawFooter();
     try {
