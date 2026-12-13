@@ -16,13 +16,13 @@ const categories = [
   { name: 'Communications', detail: 'Official, invitation and partnership letters', icon: Mail }
 ];
 const documentOptions = {
-  Governance: ['Constitution','Policies','Board Minutes','AGM Reports','Resolutions','Appointment Letters','Safeguarding Policy'],
-  Planning: ['Work Plan','Strategic Plan','Annual Plan','Project Plan','Activity Plan'],
-  Funding: ['Donor Proposal','Concept Note','CDF Application','MYSA Application','Budget','Budget Narrative'],
+  Governance: ['Constitution','Policies','Safeguarding Policy','Board Minutes','AGM Reports','Board Resolutions','Appointment Letters','MoU / Agreement','Terms of Reference'],
+  Planning: ['Strategic Plan','Work Plan','Annual Plan','Quarterly Plan','Project Plan','Activity Plan'],
+  Funding: ['Project Proposal','Donor Proposal','Concept Note','CDF Application','MYSA Application','Budget','Budget Narrative','Bill of Quantities'],
   Reporting: ['Monthly Report','Quarterly Report','Annual Report','Impact Report','Evaluation Report'],
-  Programmes: ['Training Manual','Mentorship Guide','Farm Business Plan','Enterprise Business Plan'],
-  Administration: ['Membership Form','Attendance Register','Asset Register','Cash Book','Procurement Record'],
-  Communications: ['Official Letter','Invitation Letter','Partnership Letter','Recommendation Request','Press Statement','Brochure']
+  Programmes: ['Training Manual','Mentorship Guide','Farm Business Plan','Enterprise Business Plan','Training Programme'],
+  Administration: ['Membership Form','Attendance Register','Asset Register','Cash Book','Procurement Record','Staff Profile / CV'],
+  Communications: ['Official Letter','Invitation Letter','Partnership Letter','Recommendation Request','Press Statement','Brochure','Partnership Agreement']
 };
 
 const subtypeSections = {
@@ -275,7 +275,7 @@ function App() {
       'REVIEWED BY: ' + reviewedBy,
       'APPROVED BY: ' + approvedBy,
       'ANNEXES: ' + (annexes || 'Not specified')
-    ].join('\\n\\n');
+    ].join('\n\n');
     const generatedAiPrompt = [
       'You are helping prepare a formal document for National Pride for Youth Development Foundation (NPYDF), Zambia.',
       'Follow the supplied facts exactly. Do not invent names, dates, figures, legal status, signatures or evidence. Mark missing information To Be Confirmed.',
@@ -287,7 +287,7 @@ function App() {
       brief,
       '',
       'Return the complete document text, including tables in pipe-separated rows so they can be converted into formatted Word and PDF tables.'
-    ].join('\\n');
+    ].join('\n');
     setAiPromptText(generatedAiPrompt);
     const draft = buildProfessionalDraft(kind, brief, docTitle, documentSubtype).replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
     const approvalBlock = [
