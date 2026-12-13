@@ -259,12 +259,12 @@ function App() {
       const a=Number(match[1].replace(/,/g,'')), b=Number(match[2].replace(/,/g,'')), total=Number(match[3].replace(/,/g,''));
       if (Math.abs(a+b-total)>0.01) checks.push('budget arithmetic mismatch: ' + match[0]);
     });
-    if (budgetFigures.trim() && !(/[=]/.test(budgetFigures) || /\\btotal\\b/i.test(budgetFigures))) checks.push('show additions and reconciled totals for every budget section');
+    if (budgetFigures.trim() && !(/[=]/.test(budgetFigures) || /\btotal\b/i.test(budgetFigures))) checks.push('show additions and reconciled totals for every budget section');
     if (timelines.trim()) {
-      const dates=[...timelines.matchAll(/\\b(20\\d{2}-\\d{2}-\\d{2})\\b/g)].map(m=>m[1]);
+      const dates=[...timelines.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].map(m=>m[1]);
       for(let i=1;i<dates.length;i++) if(new Date(dates[i])<new Date(dates[i-1])) { checks.push('timeline dates are not in chronological order'); break; }
-      const rows=timelines.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-      if(rows.length>1 && rows.some(row=>!/(responsible|owner|lead|person|assigned|\\|)/i.test(row))) checks.push('confirm that every activity has a named responsible person');
+      const rows=timelines.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      if(rows.length>1 && rows.some(row=>!/(responsible|owner|lead|person|assigned|\|)/i.test(row))) checks.push('confirm that every activity has a named responsible person');
     }
     setTitle(docTitle);
     setDocumentText(finalDraft);
@@ -440,7 +440,7 @@ function App() {
       cover.drawRectangle({x:58,y:190,width:479,height:1,color:rgb(.86,.86,.91)});
       [['PERIOD',period||'Not specified'],['PREPARED BY',preparedBy||'Francis Banda, Executive Director'],['ORGANISATION',organisation||'NPYDF'],['DATE',new Date().toLocaleDateString()]].forEach(([label,value],i)=>{const yy=160-i*27;cover.drawText(label,{x:58,y:yy,size:8,font:bold,color:muted});cover.drawText(String(value).slice(0,85),{x:180,y:yy,size:10,font,color:navy});});
       cover.drawText('Building a Pride of Empowered Youths, One Youth at a Time.',{x:58,y:55,size:9,font,color:muted});
-      const tocEntries = documentText.split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
+      const tocEntries = documentText.split(/\r?\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
       if(documentText.length>3500&&tocEntries.length>3){
         const toc=finalPdf.addPage(size);
         toc.drawRectangle({x:0,y:size[1]-15,width:size[0],height:15,color:navy});
@@ -463,15 +463,15 @@ function App() {
   async function exportWord() {
     if (!documentText.trim()) return;
     try {
-      const lines = documentText.split(/\\r?\\n/);
+      const lines = documentText.split(/\r?\n/);
       const headingNames = new Set([...Object.values(sectionMap).flat(), ...Object.values(subtypeSections).flat()].map(x => x.toUpperCase()));
       const bodyParagraphs = lines.map(line => {
         const value = line.trim();
         const isHeading = value.length > 0 && value.length < 90 &&
           (/^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(value) && /[A-Z]/.test(value) || headingNames.has(value.toUpperCase()));
-        const isBullet = /^[-•]\\s+/.test(value);
+        const isBullet = /^[-•]\s+/.test(value);
         return new Paragraph({
-          children: [new TextRun({ text: isBullet ? value.replace(/^[-•]\\s+/, '') : (value || ' '), bold: isHeading, font: 'Calibri', size: isHeading ? 24 : 21, color: isHeading ? '0A5C2E' : '333333' })],
+          children: [new TextRun({ text: isBullet ? value.replace(/^[-•]\s+/, '') : (value || ' '), bold: isHeading, font: 'Calibri', size: isHeading ? 24 : 21, color: isHeading ? '0A5C2E' : '333333' })],
           heading: isHeading ? HeadingLevel.HEADING_1 : undefined,
           bullet: isBullet ? { indent: 360 } : undefined,
           alignment: isHeading ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
@@ -505,7 +505,7 @@ function App() {
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 150 }, children: [new TextRun({ text: 'Registered Youth Organisation  |  Registered 22 June 2026', font: 'Calibri', size: 16, color: '555555' })] }),
         new Paragraph({ children: [new PageBreak()] })
       ];
-      const tocEntries = documentText.split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
+      const tocEntries = documentText.split(/\r?\n/).map(line=>line.trim()).filter(line=>line.length>2&&line.length<85&&line===line.toUpperCase()&&/[A-Z]/.test(line)&&!['NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)','FINAL REVIEW AND APPROVAL'].includes(line));
       const contentsPage = documentText.length>3500&&tocEntries.length>3 ? [
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 260 }, children: [new TextRun({ text: 'TABLE OF CONTENTS', bold: true, font: 'Calibri', size: 30, color: '0A5C2E' })] }),
         ...tocEntries.slice(0,32).map((entry,i)=>new Paragraph({ children:[new TextRun({text:String(i+1).padStart(2,'0')+'.  '+entry,font:'Calibri',size:21,color:'0A5C2E'})], spacing:{after:110} })),
