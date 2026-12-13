@@ -174,7 +174,7 @@ function App() {
   const [savedDrafts, setSavedDrafts] = useState([]);
   const [attachments, setAttachments] = useState([]);
   const [coverLogo, setCoverLogo] = useState(null);
-  const [preparedBy, setPreparedBy] = useState('');
+  const [preparedBy, setPreparedBy] = useState('Francis Banda, Executive Director and Chairperson');
   const [organisation, setOrganisation] = useState('National Pride for Youth Development Foundation (NPYDF)');
   const [period, setPeriod] = useState('');
   const [purpose, setPurpose] = useState('');
@@ -184,7 +184,7 @@ function App() {
   const [budgetFigures, setBudgetFigures] = useState('');
   const [targets, setTargets] = useState('');
   const [timelines, setTimelines] = useState('');
-  const [signatories, setSignatories] = useState('Prepared By: Francis Banda, Executive Director and Chairperson\nReviewed By: Artness Banda, Secretary\nApproved By: Annie Mwanza, Treasurer');
+  const [signatories, setSignatories] = useState('');
   const [annexes, setAnnexes] = useState('');
   useEffect(() => {
     try { setSavedDrafts(JSON.parse(localStorage.getItem('documind-drafts') || '[]')); } catch { setSavedDrafts([]); }
@@ -234,7 +234,8 @@ function App() {
       'APPROVED BY',
       approvedBy || 'Annie Mwanza, Treasurer',
       'Signature: ____________________________________',
-      'Date: _________________________________________'
+      'Date: _________________________________________',
+      ...(signatories.trim() ? ['', 'ADDITIONAL SIGNATURE REQUIREMENTS', signatories] : [])
     ].join('\n');
     const finalDraft = draft.replace(
       /PREPARED BY: \[Full name \/ Organisation\][\s\S]*$/,
@@ -258,6 +259,13 @@ function App() {
       const a=Number(match[1].replace(/,/g,'')), b=Number(match[2].replace(/,/g,'')), total=Number(match[3].replace(/,/g,''));
       if (Math.abs(a+b-total)>0.01) checks.push('budget arithmetic mismatch: ' + match[0]);
     });
+    if (budgetFigures.trim() && !(/[=]/.test(budgetFigures) || /\\btotal\\b/i.test(budgetFigures))) checks.push('show additions and reconciled totals for every budget section');
+    if (timelines.trim()) {
+      const dates=[...timelines.matchAll(/\\b(20\\d{2}-\\d{2}-\\d{2})\\b/g)].map(m=>m[1]);
+      for(let i=1;i<dates.length;i++) if(new Date(dates[i])<new Date(dates[i-1])) { checks.push('timeline dates are not in chronological order'); break; }
+      const rows=timelines.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+      if(rows.length>1 && rows.some(row=>!/(responsible|owner|lead|person|assigned|\\|)/i.test(row))) checks.push('confirm that every activity has a named responsible person');
+    }
     setTitle(docTitle);
     setDocumentText(finalDraft);
     setSaved(false);
@@ -605,7 +613,7 @@ function App() {
             <div className="wide-field"><label htmlFor="budget-figures">Budget figures and calculations</label><textarea id="budget-figures" rows="2" value={budgetFigures} onChange={e=>setBudgetFigures(e.target.value)} placeholder="Enter each amount, quantity, rate and total."/></div>
             <div className="wide-field"><label htmlFor="targets">Targets and counting methods</label><textarea id="targets" rows="2" value={targets} onChange={e=>setTargets(e.target.value)} placeholder="State each target and how it will be counted."/></div>
             <div className="wide-field"><label htmlFor="timelines">Dates, timelines and responsible persons</label><textarea id="timelines" rows="2" value={timelines} onChange={e=>setTimelines(e.target.value)} placeholder="Activity, date, target and owner."/></div>
-            <div className="wide-field"><label htmlFor="signatories">Signatures required</label><textarea id="signatories" rows="2" value={signatories} onChange={e=>setSignatories(e.target.value)}/></div>
+            <div className="wide-field"><label htmlFor="signatories">Additional signatures required (optional)</label><textarea id="signatories" rows="2" value={signatories} onChange={e=>setSignatories(e.target.value)} placeholder="Add any other signatories or special signature instructions."/></div>
             <div className="wide-field"><label htmlFor="annexes">Annexes and attachments</label><textarea id="annexes" rows="2" value={annexes} onChange={e=>setAnnexes(e.target.value)} placeholder="List supporting documents to attach."/></div>
           </div>
           <label htmlFor="prompt">Main content and facts (plain sentences)</label>
