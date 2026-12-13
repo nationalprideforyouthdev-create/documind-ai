@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx';
+import { AlignmentType, Document, Footer, Header, HeadingLevel, PageBreak, PageNumber, Packer, Paragraph, TextRun } from 'docx';
 import { jsPDF } from 'jspdf';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { createRoot } from 'react-dom/client';
@@ -427,39 +427,63 @@ function App() {
   async function exportWord() {
     if (!documentText.trim()) return;
     try {
-      const paragraphs = documentText.split('\n').map(line => {
-        const isHeading = line.trim().length > 0 && line.trim().length < 85 && /^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(line.trim()) && /[A-Z]/.test(line.trim());
+      const lines = documentText.split(/\\r?\\n/);
+      const headingNames = new Set(Object.values(sectionMap).flat().map(x => x.toUpperCase()));
+      const bodyParagraphs = lines.map(line => {
+        const value = line.trim();
+        const isHeading = value.length > 0 && value.length < 90 &&
+          (/^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(value) && /[A-Z]/.test(value) || headingNames.has(value.toUpperCase()));
+        const isBullet = /^[-•]\\s+/.test(value);
         return new Paragraph({
-          text: line || ' ',
+          children: [new TextRun({ text: isBullet ? value.replace(/^[-•]\\s+/, '') : (value || ' '), bold: isHeading, font: 'Calibri', size: isHeading ? 24 : 21, color: isHeading ? '0A5C2E' : '333333' })],
           heading: isHeading ? HeadingLevel.HEADING_1 : undefined,
-          spacing: { before: isHeading ? 220 : 0, after: isHeading ? 100 : 140 },
+          bullet: isBullet ? { indent: 360 } : undefined,
+          alignment: isHeading ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
+          spacing: { before: isHeading ? 260 : 0, after: isHeading ? 120 : 110, line: 276 },
           keepNext: isHeading,
-          children: [new TextRun({ text: line || ' ', bold: isHeading })]
+          border: isHeading ? { bottom: { color: 'F5C518', space: 4, value: 'single', size: 8 } } : undefined
         });
       });
+      const header = new Header({ children: [new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [new TextRun({ text: 'NPYDF  |  NYDC 0008509  |  CHIPATA, EASTERN PROVINCE, ZAMBIA', font: 'Calibri', size: 16, bold: true, color: '0A5C2E' })],
+        border: { bottom: { color: 'F5C518', space: 5, value: 'single', size: 8 } }
+      })] });
+      const footer = new Footer({ children: [new Paragraph({
+        alignment: AlignmentType.CENTER,
+        children: [
+          new TextRun({ text: 'National Pride for Youth Development Foundation  |  Building a Pride of Empowered Youths, One Youth at a Time.  |  Page ', font: 'Calibri', size: 15, color: '666666' }),
+          new TextRun({ children: [PageNumber.CURRENT], font: 'Calibri', size: 15, color: '666666' })
+        ]
+      })] });
+      const cover = [
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 700, after: 140 }, children: [new TextRun({ text: 'NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION', bold: true, font: 'Calibri', size: 28, color: '0A5C2E' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 90 }, children: [new TextRun({ text: 'NPYDF  |  NYDC REGISTRATION NO. NYDC 0008509', font: 'Calibri', size: 19, color: '555555' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 500 }, children: [new TextRun({ text: 'Building a Pride of Empowered Youths, One Youth at a Time.', italics: true, font: 'Calibri', size: 20, color: '0A5C2E' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 300, after: 180 }, children: [new TextRun({ text: (title || documentSubtype).toUpperCase(), bold: true, font: 'Calibri', size: 36, color: '0A5C2E' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 350 }, children: [new TextRun({ text: documentSubtype.toUpperCase(), bold: true, font: 'Calibri', size: 22, color: '666666' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Period Covered: ' + (period || 'Not specified'), font: 'Calibri', size: 21 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 150 }, children: [new TextRun({ text: 'Prepared By: ' + (preparedBy || 'Francis Banda, Executive Director and Chairperson'), font: 'Calibri', size: 21 })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Head Office: Plot No. 5683/5 Off Kalindawalo Road, Kalongwezi Extension, Chipata, Eastern Province, Zambia', font: 'Calibri', size: 17, color: '555555' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Operational Base: Chinjala Central, Kasenengwa, Chipata', font: 'Calibri', size: 17, color: '555555' })] }),
+        new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 150 }, children: [new TextRun({ text: 'Registered Youth Organisation  |  Registered 22 June 2026', font: 'Calibri', size: 16, color: '555555' })] }),
+        new Paragraph({ children: [new PageBreak()] })
+      ];
       const doc = new Document({
-        creator: 'DOCUMIND AI',
-        title: title || 'Untitled document',
-        description: 'Document created with DOCUMIND AI',
+        creator: 'National Pride for Youth Development Foundation',
+        title: title || documentSubtype,
+        description: 'NPYDF professional document',
         styles: {
           default: {
-            document: {
-              run: { font: 'Calibri', size: 21, color: '333333' },
-              paragraph: { spacing: { line: 300, after: 120 } }
-            }
-          },
-          paragraphStyles: [
-            { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Normal', quickFormat: true,
-              run: { font: 'Calibri', size: 28, bold: true, color: '0A5C2E' },
-              paragraph: { spacing: { before: 260, after: 120 }, outlineLevel: 0 } }
-          ]
+            document: { run: { font: 'Calibri', size: 21, color: '333333' }, paragraph: { alignment: AlignmentType.JUSTIFIED, spacing: { line: 276, after: 110 } } },
+            heading1: { run: { font: 'Calibri', size: 24, bold: true, color: '0A5C2E' }, paragraph: { spacing: { before: 260, after: 120 }, outlineLevel: 0 } }
+          }
         },
         sections: [{
           properties: { page: { margin: { top: 1200, right: 1200, bottom: 1200, left: 1200 } } },
-          children: [
-            new Paragraph({ children: [new TextRun({ text: title || 'Untitled document', bold: true, size: 36, color: '0A5C2E', font: 'Calibri' })], spacing: { after: 260 } }),
-            ...paragraphs
-          ]
+          headers: { default: header },
+          footers: { default: footer },
+          children: [...cover, ...bodyParagraphs]
         }]
       });
       const blob = await Packer.toBlob(doc);
@@ -471,8 +495,9 @@ function App() {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
-      setNotice('Professionally formatted Word document downloaded.');
-    } catch {
+      setNotice('NPYDF Word document downloaded with a cover page, Calibri styling, running header, footer and page numbering.');
+    } catch (error) {
+      console.error(error);
       setNotice('Word export failed in this browser. Please try again.');
     }
   }
