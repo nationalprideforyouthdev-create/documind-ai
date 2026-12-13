@@ -24,6 +24,26 @@ const documentOptions = {
   Administration: ['Membership Form','Attendance Register','Asset Register','Cash Book','Procurement Record'],
   Communications: ['Official Letter','Invitation Letter','Partnership Letter','Recommendation Request','Press Statement','Brochure']
 };
+
+const subtypeSections = {
+  'Constitution': ['PREAMBLE','NAME AND LEGAL IDENTITY','VISION, MISSION AND OBJECTIVES','MEMBERSHIP','RIGHTS AND DUTIES OF MEMBERS','GOVERNANCE STRUCTURE','EXECUTIVE COMMITTEE','MEETINGS AND QUORUM','FINANCE AND PROPERTY','DISCIPLINE AND CONFLICT RESOLUTION','AMENDMENTS','DISSOLUTION','ADOPTION AND SIGNATURES'],
+  'Board Minutes': ['MEETING DETAILS','ATTENDANCE AND APOLOGIES','AGENDA','CONFIRMATION OF PREVIOUS MINUTES','MATTERS ARISING','DISCUSSION AND DELIBERATIONS','RESOLUTIONS AND DECISIONS','ACTION POINTS, OWNERS AND DEADLINES','DATE OF NEXT MEETING','CONFIRMATION AND SIGNATURES'],
+  'AGM Reports': ['MEETING OVERVIEW','NOTICE AND ATTENDANCE','CHAIRPERSON REPORT','SECRETARIAT REPORT','FINANCIAL REPORT','PROGRAMME AND IMPACT REPORT','MEMBERS QUESTIONS AND DISCUSSION','RESOLUTIONS AND ELECTIONS','CLOSING AND SIGNATURES'],
+  'Safeguarding Policy': ['PURPOSE AND COMMITMENT','SCOPE AND DEFINITIONS','SAFEGUARDING PRINCIPLES','PROHIBITED CONDUCT','SAFE RECRUITMENT AND TRAINING','CODE OF CONDUCT','REPORTING AND COMPLAINTS','RESPONSE AND REFERRAL PROCEDURES','CONFIDENTIALITY AND RECORDS','ROLES AND RESPONSIBILITIES','POLICY REVIEW AND APPROVAL'],
+  'Policies': ['PURPOSE','SCOPE','GUIDING PRINCIPLES','POLICY STATEMENT','ROLES AND RESPONSIBILITIES','IMPLEMENTATION PROCEDURES','COMPLAINTS AND ESCALATION','RECORDS AND COMPLIANCE','REVIEW AND APPROVAL'],
+  'Budget': ['BUDGET PURPOSE AND PERIOD','BUDGET SUMMARY','DETAILED ANNUAL ALLOCATION','MONTHLY CASH FLOW','COST ASSUMPTIONS AND JUSTIFICATION','FUNDING SOURCES','FINANCIAL CONTROLS','REVIEW AND APPROVAL'],
+  'Budget Narrative': ['BUDGET OVERVIEW','PERSONNEL COSTS','PROGRAMME AND ACTIVITY COSTS','OPERATING COSTS','UNIT COST ASSUMPTIONS','VALUE FOR MONEY','COST SHARING AND CONTRIBUTIONS','APPROVAL'],
+  'Donor Proposal': ['EXECUTIVE SUMMARY','PROBLEM STATEMENT','PROJECT RATIONALE','GOAL AND OBJECTIVES','TARGET BENEFICIARIES','ACTIVITIES AND IMPLEMENTATION','EXPECTED RESULTS AND INDICATORS','MONITORING AND EVALUATION','SUSTAINABILITY','RISK MANAGEMENT','DETAILED BUDGET','ANNEXES'],
+  'Concept Note': ['PROJECT SUMMARY','PROBLEM AND CONTEXT','PROPOSED RESPONSE','GOAL AND OBJECTIVES','TARGET GROUP AND LOCATION','KEY ACTIVITIES','EXPECTED RESULTS','IMPLEMENTATION PERIOD','INDICATIVE BUDGET','SUSTAINABILITY AND PARTNERSHIPS'],
+  'Annual Report': ['EXECUTIVE SUMMARY','ORGANISATIONAL OVERVIEW','GOVERNANCE AND MANAGEMENT','PROGRAMME IMPLEMENTATION','TARGETS ACHIEVED AGAINST PLAN','BENEFICIARY REACH AND EVIDENCE','FINANCIAL PERFORMANCE','CHALLENGES AND LESSONS','PRIORITIES FOR THE NEXT PERIOD','ANNEXES'],
+  'Monthly Report': ['REPORTING SUMMARY','ACTIVITIES COMPLETED','PROGRESS AGAINST MONTHLY TARGETS','BENEFICIARIES REACHED','EXPENDITURE SUMMARY','CHALLENGES AND ACTIONS','PRIORITIES FOR NEXT MONTH','ANNEXES'],
+  'Quarterly Report': ['EXECUTIVE SUMMARY','QUARTERLY ACTIVITIES','PROGRESS AGAINST TARGETS','OUTPUTS AND OUTCOMES','BUDGET PERFORMANCE','CHALLENGES AND LESSONS','CORRECTIVE ACTIONS','NEXT QUARTER PLAN','ANNEXES'],
+  'Impact Report': ['EXECUTIVE SUMMARY','ABOUT THE INTERVENTION','EVALUATION QUESTIONS AND METHODS','BENEFICIARY REACH','OUTCOMES AND EVIDENCE','CASE STUDIES AND TESTIMONIES','SUSTAINABILITY AND UNINTENDED EFFECTS','LESSONS AND RECOMMENDATIONS','ANNEXES'],
+  'Official Letter': ['REFERENCE AND DATE','RECIPIENT DETAILS','SUBJECT','LETTER BODY','REQUESTED ACTION','CLOSING AND SIGNATURE','COPY LIST'],
+  'Training Manual': ['INTRODUCTION','LEARNING OBJECTIVES','PARTICIPANT PROFILE','TRAINING MODULES','FACILITATOR GUIDANCE','PRACTICAL ACTIVITIES','ASSESSMENT AND EVALUATION','ANNEXES AND REFERENCES'],
+  'Work Plan': ['BACKGROUND AND RATIONALE','GOAL AND OBJECTIVES','EXPECTED RESULTS AND INDICATORS','ACTIVITY IMPLEMENTATION MATRIX','TIMELINE AND RESPONSIBILITIES','RESOURCES REQUIRED','MONITORING AND REPORTING','BUDGET SUMMARY','APPROVAL']
+};
+
 const npydfIdentity = [
   'National Pride for Youth Development Foundation (NPYDF)',
   'Head Office: Plot No. 5683/5 Off Kalindawalo Road, Kalongwezi Extension, Chipata, Eastern Province, Zambia',
@@ -45,7 +65,7 @@ const sectionMap = {
 };
 
 
-function buildProfessionalDraft(kind, brief, title) {
+function buildProfessionalDraft(kind, brief, title, subtype) {
   const blocks = {
     Reports: [
       "This report documents work relating to the stated brief and supports accountability, learning and decision-making. Reporting period: [start date] to [end date].",
@@ -130,7 +150,7 @@ function buildProfessionalDraft(kind, brief, title) {
     ]
   };
   const templateKind = ({Governance:'Forms & policies',Planning:'Work plans',Funding:'Proposals',Reporting:'Reports',Programmes:'Training manuals',Administration:'Forms & policies',Communications:'Letters'})[kind] || kind;
-  const headings = sectionMap[templateKind] || sectionMap.Reports;
+  const headings = subtypeSections[subtype] || sectionMap[templateKind] || sectionMap.Reports;
   const paragraphs = blocks[templateKind] || blocks.Reports;
   const out = [...npydfIdentity, '', title.toUpperCase(), kind.toUpperCase(), '', 'DOCUMENT PURPOSE',
     'This is a detailed professional working draft prepared from the instructions supplied. Review it for accuracy, completeness and suitability before formal use.',
@@ -199,7 +219,7 @@ function App() {
       'APPROVED BY: ' + approvedBy,
       'ANNEXES: ' + (annexes || 'Not specified')
     ].join('\n\n');
-    const draft = buildProfessionalDraft(kind, brief, docTitle).replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
+    const draft = buildProfessionalDraft(kind, brief, docTitle, documentSubtype).replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
     const approvalBlock = [
       'PREPARED BY',
       preparedBy || 'Francis Banda, Executive Director and Chairperson',
@@ -290,7 +310,7 @@ function App() {
     const footerY = pageHeight - 16;
     const bottomLimit = footerY - 7;
     let y = 20;
-    const headingNames = new Set(Object.values(sectionMap).flat().map(item => item.toLowerCase()));
+    const headingNames = new Set([...Object.values(sectionMap).flat(), ...Object.values(subtypeSections).flat()].map(item => item.toLowerCase()));
     const drawRunningHeader = () => {
       pdf.setFillColor(10, 92, 46);
       pdf.rect(0, 0, pageWidth, 3, 'F');
@@ -428,7 +448,7 @@ function App() {
     if (!documentText.trim()) return;
     try {
       const lines = documentText.split(/\\r?\\n/);
-      const headingNames = new Set(Object.values(sectionMap).flat().map(x => x.toUpperCase()));
+      const headingNames = new Set([...Object.values(sectionMap).flat(), ...Object.values(subtypeSections).flat()].map(x => x.toUpperCase()));
       const bodyParagraphs = lines.map(line => {
         const value = line.trim();
         const isHeading = value.length > 0 && value.length < 90 &&
