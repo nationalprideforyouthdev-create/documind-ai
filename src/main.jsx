@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlignmentType, Document, Footer, Header, HeadingLevel, PageBreak, PageNumber, Packer, Paragraph, TextRun } from 'docx';
+import { AlignmentType, BorderStyle, Document, Footer, Header, HeadingLevel, PageBreak, PageNumber, Packer, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType } from 'docx';
 import { jsPDF } from 'jspdf';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import { createRoot } from 'react-dom/client';
@@ -306,23 +306,6 @@ function App() {
     setPreparedBy(preparedBy || 'Francis Banda, Executive Director and Chairperson');
     setDocumentText(completedDraft);
     const checks = runUniversalQualityChecks({period, purpose, budgetFigures, targets, timelines, preparedBy, reviewedBy, approvedBy, documentText: completedDraft});
-    if (!period.trim()) checks.push('period not supplied');
-    if (!purpose.trim()) checks.push('purpose not supplied');
-    if (!timelines.trim()) checks.push('activity dates and responsible persons need review');
-    if (!targets.trim()) checks.push('measurable targets and counting methods need review');
-    if (!reviewedBy.trim() || !approvedBy.trim()) checks.push('reviewer or approver details are missing');
-    const arithmetic = [...budgetFigures.matchAll(/([0-9,]+(?:\.[0-9]{1,2})?)\s*\+\s*([0-9,]+(?:\.[0-9]{1,2})?)\s*=\s*([0-9,]+(?:\.[0-9]{1,2})?)/g)];
-    arithmetic.forEach(match => {
-      const a=Number(match[1].replace(/,/g,'')), b=Number(match[2].replace(/,/g,'')), total=Number(match[3].replace(/,/g,''));
-      if (Math.abs(a+b-total)>0.01) checks.push('budget arithmetic mismatch: ' + match[0]);
-    });
-    if (budgetFigures.trim() && !(/[=]/.test(budgetFigures) || /\btotal\b/i.test(budgetFigures))) checks.push('show additions and reconciled totals for every budget section');
-    if (timelines.trim()) {
-      const dates=[...timelines.matchAll(/\b(20\d{2}-\d{2}-\d{2})\b/g)].map(m=>m[1]);
-      for(let i=1;i<dates.length;i++) if(new Date(dates[i])<new Date(dates[i-1])) { checks.push('timeline dates are not in chronological order'); break; }
-      const rows=timelines.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-      if(rows.length>1 && rows.some(row=>!/(responsible|owner|lead|person|assigned|\|)/i.test(row))) checks.push('confirm that every activity has a named responsible person');
-    }
     setTitle(docTitle);
     setDocumentText(completedDraft);
     setSaved(false);
@@ -524,21 +507,73 @@ function App() {
       const exportText = documentText.replace(/[*_`#]/g, '').replace(/^\s*[-•]\s+/gm, '');
       const lines = exportText.split(/\r?\n/);
       const headingNames = new Set([...Object.values(sectionMap).flat(), ...Object.values(subtypeSections).flat()].map(x => x.toUpperCase()));
-      const bodyParagraphs = lines.map(line => {
-        const value = line.trim();
+      const bodyParagraphs = [];
+      for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+        const value = lines[lineIndex].trim();
+        if (value.startsWith('AUTO TABLE - ')) {
+          const tableTitle = value.replace('AUTO TABLE - ', '');
+          const tableLines = [];
+          let cursor = lineIndex + 1;
+          while (cursor < lines.length && lines[cursor].includes('|')) {
+            tableLines.push(lines[cursor].split('|').map(cell => cell.trim()));
+            cursor += 1;
+          }
+          if (tableLines.length) {
+            bodyParagraphs.push(new Paragraph({
+              children: [new TextRun({text: tableTitle, bold: true, font: 'Calibri', size: 22, color: '0A5C2E'})],
+              spacing: {before: 220, after: 100},
+              border: {bottom: {color: 'C5961A', space: 4, value: 'single', size: 8}}
+            }));
+            const columnCount = Math.max(...tableLines.map(row => row.length));
+            const rows = tableLines.map((row, rowIndex) => new TableRow({
+              tableHeader: rowIndex === 0,
+              children: Array.from({length: columnCount}, (_, colIndex) => new TableCell({
+                width: {size: 100 / columnCount, type: WidthType.PERCENTAGE},
+                shading: rowIndex === 0 ? {fill: '0B3D2E', type: ShadingType.CLEAR} : undefined,
+                margins: {top: 90, bottom: 90, left: 100, right: 100},
+                children: [new Paragraph({
+                  children: [new TextRun({
+                    text: row[colIndex] || 'To Be Confirmed',
+                    font: 'Calibri',
+                    size: 17,
+                    bold: rowIndex === 0,
+                    color: rowIndex === 0 ? 'FFFFFF' : '4A4A4A'
+                  })],
+                  alignment: AlignmentType.LEFT,
+                  spacing: {after: 0}
+                })]
+              }))
+            }));
+            bodyParagraphs.push(new Table({
+              width: {size: 100, type: WidthType.PERCENTAGE},
+              columnWidths: Array(columnCount).fill(Math.floor(9000 / columnCount)),
+              rows,
+              borders: {
+                top: {style: BorderStyle.SINGLE, size: 4, color: 'B8C8BE'},
+                bottom: {style: BorderStyle.SINGLE, size: 4, color: 'B8C8BE'},
+                left: {style: BorderStyle.SINGLE, size: 4, color: 'B8C8BE'},
+                right: {style: BorderStyle.SINGLE, size: 4, color: 'B8C8BE'},
+                insideHorizontal: {style: BorderStyle.SINGLE, size: 3, color: 'D8E1DB'},
+                insideVertical: {style: BorderStyle.SINGLE, size: 3, color: 'D8E1DB'}
+              }
+            }));
+            lineIndex = cursor - 1;
+            continue;
+          }
+        }
         const isHeading = value.length > 0 && value.length < 90 &&
           (/^[A-Z0-9][A-Z0-9 &(),.'’:/-]*$/.test(value) && /[A-Z]/.test(value) || headingNames.has(value.toUpperCase()));
-        const isBullet = /^[-•]\s+/.test(value);
-        return new Paragraph({
-          children: [new TextRun({ text: isBullet ? value.replace(/^[-•]\s+/, '') : (value || ' '), bold: isHeading, font: 'Calibri', size: isHeading ? 24 : 21, color: isHeading ? '0A5C2E' : '333333' })],
+        const isBullet = /^[-•]\\s+/.test(value);
+        bodyParagraphs.push(new Paragraph({
+          children: [new TextRun({text: isBullet ? value.replace(/^[-•]\\s+/, '') : (value || ' '), bold: isHeading, font: 'Calibri', size: isHeading ? 24 : 21, color: isHeading ? '0A5C2E' : '333333'})],
           heading: isHeading ? HeadingLevel.HEADING_1 : undefined,
-          bullet: isBullet ? { indent: 360 } : undefined,
+          bullet: isBullet ? {indent: 360} : undefined,
           alignment: isHeading ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
-          spacing: { before: isHeading ? 260 : 0, after: isHeading ? 120 : 110, line: 276 },
+          spacing: {before: isHeading ? 260 : 0, after: isHeading ? 120 : 110, line: 276},
           keepNext: isHeading,
-          border: isHeading ? { bottom: { color: 'F5C518', space: 4, value: 'single', size: 8 } } : undefined
-        });
-      });
+          border: isHeading ? {bottom: {color: 'C5961A', space: 4, value: 'single', size: 8}} : undefined
+        }));
+      }
       const header = new Header({ children: [new Paragraph({
         alignment: AlignmentType.CENTER,
         children: [new TextRun({ text: 'NPYDF  |  NYDC 0008509  |  CHIPATA, EASTERN PROVINCE, ZAMBIA', font: 'Calibri', size: 16, bold: true, color: '0A5C2E' })],
