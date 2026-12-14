@@ -86,8 +86,1231 @@ const templatesText={
 'Training Report':'TRAINING REPORT\\nTraining title: '+title+'\\nProgramme: '+prog+'\\nDate(s): [Insert dates]\\nVenue: '+loc+'\\nTrainer(s): [Insert confirmed names]\\n\\n1. Training Objectives\\n[Insert objectives.]\\n\\n2. Participants\\nNumber attending: ________ (verify against signed register)\\nParticipant profile: [Insert verified information.]\\n\\n3. Sessions and Topics Covered\\n'+act+'\\n\\n4. Methods and Materials\\n[Describe methods and materials used.]\\n\\n5. Results and Assessment\\n[Insert test results, feedback and observed skills, with evidence.]\\n\\n6. Challenges and Lessons Learnt\\n[Insert factual observations.]\\n\\n7. Recommendations and Follow-up\\n[Action | Responsible person | Due date]\\n\\nAnnex: Signed attendance register and approved photographs.\\nImpact figures are provisional, not yet independently verified, and must be reconciled with dated records.',
 'Farm Report - Pride Farms':'PRIDE FARMS ACTIVITY REPORT\\nReporting period: '+year+'\\nLocation: '+loc+'\\nFarm / activity: [Insert details]\\n\\n1. Activity Overview\\n'+act+'\\n\\n2. Land and Crop Information\\nCrop: [Insert]\\nArea cultivated: ______ hectares\\nPlanting date: __________\\nInputs used: [Record quantities and source]\\n\\n3. Labour, Training and Participation\\n[Insert verified details and dated attendance records.]\\n\\n4. Production and Sales\\nHarvest quantity: ______ (unit)\\nQuantity sold: ______ (unit)\\nRevenue: K ________\\nAttach production and sales records.\\n\\n5. Challenges, Risks and Actions\\n[Insert observations and corrective actions.]\\n\\n6. Next Period Plan\\n[Activities, responsible persons and deadlines.]\\n\\nFigures are provisional, not yet independently verified, and must be reconciled with dated records.',
 'Project Action Plan - Activity, Person, Deadline, Budget, Indicator':'PROJECT ACTION PLAN\\nProject: '+title+'\\nProgramme: '+prog+'\\nPeriod: '+year+'\\nLocation: '+loc+'\\n\\nActivity | Responsible Person | Deadline | Budget | Indicator / Evidence\\n'+act+'\\n\\n1. Coordination and Reporting\\n[State who coordinates implementation and reporting frequency.]\\n\\n2. Dependencies and Risks\\n[Identify approvals, resources, seasonal factors and mitigation.]\\n\\n3. Review\\nReview date: __________\\nPrepared by: __________\\nApproved by: __________'
+
 };
-let body=templatesText[type]||('DOCUMENT WORKING TEMPLATE\\n'+type.toUpperCase()+'\\n\\nPeriod: '+year+'\\nProgramme: '+prog+'\\nLocation: '+loc+'\\nBudget: '+budget+'\\n\\n1. Purpose and Background\\n[Insert verified background.]\\n\\n2. Objectives\\n[Insert objectives.]\\n\\n3. Main Content / Activities\\n'+act+'\\n\\n4. Resources and Budget\\n'+budget+'\\n\\n5. Monitoring, Evidence and Follow-up\\n[Insert indicators, evidence sources and responsible persons.]\\n\\n6. Review and Sign-off\\n[Complete the appropriate review and approval details.]');
+const extraTemplatesText={
+'Executive Meeting Minutes':`EXECUTIVE COMMITTEE MEETING MINUTES
+Date: [Insert]   Time: [Insert]   Venue: [Insert]
+Chair: [Insert]   Secretary: Yvonne Mumba
+
+1. Attendance, Apologies and Quorum
+[Record names present, apologies and whether the meeting was quorate.]
+
+2. Confirmation of Previous Minutes
+[Corrections and confirmation resolution.]
+
+3. Executive Director's Report
+[Key operational, governance and programme updates.]
+
+4. Finance and Administration
+[Income, expenditure, cash position, controls and issues requiring decision. Attach Treasurer's report.]
+
+5. Programme Reports
+Pride Pathway: [Update]
+Pride Lady: [Update]
+Pride Farms: [Update]
+Innovation Hub: [Update]
+
+6. Matters Requiring Executive Decision
+[Issue | Options considered | Decision | Reason]
+
+7. Resolutions and Action Register
+Action | Responsible person | Due date | Follow-up evidence
+[Complete agreed actions.]
+
+8. Any Other Business and Next Meeting
+[Record items and agreed date.]
+
+9. Closure
+[Time and closing remarks]`,
+'Board Resolution':`BOARD RESOLUTION
+Resolution number: [Insert sequential reference]
+Date: [Insert]   Meeting: [Board / AGM / Special meeting]
+Subject: {{title}}
+
+WHEREAS
+[Set out the background and authority for the decision.]
+
+IT IS HEREBY RESOLVED THAT:
+1. [State the exact decision.]
+2. [State the person authorised to implement it.]
+3. [State any financial limit, conditions or reporting requirement.]
+
+Effective date: [Insert]
+Review date (if applicable): [Insert]
+
+Moved by: [Name]   Seconded by: [Name]
+Vote: For ____ Against ____ Abstentions ____
+Chairperson: __________________ Date: ______
+Secretary: ____________________ Date: ______
+
+Minute reference: [Insert]
+Attach the approved meeting minutes and supporting papers.`,
+'Constitution / Bylaws':`NPYDF CONSTITUTION / BYLAWS - WORKING DRAFT
+Adoption date: [Insert only after formal approval]
+
+ARTICLE 1 - NAME AND LEGAL STATUS
+Name: National Pride for Youth Development Foundation (NPYDF).
+Legal status and registration particulars: [Insert verified particulars.]
+
+ARTICLE 2 - VISION, MISSION AND MOTTO
+Vision: [Insert the formally adopted vision.]
+Mission: [Insert the formally adopted mission.]
+Motto: Building a Pride of Empowered Youths, One Youth at a Time.
+
+ARTICLE 3 - OBJECTIVES AND SCOPE
+[List approved charitable, youth-development and community objectives.]
+
+ARTICLE 4 - MEMBERSHIP
+Eligibility, application, admission, rights, duties, fees and termination: [Specify.]
+
+ARTICLE 5 - GOVERNANCE
+Define the Board, executive offices, terms, elections, vacancies, duties and quorum.
+
+ARTICLE 6 - MEETINGS AND DECISION-MAKING
+Specify AGM, ordinary and special meetings, notice, quorum, voting and minutes.
+
+ARTICLE 7 - FINANCE AND PROPERTY
+Set financial year, banking, signatories, budgets, procurement, records and audit/review.
+
+ARTICLE 8 - SAFEGUARDING AND CONFLICTS
+Include child protection, safeguarding, confidentiality, complaints and declarations of interest.
+
+ARTICLE 9 - AMENDMENTS AND DISSOLUTION
+Set amendment procedure and lawful disposal of remaining assets.
+
+ADOPTION
+Adopted by: [Meeting and date]
+Chairperson: __________ Secretary: __________
+This is a working outline, not a substitute for legal review or the organisation's formally adopted constitution.`,
+'Policy - Finance / Safeguarding / Child Protection':`NPYDF POLICY DOCUMENT
+Policy title: {{title}}
+Policy owner: [Board / designated officer]
+Approval authority: Board of Directors
+Version: 1.0 (draft)   Effective date: [After approval]
+Next review: [Insert date]
+
+1. PURPOSE
+[Explain the risk or organisational need addressed.]
+
+2. SCOPE
+[People, programmes, locations and activities covered.]
+
+3. POLICY STATEMENT
+[State the organisation's commitments and mandatory standards.]
+
+4. ROLES AND RESPONSIBILITIES
+Board: oversight and approval.
+Executive Director: implementation and resourcing.
+Secretary: controlled records and review dates.
+Treasurer: financial controls where relevant.
+Staff and volunteers: compliance and reporting.
+
+5. PROCEDURES
+[Set out practical step-by-step procedures, reporting channels and response timelines.]
+
+6. CONFIDENTIALITY, RECORDS AND NON-RETALIATION
+[Explain secure records, access limits and protection for good-faith reports.]
+
+7. BREACHES AND CORRECTIVE ACTION
+[Explain fair investigation, escalation and proportionate action.]
+
+8. TRAINING, MONITORING AND REVIEW
+[Specify training, compliance checks, responsible person and review cycle.]
+
+Approval: Board resolution reference __________
+Signed: __________________ Date: __________`,
+'CDF Proposal - Chipata Council':`CONSTITUENCY DEVELOPMENT FUND (CDF) PROJECT PROPOSAL
+Project title: {{title}}
+Applicant: National Pride for Youth Development Foundation
+Proposed location: {{location}}
+Constituency / Ward: [Verify and insert]
+Requested amount: {{budget}}
+
+1. Executive Summary
+[Briefly state the problem, proposed solution, beneficiaries, duration and amount requested.]
+
+2. Community Need and Evidence
+[Attach consultation records, dated evidence, local priorities and letters of support.]
+
+3. Project Objectives and Beneficiaries
+[Define measurable objectives and transparent beneficiary selection. Do not estimate unsupported numbers.]
+
+4. Activities and Implementation Method
+{{activities}}
+
+5. Work Plan
+Activity | Month | Responsible person | Deliverable | Evidence
+[Complete after consultation.]
+
+6. Itemised Budget / BOQ
+Description | Unit | Quantity | Unit cost | Total | Quotation reference
+[Attach supplier quotations and calculation sheets.]
+Total requested: {{budget}}
+
+7. Management, Procurement and Accountability
+[Describe oversight, procurement controls, recordkeeping and reporting.]
+
+8. Monitoring, Risks and Sustainability
+[Indicators, evidence, risks, mitigation and maintenance arrangements.]
+
+9. Community Participation and Attachments
+[Minutes, attendance, site evidence, approvals, registration and policies.]
+
+Declaration: Information and figures must be supported by records and applicable CDF guidance. Confirm current council requirements before submission.`,
+'Concept Note - 2 Pages':`CONCEPT NOTE
+Project: {{title}}
+Applicant: National Pride for Youth Development Foundation
+Programme: {{programme}}   Location: {{location}}
+Proposed period: {{period}}   Indicative budget: {{budget}}
+
+1. Background / Problem
+[Concise, evidence-based description of the issue and who is affected.]
+
+2. Proposed Response
+{{activities}}
+
+3. Goal and Specific Objectives
+Goal: [One clear intended change.]
+Objectives: [List measurable, achievable objectives.]
+
+4. Target Group and Expected Results
+[Describe intended participants and expected outputs/outcomes. Insert only verified baseline figures or clearly labelled proposed targets.]
+
+5. Implementation and Partnerships
+[Key activities, delivery approach, roles and partner contributions.]
+
+6. Monitoring and Sustainability
+[How progress will be measured and how benefits will continue.]
+
+7. Budget Summary
+[Main cost categories and funding requested: {{budget}}.]
+
+Contact: [Authorised contact details]
+Attachments available: [List verified supporting documents]`,
+'Grant Application Letter':`GRANT APPLICATION LETTER
+Date: [Insert]
+To: [Grant manager / donor]
+Organisation: [Donor name and address]
+Subject: Application for grant support - {{title}}
+
+Dear [Name / Grants Committee],
+
+On behalf of the National Pride for Youth Development Foundation (NPYDF), we respectfully submit this application for consideration.
+
+Project / programme: {{title}}
+Implementation location: {{location}}
+Period: {{period}}
+Amount requested: {{budget}}
+
+Project summary:
+[Briefly explain the identified need, proposed response, intended participants and expected measurable results.]
+
+Key activities:
+{{activities}}
+
+NPYDF will maintain appropriate governance, financial records, procurement documentation, safeguarding measures and monitoring evidence in accordance with the grant conditions.
+
+We enclose: [List proposal, budget, registration evidence, policies and other required documents.]
+
+Thank you for considering this application. We would welcome the opportunity to provide further information.
+
+Yours faithfully,
+Francis Banda
+Executive Director
+National Pride for Youth Development Foundation
+[Phone / email]`,
+'Sponsorship Request Letter':`SPONSORSHIP REQUEST
+Date: [Insert]
+To: [Company / individual]
+Subject: Sponsorship request for {{title}}
+
+Dear [Name],
+
+NPYDF is seeking sponsorship support for [describe the event or activity, its purpose and community relevance].
+
+Event / activity: {{title}}
+Date and venue: [Confirm]
+Location: {{location}}
+Participants / audience: [Insert verified or proposed figure and label it accurately.]
+
+Support requested:
+[Cash / equipment / venue / transport / refreshments / materials - specify quantities and value only where confirmed.]
+Estimated value: {{budget}}
+
+Sponsor recognition:
+[Specify agreed visibility, acknowledgement and reporting.]
+
+Contact person: [Name and contact]
+We would appreciate the opportunity to discuss a suitable partnership.
+
+Yours faithfully,
+Francis Banda
+Executive Director
+NPYDF`,
+'Partnership MOU':`MEMORANDUM OF UNDERSTANDING
+Between
+National Pride for Youth Development Foundation (NPYDF)
+And
+[Full legal name of partner]
+
+1. PURPOSE
+This MOU records the parties' intentions concerning {{title}}.
+
+2. OBJECTIVES AND SCOPE
+[Describe shared objectives, target communities and activities.]
+
+3. ROLES AND CONTRIBUTIONS
+NPYDF: [Responsibilities, staff and resources.]
+Partner: [Responsibilities, staff and resources.]
+Joint: [Coordination, referrals, reporting and communication.]
+
+4. IMPLEMENTATION AND COORDINATION
+[Named focal persons, meeting schedule, work plan and approvals.]
+
+5. FINANCIAL ARRANGEMENTS
+[State whether funds are transferred. Set out budget, authorisation, records and audit arrangements. If none, state none.]
+
+6. SAFEGUARDING, CONFIDENTIALITY AND DATA
+[Set standards for child protection, consent, personal data and incident reporting.]
+
+7. PUBLICITY AND INTELLECTUAL PROPERTY
+[Require prior written approval for logos, statements and shared materials.]
+
+8. DURATION, REVIEW AND TERMINATION
+Start: [Date] End: [Date] Review: [Date]
+[Notice and termination process.]
+
+9. LEGAL STATUS AND DISPUTE RESOLUTION
+[Clarify intended legal effect and obtain legal review.]
+
+Signed for NPYDF: __________ Name/title/date
+Signed for Partner: _________ Name/title/date
+Witnesses: ______________________________`,
+'Membership ID Card':`NPYDF MEMBERSHIP ID CARD - PRINT RECORD
+Member full name: [Insert verified name]
+Membership number: [Assigned by membership register]
+Photograph: [Insert approved photograph]
+Community: [Insert]
+Date joined: [Insert]
+Expiry / review date: [If applicable under approved rules]
+Member status: [Active / Pending / Suspended]
+
+Issued by: [Authorised officer]
+Authorised signature: __________________
+Date issued: __________
+
+Privacy note: Keep the membership register secure. Do not print unnecessary personal information. This template is a print layout record, not a verified identity credential until approved and issued by NPYDF.`,
+'Volunteer Registration Form':`VOLUNTEER REGISTRATION FORM
+Application date: [DD/MM/YYYY]
+Full name: ______________________________
+Phone / alternative contact: _______________
+Community: _____________________________
+Skills, experience and interests: ____________
+Availability and preferred days: _____________
+Programme of interest: [Select]
+Relevant experience: ______________________
+Emergency contact (optional): _______________
+
+Safeguarding and suitability
+[Explain required checks, references, role boundaries and supervision.]
+
+Volunteer declaration
+I confirm that the information supplied is accurate and agree to follow NPYDF policies, safeguarding standards and reasonable instructions.
+
+Signature: __________________ Date: ______
+Office use: Interview date ______ References checked ______
+Placement / supervisor ___________________
+Decision: Pending / Accepted / Not accepted
+Authorised officer: _______________________`,
+'Job Description':`JOB DESCRIPTION
+Position: [Insert job title]
+Department / Programme: {{programme}}
+Duty station: {{location}}
+Reports to: [Insert supervisor]
+Employment type and duration: [Confirm]
+Salary / benefits: [Only insert approved terms]
+
+1. PURPOSE OF THE ROLE
+[Explain why the role exists and its contribution.]
+
+2. KEY RESPONSIBILITIES
+{{activities}}
+[Add reporting, safeguarding, teamwork, asset care and compliance responsibilities.]
+
+3. REQUIRED QUALIFICATIONS AND EXPERIENCE
+[State essential and desirable criteria relevant to the role.]
+
+4. SKILLS AND COMPETENCIES
+[Technical, communication, planning, recordkeeping and community engagement skills.]
+
+5. PERFORMANCE INDICATORS
+[Define measurable deliverables, quality standards and review frequency.]
+
+6. SAFEGUARDING AND CODE OF CONDUCT
+[State required conduct, reporting obligations and checks.]
+
+Approved by: Francis Banda, Executive Director
+Employee acknowledgement: __________ Date: ______`,
+'Employment Contract':`EMPLOYMENT AGREEMENT - DRAFT FOR REVIEW
+Employer: National Pride for Youth Development Foundation (NPYDF)
+Employee: [Full legal name]
+Position: [Job title]
+Duty station: {{location}}
+
+1. COMMENCEMENT AND DURATION
+Start date: [Insert] Contract end / review date: [Insert]
+Probation (if applicable): [Insert approved terms.]
+
+2. DUTIES AND SUPERVISION
+[Attach approved job description and reporting line.]
+
+3. REMUNERATION AND BENEFITS
+Salary: {{budget}} [Confirm gross/net, frequency, deductions and authorised approval.]
+Allowances / benefits: [Insert only agreed terms.]
+
+4. HOURS, LEAVE AND ATTENDANCE
+[Set out hours, rest days, leave and attendance in accordance with applicable law.]
+
+5. CONFIDENTIALITY, DATA AND ORGANISATIONAL PROPERTY
+[Set out responsibilities and return of property.]
+
+6. SAFEGUARDING AND CODE OF CONDUCT
+[Attach relevant policies and reporting channels.]
+
+7. PERFORMANCE, DISCIPLINE AND GRIEVANCE
+[Set out fair procedures and review arrangements.]
+
+8. TERMINATION AND NOTICE
+[Insert lawful notice, grounds and final payment arrangements.]
+
+9. GOVERNING LAW AND DISPUTES
+[Obtain review for compliance with Zambian employment law.]
+
+Signed for NPYDF: __________ Date: ______
+Employee: __________________ Date: ______
+Witness: ___________________ Date: ______
+This draft requires HR/legal review before signature.`,
+'Appointment Letter':`APPOINTMENT LETTER
+Date: [Insert]
+To: [Full name and address]
+Subject: Appointment as {{title}}
+
+Dear [Name],
+
+We are pleased to inform you that the authorised NPYDF decision-making body has appointed you as [position], subject to the terms below.
+
+Effective date: [Insert]
+Reporting to: [Insert]
+Duty station: {{location}}
+Term: [Insert approved period]
+Remuneration: {{budget}} [If applicable and approved.]
+
+Key responsibilities:
+{{activities}}
+
+Please confirm acceptance by signing and returning a copy. This appointment is subject to the approved role description, organisational policies and applicable law.
+
+Yours faithfully,
+Francis Banda
+Executive Director
+Accepted by: __________________ Date: ______`,
+'Warning / Disciplinary Letter':`CONFIDENTIAL - DISCIPLINARY NOTICE
+Date: [Insert]
+To: [Employee / volunteer name]
+Position: [Insert]
+Subject: [Notice of concern / invitation to disciplinary hearing]
+
+This letter concerns the following reported matter:
+[Set out specific dates, conduct and facts objectively. Distinguish allegation from established fact.]
+
+Relevant policy / rule: [Identify]
+Evidence available: [List documents or witnesses, respecting confidentiality.]
+
+You are invited to provide your response by [reasonable date] and/or attend a meeting on [date, time and venue]. You may provide relevant evidence and be accompanied where required by policy or law.
+
+No final finding has been made at this stage. The matter will be considered fairly and confidentially, with an opportunity for you to respond.
+
+Contact for response: [Authorised officer]
+Signed: [Authorised manager]
+Acknowledgement of receipt: __________ Date: ______
+Keep a confidential record and obtain HR/legal review before issuing a final sanction.`,
+'Staff Performance Appraisal':`STAFF PERFORMANCE APPRAISAL
+Staff member: [Name]   Position: [Role]
+Supervisor: [Name]   Review period: {{period}}
+Programme / duty station: {{programme}} / {{location}}
+
+1. Agreed objectives and deliverables
+Objective | Target | Evidence | Result / rating
+[Complete from approved work plan.]
+
+2. Performance review
+Quality of work: [Evidence and comments]
+Timeliness: [Evidence and comments]
+Teamwork and communication: [Comments]
+Recordkeeping and accountability: [Comments]
+Safeguarding and conduct: [Comments]
+
+3. Achievements and strengths
+[Record specific examples.]
+
+4. Challenges and support required
+[Record facts and agreed support.]
+
+5. Development plan
+Skill / training | Action | Responsible person | Due date
+
+6. Objectives for next review period
+[Agree measurable deliverables.]
+
+Staff comments: __________________________
+Supervisor: ______________ Staff: __________
+Date: __________ Next review: __________`,
+'Volunteer Certificate':`CERTIFICATE OF VOLUNTARY SERVICE
+This certificate is presented to
+
+[Full name]
+
+in recognition of voluntary service and contribution to
+National Pride for Youth Development Foundation (NPYDF).
+
+Programme / activity: {{programme}}
+Service period: [Insert verified start and end dates]
+Location: {{location}}
+Contribution recognised: [Describe accurately; do not overstate.]
+
+Issued on: [Date]
+Francis Banda
+Executive Director
+
+Certificate reference: [Unique reference from issue register]
+Authorised signature: __________________
+NPYDF CHIPATA - We Are The Pride`,
+'Training Attendance Sheet':`TRAINING ATTENDANCE SHEET
+Training: {{title}}
+Programme: {{programme}}   Date(s): {{period}}
+Venue: {{location}}   Facilitator: [Name]
+
+No. | Participant full name | Community | Contact (optional) | Signature
+1 | __________________ | __________ | __________ | __________
+2 | __________________ | __________ | __________ | __________
+3 | __________________ | __________ | __________ | __________
+4 | __________________ | __________ | __________ | __________
+5 | __________________ | __________ | __________ | __________
+6 | __________________ | __________ | __________ | __________
+7 | __________________ | __________ | __________ | __________
+8 | __________________ | __________ | __________ | __________
+9 | __________________ | __________ | __________ | __________
+10 | _________________ | __________ | __________ | __________
+
+Total present: ______ (count signed entries)
+Prepared by: __________ Checked by: __________
+Privacy: collect only necessary information and store the register securely.`,
+'Training Curriculum - 4 Weeks':`FOUR-WEEK TRAINING CURRICULUM
+Course: {{title}}
+Programme: {{programme}}   Venue: {{location}}
+Target learners: [Define entry criteria and cohort size]
+Trainer(s): [Insert confirmed names]
+
+1. COURSE AIM
+[State the practical competence learners should gain.]
+
+2. LEARNING OUTCOMES
+By the end, learners should be able to: [List measurable skills.]
+
+3. WEEKLY DELIVERY PLAN
+Week 1 - Orientation and foundations
+Topics: [Insert] | Practical task: [Insert] | Assessment: [Insert]
+Week 2 - Core skills and guided practice
+Topics: [Insert] | Practical task: [Insert] | Assessment: [Insert]
+Week 3 - Applied practice and problem-solving
+Topics: [Insert] | Practical task: [Insert] | Assessment: [Insert]
+Week 4 - Demonstration, assessment and next steps
+Topics: [Insert] | Practical task: [Insert] | Assessment: [Insert]
+
+4. DELIVERY METHODS AND MATERIALS
+[Demonstration, group work, practice, equipment and safety requirements.]
+
+5. ASSESSMENT AND COMPLETION
+[Attendance, practical rubric, pass criteria and feedback.]
+
+6. SAFEGUARDING AND ACCESSIBILITY
+[Safe learning environment and reasonable accommodations.]
+
+7. TRAINER PREPARATION AND EVALUATION
+[Resources, session plans and course review process.]`,
+'Youth CV / Profile':`YOUTH CV / PERSONAL PROFILE
+Full name: [Insert]
+Phone / email: [Optional]
+Community: {{location}}
+Career objective: [Two or three lines tailored to opportunity.]
+
+EDUCATION AND TRAINING
+Institution | Qualification / course | Year | Status
+
+SKILLS
+[Technical, digital, communication, language and practical skills.]
+
+WORK / VOLUNTEER EXPERIENCE
+Organisation | Role | Dates | Responsibilities / achievements
+
+PROJECTS AND ACHIEVEMENTS
+[Describe only verifiable work.]
+
+REFERENCES
+Available on request / names and consented contacts: [Insert]
+
+Declaration: I confirm that the details in this profile are accurate.
+Name: __________ Signature: __________ Date: ______
+Data protection: share this profile only with the young person's consent.`,
+'Mentorship Report - Pride Lady':`PRIDE LADY MENTORSHIP REPORT
+Reporting period: {{period}}   School / community: {{location}}
+Mentor(s): [Insert approved names]
+Session date(s): [Insert]
+
+1. Session Purpose and Topics
+{{activities}}
+
+2. Participation
+Attendance: [Enter verified count from signed register.]
+Participant feedback: [Summarise without identifying sensitive details.]
+
+3. Topics and Support Provided
+[Menstrual health information, confidence, leadership, life skills or other approved topics.]
+
+4. Safeguarding and Referral
+[Record concerns through confidential approved channels. Do not include unnecessary personal or medical details.]
+
+5. Outputs and Learning
+[Document activities completed and evidence. Distinguish outputs from longer-term impact.]
+
+6. Challenges and Follow-up
+Action | Responsible person | Due date
+
+7. Annexes
+[Attendance summary, session plan and approved photographs with consent.]
+
+Prepared by: __________ Reviewed by: __________
+Confidentiality: store participant information securely.`,
+'Tree Planting Report':`TREE PLANTING ACTIVITY REPORT
+Activity: {{title}}   Date: [Insert]
+Site / community: {{location}}   Implementing team: [Insert]
+
+1. Purpose and Site Selection
+[Explain objective, land permission and site suitability.]
+
+2. Preparation
+Species selected: [Confirm locally appropriate species]
+Seedlings received: ______
+Source / supplier: [Record]
+Site preparation and water plan: [Describe]
+
+3. Planting Record
+Species | Number planted | Plot / area | Date | Responsible team
+[Complete from count sheet.]
+
+4. Aftercare and Survival Monitoring
+Watering schedule: [Insert]
+Protection / replacement plan: [Insert]
+Inspection dates: [Insert]
+Surviving seedlings: ______ (record only after inspection)
+
+5. Community Participation and Safety
+[Attendance evidence, permissions and safe working practices.]
+
+6. Challenges and Lessons
+[Record evidence.]
+
+7. Follow-up Actions
+[Responsible person, deadline and verification method.]
+
+Attach dated photos, permission and planting register. Do not claim survival without follow-up checks.`,
+'Clean-Up Report - Kapata Market':`COMMUNITY CLEAN-UP ACTIVITY REPORT
+Activity: {{title}}   Site: {{location}}
+Date and duration: [Insert]
+Lead officer: [Insert]
+
+1. Purpose and Authorisation
+[State objective, site permission and coordination with relevant local authorities.]
+
+2. Work Completed
+{{activities}}
+
+3. Participation and Resources
+Volunteers: [Verified count from register]
+Tools / protective equipment: [List]
+Waste collection arrangements: [Describe.]
+
+4. Waste Handling
+Waste collected: [Quantity and measurement method, if recorded]
+Collection point / authorised disposal: [Specify]
+[Do not claim safe disposal without evidence.]
+
+5. Health, Safety and Safeguarding
+[Risk controls, incidents and referrals through proper channels.]
+
+6. Results and Evidence
+[Before/after records, dated photos and site inspection.]
+
+7. Recommendations and Next Activity
+[Actions, owners and dates.]
+
+Prepared by: __________ Verified by: __________`,
+'Graduation Programme':`GRADUATION CEREMONY PROGRAMME
+Event: {{title}}
+Date: [Confirm]   Time: [Confirm]   Venue: {{location}}
+
+1. Guest arrival and registration - [Time]
+2. Opening prayer / reflection - [Name, if confirmed]
+3. Welcome remarks - [Name]
+4. Introduction of guests - [Name]
+5. Programme report - [Name]
+6. Learner demonstrations / presentations - [Details]
+7. Certificate presentation - [Authorised presenter]
+8. Guest of honour's remarks - [Confirm]
+9. Vote of thanks - [Name]
+10. Closing and refreshments - [Time]
+
+Event coordination: [Name and contact]
+Protocol and accessibility: [Confirm arrangements]
+Note: Confirm all speakers, titles, timings and certificate eligibility before printing.`,
+'Talent Show Programme':`NPYDF TALENT SHOW PROGRAMME
+Event: {{title}}
+Date: [Confirm]   Time: [Confirm]   Venue: {{location}}
+
+1. Registration and participant briefing
+2. Opening and welcome
+3. Introduction of judges and event rules
+4. Performances - [List confirmed acts and order]
+5. Intermission
+6. Final performances
+7. Judges' deliberation
+8. Awards / recognition - [Only approved categories]
+9. Closing remarks and vote of thanks
+
+Participant name | Act | Performance order | Consent / guardian arrangements
+[Complete with confirmed entries.]
+
+Event safety, safeguarding, photography consent and accessibility arrangements: [Confirm.]
+Organising lead: [Name]   Contact: [Insert]`,
+'Financial Report':`FINANCIAL REPORT
+Reporting period: {{period}}
+Programme / project: {{programme}}   Location: {{location}}
+Currency: Zambian Kwacha (ZMW)
+
+1. Financial Summary
+Opening balance: K ________
+Income received: K ________
+Expenditure paid: K ________
+Closing balance: K ________
+[Reconcile to bank and cash records.]
+
+2. Income Schedule
+Date | Source | Reference | Amount | Evidence
+[Attach receipts / bank credits.]
+
+3. Expenditure Schedule
+Date | Payee | Purpose | Voucher / receipt | Amount
+[Attach approved vouchers and receipts.]
+
+4. Budget Versus Actual
+Budget line | Approved budget | Actual | Variance | Explanation
+
+5. Bank and Cash Reconciliation
+Bank statement balance: K ________
+Outstanding items: K ________
+Cash on hand: K ________
+Reconciled balance: K ________
+
+6. Controls and Exceptions
+[Approvals, procurement compliance, missing documents and corrective action.]
+
+Prepared by: Annie Mwanza, Treasurer
+Reviewed by: [Independent reviewer]
+Approved by: Francis Banda, Executive Director
+All figures must reconcile to dated source records.`,
+'Receipt / Payment Voucher':`NPYDF PAYMENT / RECEIPT VOUCHER
+Voucher number: [Sequential reference]
+Date: [DD/MM/YYYY]   Type: Receipt / Payment
+Received from / Paid to: ______________________
+Amount in figures: K __________
+Amount in words: ____________________________
+Purpose / description: ________________________
+Programme / budget line: {{programme}}
+Payment method: Cash / Bank / Mobile / Other
+Transaction reference: _______________________
+Supporting documents attached: Yes / No
+
+Prepared by: __________ Signature: ______ Date: ______
+Checked by Treasurer: Annie Mwanza Signature: ______
+Authorised by: __________ Signature: ______
+Received by (if payment): __________ Signature: ______
+
+For payment, attach invoice/receipt and approval. For receipt, record funds only after actual receipt and issue a sequential receipt number.`,
+'Invoice':`INVOICE
+National Pride for Youth Development Foundation (NPYDF)
+Address / contact: [Insert approved details]
+Invoice number: [Sequential number]
+Invoice date: [DD/MM/YYYY]
+Due date: [Agreed date]
+
+Bill to: [Customer / organisation]
+Address: [Insert]
+
+Description | Quantity | Unit price (ZMW) | Amount (ZMW)
+[Item / service] | ____ | K ________ | K ________
+[Item / service] | ____ | K ________ | K ________
+
+Subtotal: K ________
+Tax (if applicable and properly registered): K ________
+Total due: K ________
+Amount in words: ____________________________
+Payment details: [Approved account details - do not invent]
+Authorised by: __________________
+This is a template. Confirm NPYDF's authority and any tax obligations before issuing.`,
+'Cashbook / Ledger':`CASHBOOK / GENERAL LEDGER
+Account / fund: [Insert]
+Period: {{period}}   Currency: ZMW
+
+Date | Reference | Description | Income (K) | Expenditure (K) | Balance (K)
+[Opening balance] | | | | | K ________
+[Enter each transaction chronologically.]
+
+Monthly totals
+Total receipts: K ________
+Total payments: K ________
+Closing balance: K ________
+
+Reconciliation checklist
+[ ] All entries supported by receipts / vouchers
+[ ] Bank transactions matched to statement
+[ ] Cash counted and signed
+[ ] Advances and outstanding items explained
+[ ] Treasurer review completed
+
+Recorded by: __________ Date: ______
+Checked by: Annie Mwanza, Treasurer
+Review notes: [Insert discrepancies and resolution.]
+Do not enter estimates as actual transactions.`,
+'Invitation Letter':`INVITATION LETTER
+Date: [Insert]
+To: [Invitee name and title]
+Organisation: [Insert]
+Address: [Insert]
+Subject: Invitation to {{title}}
+
+Dear [Name],
+
+The National Pride for Youth Development Foundation (NPYDF) is pleased to invite you to [describe event / meeting].
+
+Date: [Confirm]
+Time: [Confirm]
+Venue: {{location}}
+Purpose: [Explain the programme and relevance.]
+Your role / contribution requested: [Specify.]
+
+Please confirm attendance by [date] through [contact person and contact details].
+
+We would be honoured by your participation.
+
+Yours faithfully,
+Yvonne Mumba
+Secretary
+National Pride for Youth Development Foundation`,
+'Thank You Letter':`LETTER OF APPRECIATION
+Date: [Insert]
+To: [Recipient name / organisation]
+Subject: Appreciation for support towards {{title}}
+
+Dear [Name],
+
+On behalf of the National Pride for Youth Development Foundation (NPYDF), we sincerely thank you for [describe the specific support actually received].
+
+Your contribution supported: [Describe verified activity and use.]
+Date / period: {{period}}
+Location: {{location}}
+
+[Include only verified outputs or results, supported by records. Do not overstate impact.]
+
+We value the relationship and will maintain appropriate accountability for any resources entrusted to the organisation.
+
+Thank you for your partnership and commitment to youth development.
+
+Yours faithfully,
+Francis Banda
+Executive Director
+NPYDF`,
+'Press Release / Social Media Post':`NPYDF COMMUNICATION DRAFT
+Format: Press release / Social media post
+Headline: {{title}}
+Date: [Insert]
+Location: {{location}}
+
+FOR IMMEDIATE RELEASE (for press release only)
+
+Opening message:
+[State the verified news in one clear sentence.]
+
+Details:
+{{activities}}
+
+Why it matters:
+[Explain relevance without unsupported impact claims.]
+
+Quote:
+[Insert an approved quote and obtain consent from the named speaker.]
+
+Call to action:
+[Provide confirmed event details, contact or participation instructions.]
+
+Media contact: [Authorised spokesperson and approved contact]
+Photo / participant consent: [Confirm before publication.]
+Fact-check: verify names, dates, figures, permissions and partner branding before posting.`,
+'Layout Plan Description - Office + Board Room + 5 Training Rooms + Main Hall':`HEADQUARTERS FACILITY LAYOUT DESCRIPTION
+Facility: NPYDF Main Office Block
+Site: {{location}}
+Status: Concept description - dimensions and site conditions to be verified.
+
+1. DESIGN INTENT
+Provide an accessible, safe and functional youth-development facility with administrative, meeting, training and community-event spaces.
+
+2. PROPOSED SPACES
+Main Office / reception: [Proposed use and dimensions]
+Board Room: [Capacity and dimensions]
+Training Room 1: [Specialist use / capacity]
+Training Room 2: [Specialist use / capacity]
+Training Room 3: [Specialist use / capacity]
+Training Room 4: [Specialist use / capacity]
+Training Room 5: [Specialist use / capacity]
+Main Hall: [Proposed capacity and dimensions]
+Sanitation, storage and circulation: [Specify.]
+
+3. ACCESSIBILITY AND SAFETY
+[Accessible entry, exits, ventilation, lighting, fire safety, sanitation and child safeguarding.]
+
+4. FURNITURE AND EQUIPMENT
+[Room-by-room schedule, quantity and specification.]
+
+5. SERVICES AND SITE REQUIREMENTS
+[Water, electricity, connectivity, drainage, waste and parking.]
+
+6. PROFESSIONAL DESIGN AND COSTING
+[Obtain measured survey, architect/engineer drawings, approvals and contractor BOQ. Do not treat this narrative as construction drawings.]`,
+'1-Page Executive Summary for WhatsApp':`NPYDF - EXECUTIVE SUMMARY
+Title: {{title}}
+Period: {{period}}
+Location: {{location}}
+
+PURPOSE
+[One or two sentences explaining the issue and intended response.]
+
+KEY ACTIVITIES
+{{activities}}
+
+PROGRESS / RESULTS
+[Insert verified outputs only. If figures are provisional, label them and reconcile to dated records.]
+
+BUDGET
+Approved / proposed amount: {{budget}}
+Funding status: [Confirmed / Pending / Not yet secured]
+
+CHALLENGES
+[Briefly state key issues.]
+
+NEXT STEPS
+[Action - responsible person - deadline.]
+
+Contact: [Authorised contact]
+National Pride for Youth Development Foundation
+Building a Pride of Empowered Youths, One Youth at a Time.
+NPYDF CHIPATA - We Are The Pride`,
+'5-Year Strategic Plan 2027-2031':`FIVE-YEAR STRATEGIC PLAN 2027-2031
+Organisation: National Pride for Youth Development Foundation
+Planning period: 2027-2031   Base: {{location}}
+
+1. EXECUTIVE SUMMARY
+[Summarise strategic direction, context, priority outcomes and resource needs.]
+
+2. ORGANISATIONAL PROFILE AND CONTEXT
+[Insert approved vision, mission, values, registration facts and evidence-based context.]
+
+3. STRATEGIC ISSUES AND STAKEHOLDER ANALYSIS
+[Youth needs, stakeholder mapping, strengths, constraints and opportunities.]
+
+4. STRATEGIC PILLARS
+Pillar 1 - Youth skills and pathways (Pride Pathway)
+Pillar 2 - Girls' empowerment and wellbeing (Pride Lady)
+Pillar 3 - Agriculture and livelihoods (Pride Farms)
+Pillar 4 - Digital skills and innovation (Innovation Hub)
+[Confirm final pillars and define outcomes.]
+
+5. RESULTS FRAMEWORK
+Strategic outcome | Baseline | 2031 target | Indicator | Evidence | Owner
+[Set targets only after baseline and capacity review.]
+
+6. FIVE-YEAR IMPLEMENTATION ROADMAP
+2027: [Approved priority and resources]
+2028: [Expansion decision and readiness conditions]
+2029: [Economic empowerment and partnerships]
+2030: [Consolidation and sustainability]
+2031: [Institutional growth and replication]
+[Validate each year against annual plans and available funding.]
+
+7. GOVERNANCE, RISK AND SAFEGUARDING
+[Oversight, risk register, internal controls and safeguarding.]
+
+8. FINANCING AND SUSTAINABILITY
+[Costed resource mobilisation and income strategy.]
+
+9. MONITORING, EVALUATION AND REVIEW
+[Annual review, learning, reporting and plan revision.]
+
+10. APPROVAL
+Board resolution: [Reference] Date: [Insert]`,
+'Quarterly Work Plan':`QUARTERLY WORK PLAN
+Year: {{period}}   Quarter: [Q1 / Q2 / Q3 / Q4]
+Programme: {{programme}}   Location: {{location}}
+Quarter objective: [State expected result.]
+
+Activity | Month / deadline | Responsible person | Budget (K) | Output / indicator | Evidence
+{{activities}}
+
+Resource and budget summary: {{budget}}
+Implementation dependencies: [Approvals, staff, materials, partners.]
+Risks and mitigation: [Insert.]
+Monitoring schedule: [Weekly / monthly / quarterly and responsible person.]
+Quarter-end review: [Actual progress, variance, lessons and next actions.]
+Prepared by: __________ Reviewed by: __________ Approved by: __________`,
+'Programme Strategic Plan - 1 Programme, 3 Years':`THREE-YEAR PROGRAMME STRATEGIC PLAN
+Programme: {{programme}}
+Planning period: [Three years - insert dates]
+Location: {{location}}
+
+1. PROGRAMME PROFILE AND NEED
+[Evidence-based problem statement and target group.]
+
+2. THEORY OF CHANGE
+If [activities] are delivered with [inputs and assumptions], then [outputs] will contribute to [outcomes] because [reasoning].
+
+3. GOAL AND OUTCOMES
+Goal: [Long-term change]
+Outcome 1: [Measurable change]
+Outcome 2: [Measurable change]
+
+4. YEAR-BY-YEAR ROADMAP
+Year 1 - Establish and test: [Activities, milestones and readiness checks]
+Year 2 - Improve and expand: [Evidence-based expansion conditions]
+Year 3 - Consolidate and sustain: [Systems and exit arrangements]
+
+5. IMPLEMENTATION MATRIX
+Activity | Year | Owner | Budget | Indicator | Verification
+{{activities}}
+
+6. PARTICIPATION AND SAFEGUARDING
+[Selection, inclusion, consent and complaints.]
+
+7. RESOURCES AND PARTNERSHIPS
+[Staff, equipment, partner roles and funding gaps.]
+Budget: {{budget}}
+
+8. MONITORING, LEARNING AND RISK
+[Baselines, targets, reviews and risk mitigation.]
+
+9. SUSTAINABILITY AND APPROVAL
+[Continuation plan and approval reference.]`,
+'Headquarters Development Plan - Office + Board Room + 5 Training Rooms + Main Hall':`NPYDF HEADQUARTERS DEVELOPMENT PLAN
+Proposed facility: Main Office Block, Board Room, Five Training Rooms and Main Hall
+Location: {{location}}
+Planning status: Concept - site survey and approvals required.
+
+1. RATIONALE AND OBJECTIVES
+[Explain organisational need, service demand and intended use.]
+
+2. SITE AND FEASIBILITY
+[Land ownership/lease, survey, access, utilities, soil and planning constraints.]
+
+3. SPACE PROGRAMME
+Main Office: [Area / use]
+Board Room: [Area / capacity]
+Training Rooms 1-5: [Area / specialist use]
+Main Hall: [Area / capacity]
+Support facilities: [Toilets, storage, reception, circulation and accessible facilities.]
+
+4. DEVELOPMENT PHASES
+Phase 1 - Feasibility, survey and professional design
+Phase 2 - Approvals, procurement and financing
+Phase 3 - Construction and supervision
+Phase 4 - Furniture, equipment and commissioning
+Phase 5 - Operations and maintenance
+
+5. COST PLAN
+Professional fees: K ________
+Construction: K ________
+Services: K ________
+Furniture / equipment: K ________
+Contingency (approved basis): K ________
+Total: {{budget}}
+[Attach measured BOQ and quotations.]
+
+6. PROCUREMENT AND QUALITY ASSURANCE
+[Competitive procurement, contract management and inspection.]
+
+7. HEALTH, SAFETY, ACCESSIBILITY AND ENVIRONMENT
+[Applicable standards and professional sign-off.]
+
+8. GOVERNANCE, RISK AND SUSTAINABILITY
+[Project owner, reporting, maintenance budget and operational plan.]
+
+9. APPROVALS AND NEXT STEPS
+[Board approval, council/building approvals and funding confirmation.]`,
+'Project Timeline / Gantt Chart - Jan to Dec':`PROJECT TIMELINE / GANTT CHART
+Project: {{title}}   Year: {{period}}
+Programme: {{programme}}   Location: {{location}}
+
+Activity | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Owner | Milestone
+{{activities}}
+
+Instructions: Mark planned months with X and show actual completion separately. Do not mark activities as completed without evidence.
+
+Critical milestones: [List]
+Dependencies: [List]
+Budget by phase: {{budget}}
+Update frequency: [Monthly]
+Prepared by: __________ Reviewed by: __________`,
+'Project Logframe - Goal, Outcome, Output, Indicator, Verification, Assumptions':`PROJECT LOGFRAME
+Project: {{title}}   Programme: {{programme}}
+Location: {{location}}   Period: {{period}}
+
+Results hierarchy | Indicator | Baseline | Target | Means of verification | Assumptions / risks
+Goal: [Long-term change] | [Indicator] | [Verified baseline] | [Target] | [Source] | [Assumption]
+Outcome: [Behaviour / condition change] | [Indicator] | [Baseline] | [Target] | [Source] | [Assumption]
+Output 1: [Deliverable] | [Indicator] | [Baseline] | [Target] | [Register / report] | [Risk]
+Output 2: [Deliverable] | [Indicator] | [Baseline] | [Target] | [Register / report] | [Risk]
+Activities: {{activities}}
+
+Data collection responsibility: [Name / role]
+Reporting frequency: [Monthly / quarterly]
+Budget linkage: {{budget}}
+Quality note: Set realistic targets after confirming baseline, resources and implementation period.`,
+'Risk Management Plan - Risk, Likelihood, Impact, Prevention':`PROJECT RISK MANAGEMENT PLAN
+Project: {{title}}   Period: {{period}}
+Programme: {{programme}}   Location: {{location}}
+
+Risk register
+Risk description | Cause | Likelihood (Low/Med/High) | Impact (Low/Med/High) | Prevention / mitigation | Owner | Trigger / response
+[Funding delay] | [Cause] | [Rate] | [Rate] | [Mitigation] | [Name] | [Action]
+[Safeguarding concern] | [Cause] | [Rate] | [Rate] | [Controls] | [Name] | [Referral]
+[Procurement delay] | [Cause] | [Rate] | [Rate] | [Mitigation] | [Name] | [Action]
+[Operational / environmental risk] | [Cause] | [Rate] | [Rate] | [Mitigation] | [Name] | [Action]
+
+Risk scoring method: [Define likelihood and impact scales.]
+Escalation route: [Who must be notified and when.]
+Review frequency: [Monthly / quarterly and after incidents.]
+Safeguarding incidents must follow approved confidential reporting procedures.
+Prepared by: __________ Approved by: __________`,
+'Monthly Activity Calendar - e.g. December 2026':`MONTHLY ACTIVITY CALENDAR
+Month / year: {{period}}
+Programme: {{programme}}   Location: {{location}}
+
+Week / date | Planned activity | Responsible person | Venue | Required resources | Expected output | Status
+Week 1: [Dates] | [Activity] | [Name] | [Venue] | [Resources] | [Output] | Planned
+Week 2: [Dates] | [Activity] | [Name] | [Venue] | [Resources] | [Output] | Planned
+Week 3: [Dates] | [Activity] | [Name] | [Venue] | [Resources] | [Output] | Planned
+Week 4: [Dates] | [Activity] | [Name] | [Venue] | [Resources] | [Output] | Planned
+Week 5 (if applicable): [Dates] | [Activity] | [Name] | [Venue] | [Resources] | [Output] | Planned
+
+Monthly priorities: [Insert]
+Budget required: {{budget}}
+Coordination / review meeting: [Date]
+Calendar prepared by: __________ Approved by: __________
+Update status only when implementation evidence is available.`,
+'Procurement Plan - What to buy, When, From where in Chipata, Cost':`ANNUAL PROCUREMENT PLAN
+Year / period: {{period}}   Programme: {{programme}}
+Location: {{location}}
+
+Item / specification | Purpose / budget line | Quantity | Required date | Proposed sourcing area / supplier | Estimated cost | Procurement method | Approver
+[Insert item] | [Purpose] | ____ | [Date] | [Chipata supplier to be identified] | K ________ | [Approved method] | [Name]
+[Insert item] | [Purpose] | ____ | [Date] | [Supplier to be identified] | K ________ | [Approved method] | [Name]
+
+Procurement principles
+- Confirm approved budget before commitment.
+- Obtain and retain quotations in line with the organisation's approved policy and applicable rules.
+- Declare conflicts of interest and document evaluation.
+- Inspect and record goods / services received.
+- Match invoices, delivery evidence and payment vouchers.
+
+Total planned procurement: {{budget}}
+Prepared by: __________ Checked by: Annie Mwanza, Treasurer
+Approved by: Francis Banda, Executive Director`,
+'Human Resource Plan - Who to recruit, When, Job, Salary':`HUMAN RESOURCE PLAN
+Planning period: {{period}}
+Organisation / programme: {{programme}}
+
+1. STAFFING NEEDS AND JUSTIFICATION
+[Describe current capacity, service needs and workload.]
+
+2. PROPOSED STAFFING MATRIX
+Position | Number | Recruitment timing | Key duties | Reporting line | Salary range / approved budget | Funding status
+[Role] | ____ | [Month] | [Duties] | [Supervisor] | K ________ | [Confirmed / proposed]
+
+3. RECRUITMENT AND SELECTION
+[Job advertisement, criteria, panel, conflict declarations, references and documentation.]
+
+4. INDUCTION AND PERFORMANCE
+[Orientation, job descriptions, probation where applicable, supervision and appraisal.]
+
+5. STAFF WELFARE AND COMPLIANCE
+[Contracts, leave, occupational safety, safeguarding, grievance and applicable labour requirements.]
+
+6. VOLUNTEERS AND TRAINING
+[Volunteer roles, supervision, training and boundaries.]
+
+7. COST SUMMARY
+Salary and benefits provision: {{budget}}
+[Include statutory costs only after verification.]
+
+8. APPROVAL AND REVIEW
+Prepared by: [Name] Reviewed by: [Name] Approved by: Board / authorised officer
+Do not treat proposed posts or salaries as approved appointments.`,
+'Sustainability Plan - How NPYDF survives after donor leaves':`NPYDF ORGANISATIONAL SUSTAINABILITY PLAN
+Planning period: {{period}}
+Organisation base: {{location}}
+
+1. SUSTAINABILITY VISION
+[Describe the services and outcomes NPYDF intends to maintain.]
+
+2. FINANCIAL SUSTAINABILITY
+Potential sources: grants, individual giving, corporate support, membership contributions and lawful earned income.
+[For each source specify feasibility, responsible person, target, timing and evidence. Do not count unconfirmed funding as secured.]
+
+3. SOCIAL ENTERPRISE / OWN-INCOME OPTIONS
+[Assess feasibility, start-up capital, market demand, governance, risks and reinvestment policy.]
+
+4. PROGRAMME SUSTAINABILITY
+Pride Pathway: [Partnerships and local ownership]
+Pride Lady: [School/community partnerships and safe supply chain]
+Pride Farms: [Production model, market access and reinvestment]
+Innovation Hub: [Equipment maintenance, user fees if approved and skills transfer]
+
+5. INSTITUTIONAL CAPACITY
+[Governance, staff succession, policies, systems, records and compliance.]
+
+6. PARTNERSHIPS AND COMMUNITY OWNERSHIP
+[Roles, agreements and local participation.]
+
+7. RISK AND CONTINUITY
+[Funding gaps, staff turnover, asset maintenance and contingency.]
+
+8. ACTION MATRIX
+Action | Owner | Deadline | Resource | Indicator
+{{activities}}
+
+9. REVIEW
+Review frequency: [Quarterly / annually]
+Prepared by: __________ Approved by: __________`
+};
+const fillAdditional=(source)=>source.replaceAll('{{title}}',title).replaceAll('{{programme}}',prog).replaceAll('{{location}}',loc).replaceAll('{{period}}',year).replaceAll('{{budget}}',budget).replaceAll('{{activities}}',act);
+let body=templatesText[type]||(extraTemplatesText[type]?fillAdditional(extraTemplatesText[type]):('DOCUMENT WORKING TEMPLATE\\n'+type.toUpperCase()+'\\n\\nPeriod: '+year+'\\nProgramme: '+prog+'\\nLocation: '+loc+'\\nBudget: '+budget+'\\n\\n1. Purpose and Background\\n[Insert verified background.]\\n\\n2. Objectives\\n[Insert objectives.]\\n\\n3. Main Content / Activities\\n'+act+'\\n\\n4. Resources and Budget\\n'+budget+'\\n\\n5. Monitoring, Evidence and Follow-up\\n[Insert indicators, evidence sources and responsible persons.]\\n\\n6. Review and Sign-off\\n[Complete the appropriate review and approval details.]'));
 let text=intro+body+common;document.getElementById('editorText').value=text;document.getElementById('previewTitle').textContent=title.toUpperCase();showPage('editor');
 }
 function polishText(){let el=document.getElementById('editorText');el.value=el.value.replace(/organization/gi,'organisation').replace(/programs/gi,'programmes').replace(/center/gi,'centre').replace(/[ \t]+\n/g,'\n').trim()}
