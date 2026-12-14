@@ -29,6 +29,31 @@
  .print-body .print-page-footer{border-top:1pt solid #d4ddd6;padding-top:7pt;margin-top:22pt;text-align:center;font-size:9pt;color:#526174}
 }
 #printDocument{display:none}
+
+/* Reference-document typography: Helvetica throughout */
+@media print{
+ body,.print-body{font-family:Helvetica,Arial,sans-serif!important}
+ .print-body{font-size:9.2pt;line-height:1.35;text-align:left}
+ .print-body p{font-size:9.2pt;line-height:1.35;margin:0 0 6pt;text-align:left}
+ .print-body h1{font-family:Helvetica,Arial,sans-serif;font-size:16pt;line-height:1.2;font-weight:700;text-transform:uppercase;color:#0A5C2E;border-bottom:1.2pt solid #C9A227;padding:0 0 5pt;margin:16pt 0 8pt;page-break-after:avoid}
+ .print-body h2{font-family:Helvetica,Arial,sans-serif;font-size:11.5pt;line-height:1.25;font-weight:700;text-transform:none;color:#0A5C2E;border:0;padding:0;margin:11pt 0 5pt;page-break-after:avoid}
+ .print-body ul{margin:2pt 0 7pt;padding-left:18pt;list-style-type:disc}
+ .print-body li{font-size:9.2pt;line-height:1.35;margin:0 0 3pt;padding-left:1pt}
+ .print-body li::marker{color:#C9A227;font-size:8pt}
+ .print-body table{font-family:Helvetica,Arial,sans-serif;font-size:8.8pt;line-height:1.25;border-collapse:collapse;width:100%;margin:8pt 0;page-break-inside:auto}
+ .print-body th{font-size:8.8pt;font-weight:700;text-transform:uppercase;color:#fff;background:#0A5C2E;border:.5pt solid #d8dfd9;padding:6pt 8pt;text-align:left}
+ .print-body td{font-size:8.8pt;font-weight:400;color:#202820;border:.5pt solid #d8dfd9;padding:6pt 8pt;vertical-align:top}
+ .print-body td:first-child{background:#fff4c9;font-weight:700}
+ .print-body tr:nth-child(even) td:not(:first-child){background:#f1f6f2}
+ .print-page-header{font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;font-weight:700;line-height:1.25}
+ .print-body .print-page-footer{font-family:Helvetica,Arial,sans-serif;font-size:7.5pt}
+ .print-cover-title h1{font-family:Helvetica,Arial,sans-serif;font-size:25pt;font-weight:700;text-transform:uppercase}
+ .print-cover-title h2{font-family:Helvetica,Arial,sans-serif;font-size:25pt;font-weight:700;margin-top:24mm}
+ .print-cover-title em{font-family:Helvetica,Arial,sans-serif;font-size:11pt;font-style:normal}
+ .print-cover-title>div{font-family:Helvetica,Arial,sans-serif;font-size:9pt;font-weight:700;text-transform:uppercase}
+ .print-cover-footer{font-family:Helvetica,Arial,sans-serif;font-size:10pt}
+}
+
 </style>
 </head>
 <body>
@@ -1415,7 +1440,7 @@ function renderDocumentBody(raw){
  const escHtml=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const flushList=()=>{if(listItems.length){out.push('<ul>'+listItems.map(x=>'<li>'+escHtml(x)+'</li>').join('')+'</ul>');listItems=[];}};
  const flushTable=()=>{if(tableRows.length){const rows=tableRows.filter(x=>!/^\s*\|?\s*:?-{3,}/.test(x));if(rows.length){const cells=rows.map(x=>x.split('|').map(v=>v.trim()).filter((v,i,a)=>!(i===0&&v==='')&&!(i===a.length-1&&v==='')));out.push('<table><thead><tr>'+cells[0].map(v=>'<th>'+escHtml(v)+'</th>').join('')+'</tr></thead><tbody>'+cells.slice(1).map(row=>'<tr>'+row.map(v=>'<td>'+escHtml(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>');}tableRows=[];}};
- for(const line of lines){const t=line.trim();if(t.includes('|')){flushList();tableRows.push(t);continue;}flushTable();if(/^\s*[-•]\s+/.test(line)){listItems.push(line.replace(/^\s*[-•]\s+/,''));continue;}flushList();if(!t){out.push('<p class="space">&nbsp;</p>');continue;}const v=escHtml(t);if(/^([0-9]+[.)]|[A-Z][.)] )/.test(t)||(t===t.toUpperCase()&&t.length<100)){out.push('<h2>'+v+'</h2>');}else{out.push('<p>'+v+'</p>');}}
+ for(const line of lines){const t=line.trim();if(t.includes('|')){flushList();tableRows.push(t);continue;}flushTable();if(/^\s*[-•]\s+/.test(line)){listItems.push(line.replace(/^\s*[-•]\s+/,''));continue;}flushList();if(!t){out.push('<p class="space">&nbsp;</p>');continue;}const v=escHtml(t);if(/^\d+\.\d+(?:\s|$)/.test(t)){out.push('<h2>'+v+'</h2>');}else if(/^\d+[.)](?:\s|$)/.test(t)||(t===t.toUpperCase()&&t.length<100)){out.push('<h1>'+v+'</h1>');}else{out.push('<p>'+v+'</p>');}}
  flushList();flushTable();return out.join('');
 }
 function logoMarkup(src,label){return src?'<img src="'+src+'" alt="'+label+'">':label}
