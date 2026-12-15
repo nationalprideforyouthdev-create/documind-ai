@@ -108,7 +108,7 @@ const templates=[
 ["Training Report","Programmes"],["Training Attendance Sheet","Programmes"],["Training Curriculum - 4 Weeks","Programmes"],["Youth CV / Profile","Programmes"],["Mentorship Report - Pride Lady","Programmes"],["Farm Report - Pride Farms","Programmes"],["Tree Planting Report","Programmes"],["Clean-Up Report - Kapata Market","Programmes"],["Graduation Programme","Programmes"],["Talent Show Programme","Programmes"],
 ["Financial Report","Finance & Admin"],["Receipt / Payment Voucher","Finance & Admin"],["Invoice","Finance & Admin"],["Cashbook / Ledger","Finance & Admin"],["Official Letter","Finance & Admin"],["Invitation Letter","Finance & Admin"],["Thank You Letter","Finance & Admin"],["Press Release / Social Media Post","Finance & Admin"],["Layout Plan Description - Office + Board Room + 5 Training Rooms + Main Hall","Finance & Admin"],["1-Page Executive Summary for WhatsApp","Finance & Admin"],
 ["5-Year Strategic Plan 2027-2031","Planning"],
-["Full Five-Year Work Plan 2027-2031","Planning"],["Annual Work Plan 2027","Planning"],["Quarterly Work Plan","Planning"],["Programme Strategic Plan - 1 Programme, 3 Years","Planning"],["Headquarters Development Plan - Office + Board Room + 5 Training Rooms + Main Hall","Planning"],["Project Action Plan - Activity, Person, Deadline, Budget, Indicator","Planning"],["Project Timeline / Gantt Chart - Jan to Dec","Planning"],["Project Logframe - Goal, Outcome, Output, Indicator, Verification, Assumptions","Planning"],["Risk Management Plan - Risk, Likelihood, Impact, Prevention","Planning"],["Monitoring & Evaluation (M&E) Plan - What to measure, How often, Who collects","Planning"],["Monthly Activity Calendar - e.g. December 2026","Planning"],["Budget Plan - Annual Budget - Income vs Expenditure","Planning"],["Procurement Plan - What to buy, When, From where in Chipata, Cost","Planning"],["Human Resource Plan - Who to recruit, When, Job, Salary","Planning"],["Sustainability Plan - How NPYDF survives after donor leaves","Planning"]
+["Full Five-Year Work Plan 2027-2031","Planning"],["60 Monthly Activity Sheets 2027-2031","Planning"],["Annual Work Plan 2027","Planning"],["Quarterly Work Plan","Planning"],["Programme Strategic Plan - 1 Programme, 3 Years","Planning"],["Headquarters Development Plan - Office + Board Room + 5 Training Rooms + Main Hall","Planning"],["Project Action Plan - Activity, Person, Deadline, Budget, Indicator","Planning"],["Project Timeline / Gantt Chart - Jan to Dec","Planning"],["Project Logframe - Goal, Outcome, Output, Indicator, Verification, Assumptions","Planning"],["Risk Management Plan - Risk, Likelihood, Impact, Prevention","Planning"],["Monitoring & Evaluation (M&E) Plan - What to measure, How often, Who collects","Planning"],["Monthly Activity Calendar - e.g. December 2026","Planning"],["Budget Plan - Annual Budget - Income vs Expenditure","Planning"],["Procurement Plan - What to buy, When, From where in Chipata, Cost","Planning"],["Human Resource Plan - Who to recruit, When, Job, Salary","Planning"],["Sustainability Plan - How NPYDF survives after donor leaves","Planning"]
 ];
 let docs=JSON.parse(localStorage.getItem('npydfDocs')||'[]'),currentUser='';
 function login(e){e.preventDefault();currentUser=document.getElementById('phone').value;document.getElementById('loginScreen').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('logoutBtn').style.display='inline-block';document.getElementById('userLabel').textContent=currentUser;document.getElementById('greeting').textContent='Welcome to NPYDF DOC';document.getElementById('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});refresh();}
@@ -122,7 +122,7 @@ function fillPrompt(kind){
   constitution:"Prepare the full National Pride for Youth Development Constitution, including the preamble, Articles 1 to 18, Article 8A on elections and Article 8B on the powers and duties of the Executive Committee. Use the NPYD organisational information and leave any unverified legal or registration particulars clearly marked for confirmation.",
   workplan:"Prepare the detailed NPYD Five-Year Work Plan for January 2027 to December 2031. Cover office establishment, governance, staffing, Pride Pathway, Pride Lady, Pride Farms, Innovation Hub, annual targets, monthly implementation, budgets, monitoring, evaluation, accountability, risks and sustainability.",
   annual:"Prepare the NPYD Annual Work Plan for 2027, with quarterly and monthly activities, responsible officers, timelines, targets, evidence and budget headings.",
-  monthly:"Prepare a detailed NPYD monthly activity sheet for February 2027, covering all four flagship programmes, weekly activities, responsible officers, targets, venues and evidence."
+  monthly:"Prepare all 60 monthly activity sheets for January 2027 to December 2031. Use the approved NPYDF five-year work plan, its annual targets and quarterly activities. Include one Pride Works clean-up every month, programme activities, responsible roles, targets, evidence, safeguarding, reporting and monthly budget control."
  };
  document.getElementById('assistantPrompt').value=prompts[kind]||"";
 }
@@ -133,7 +133,8 @@ function assistantCreate(){
  if(q.includes('constitution')||q.includes('article 8a')||q.includes('article 8b')) preferred="Constitution / Bylaws";
  else if((q.includes('five-year')||q.includes('5-year')||q.includes('five year'))&&(q.includes('work plan')||q.includes('workplan'))) preferred="Full Five-Year Work Plan 2027-2031";
  else if(q.includes('annual work plan')||q.includes('annual plan')) preferred="Annual Work Plan 2027";
- else if(q.includes('monthly activity')||q.includes('activity sheet')) preferred="Monthly Activity Calendar - e.g. December 2026";
+ else if(q.includes('60 monthly')||q.includes('monthly activity sheets')||q.includes('all 60')) preferred="60 Monthly Activity Sheets 2027-2031";
+ else if(q.includes('monthly activity')||q.includes('activity sheet')) preferred="60 Monthly Activity Sheets 2027-2031";
  else if(q.includes('strategic plan')) preferred="5-Year Strategic Plan 2027-2031";
  else if(q.includes('budget')||q.includes('boq')) preferred="Budget Plan - Annual Budget - Income vs Expenditure";
  else if(q.includes('proposal')||q.includes('concept note')) preferred="Funding Proposal - Full Donor";
@@ -229,6 +230,122 @@ function collectDocumentAnswers(){
  return Array.from(document.querySelectorAll('.document-answer')).map(el=>({question:el.dataset.question,answer:el.value.trim()})).filter(x=>x.answer).map(x=>x.question+'\n'+x.answer).join('\n\n');
 }
 function updatePageTarget(){const el=document.getElementById("docPageCount");const n=Math.max(1,Math.min(100,parseInt(el&&el.value,10)||5));const note=document.getElementById("pageTargetNote");if(note)note.textContent="Your preferred length is "+n+" pages including the cover. Actual pagination may vary with text and tables; important content will not be cut off.";const target=document.getElementById("editorPageTarget");if(target)target.textContent="Target length: "+n+" pages including cover";return n;}
+
+function build60MonthlyActivitySheets(){
+ const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+ const plans={
+  2027:[
+   "Annual planning; confirm NYDC renewal/return requirements in writing; engage Chief Mishoro, MYSA and NYDC; submit initial donor approaches; confirm land and school/community partners. Pride Works clean-up #1. Open annual files and cash-flow forecast.",
+   "Office setup: inspect three office options, obtain quotations, sign and pay rent, clean office, procure furniture and supplies, install signboard, create ten filing systems, open bank account with approved signatories, start asset register and locks. Pride Works clean-up #2.",
+   "Recruit and interview five coordinators; issue appointment/volunteer-stipend letters; induction on Constitution, work plan, safeguarding and reporting; draft and approve finance, HR, safeguarding and child-protection policies before beneficiary enrolment; establish Monday coordination meeting. Pride Works clean-up #3.",
+   "Launch pilot programmes after policies are approved. Pride Farms: sign written land agreement, prepare two hectares, procure maize/soya inputs. Pride Pathway: recruit Cohort 1 (25 youth), procure training equipment and begin skills training. Innovation Hub: equip five-laptop hub, printer and internet. Pride Works clean-up #4.",
+   "Pride Lady: sign agreements with three schools and launch weekly girls' mentorship clubs; train ten female mentors; distribute first batch of 250 pads. Pride Farms: procure and start 200 broiler cycle; train 30 young farmers. Continue Pathway Cohort 1. Pride Works clean-up #5.",
+   "Innovation Hub: deliver digital literacy to Group 1 (20 youth). Pride Works: clean-up campaign and first tree-planting campaign (150 trees) at schools/churches; verify sites and consent. Pride Pathway continue Cohort 1. Hold Q2 Board meeting, submit Q2 report and conduct mid-year review. Pride Works clean-up #6.",
+   "Pride Pathway: recruit Cohort 2 (25 youth) and continue training for both cohorts. Innovation Hub: phone-repair training Group 2 (20 youth). Pride Lady: women's entrepreneurship training for 20 women. Pride Farms: crop monitoring and weeding. Pride Works clean-up #7.",
+   "Pride Farms: continue crop monitoring and farm records. Pride Works: second tree-planting campaign (150 trees), conduct survival checks on earlier planting, and clean-up. Pride Lady: distribute second batch of 250 pads and continue mentorship clubs. Review beneficiary registers and disaggregate indicators. Pride Works clean-up #8.",
+   "Pride Pathway: graduate Cohort 1 (25 graduates) and issue certificates; assess and distribute ten start-up toolkits using approved selection criteria. Innovation Hub: develop five business ideas. Pride Works clean-up #9. Hold Q3 Board meeting and submit quarterly report.",
+   "Pride Farms: harvest maize/soya with target of 28 bags; record yield and costs; market produce to Kapata Market/schools; sell broilers and record income. Pride Works clean-up #10 and third tree-planting campaign (100 trees). Complete graduate follow-up baseline. ",
+   "Pride Works: fourth tree-planting campaign (100 trees), check three-month survival where due, and monthly clean-up. Pride Pathway / Hub: document skills completion and enterprise leads. Finance team reconciles farm sales and programme expenditure. Prepare next-year needs and partner pipeline.",
+   "Pride Works: monthly clean-up and year-end tree survival check. Complete annual programme results verification, beneficiary de-duplication, financial close, annual report and audit preparation; hold AGM and approve 2028 plan/budget; submit NYDC annual return by confirmed deadline. Apply to CDF and donors for 2028."
+  ],
+  2028:[
+   "Annual work-plan and budget approval; renew office rent; recruit/induct three trainers; expand Pathway delivery centres to Chinjala, Kapata and Mchini; confirm school and farm agreements. Pride Works clean-up; quarterly Board review.",
+   "Expand Pride Lady to five schools; complete first pads batch planning/procurement (300 pads); mobilise girls and young mothers; prepare farms and inputs for four hectares; register new beneficiaries. Pride Works clean-up.",
+   "Begin Pride Pathway Cohort 1 (40 youth); Pride Farms planting across four hectares; Pride Lady mentorship Cohort 1 (60 girls) and support 15 young mothers; Innovation Hub Cohort 1 advanced ICT/graphic design (30 youth). Pride Works clean-up and 150-tree campaign; Q1 reporting.",
+   "Continue Pathway Cohort 1 and advanced ICT; provide business and financial literacy; monitor crop establishment and input use; Pride Lady clubs and referral follow-up. Pride Works clean-up; monthly finance and safeguarding review.",
+   "Pride Lady second pads batch (300; annual total 600); Innovation Hub digital portfolio development; Pride Farms poultry/goat preparation and farmer records; mentorship Cohort 1 progress review. Pride Works clean-up and tree campaign; Q2 Board/mid-year review.",
+   "Complete Pride Pathway Cohort 1 assessment; prepare Cohort 2 intake; Pride Farms crop monitoring and livestock cycle; Innovation Hub business skills. Pride Works clean-up and 150-tree campaign; quarterly report.",
+   "Pride Pathway Cohort 2 (40 youth); Pride Farms poultry (300 birds) and introduce ten goats; Innovation Hub Cohort 2 (30 youth) in social media/phone repair; Pride Lady Cohort 2 (60 girls). Pride Works clean-up.",
+   "Continue training and mentorship; support market linkages and business records; farm livestock health and crop monitoring; verify unique beneficiary counts. Pride Works clean-up and tree campaign; Q3 Board meeting.",
+   "Pride Pathway graduation and follow-up (40 graduates); record Hub youth trained (annual target 60); Pride Lady mentorship follow-up; begin harvest preparation. Pride Works clean-up and 150-tree campaign; submit quarterly report.",
+   "Pride Farms harvest and target 60 bags; record yields, sales and farmer income; establish three graduate savings groups; support market access. Pride Works clean-up.",
+   "Complete annual clean-up cycle and tree survival checks; compile programme outcomes, school engagement and enterprise incubation records; prepare audit and annual report. Pride Works clean-up.",
+   "Annual audit, annual report and AGM; approve 2029 plan; apply to CDF and at least two donors; submit NYDC annual return; verify annual targets: Pathway 80, girls mentored 120, farmers 50, Hub 60, pads 600, clean-ups 12 and trees 600. Pride Works clean-up."
+  ],
+  2029:[
+   "Conduct graduate follow-up survey; renew office rent; launch tailoring shop and farm shop at Kapata Market with approved business plans and separate ledgers; recruit Pride Pathway Cohort 1 (50 youth). Pride Works clean-up and Q1 Board review.",
+   "Open and monitor enterprise operations; start ten apprenticeships; Pride Lady first pads batch (400); begin mentorship and girls' savings group mobilisation; record enterprise baseline income. Pride Works clean-up.",
+   "Pride Farms plant five hectares and form one cooperative; Pride Lady establish five savings groups and support 30 girls in business; Innovation Hub Cohort 1 (35 youth); distribute first pads batch. Pride Works clean-up and 150-tree campaign; quarterly report.",
+   "Continue cooperative training, farm monitoring and enterprise bookkeeping; Pride Lady savings-group coaching; Innovation Hub innovation challenge preparation (20 ideas). Pride Works clean-up.",
+   "Pride Lady second pads batch (400; annual total 800); Innovation Hub Cohort 1 showcase; Pride Farms value-addition planning and milling procurement; mentorship for 150 girls across two cohorts. Pride Works clean-up and tree campaign; Q2 review.",
+   "Innovation Hub Cohort 2 (35 youth); youth innovation challenge (20 ideas); Pride Farms install/prepare milling and packaging process; Pride Pathway Cohort 1 training. Pride Works clean-up and 150-tree campaign.",
+   "Pride Pathway Cohort 2 (50 youth); Pride Farms value addition, milling and packaging; Pride Lady mentorship (75 new girls); Innovation Hub training continues. Pride Works clean-up.",
+   "Pride Pathway graduation (50 graduates) and distribute 20 toolkits; Pride Lady mentorship follow-up; Pride Farms cooperative market links. Pride Works clean-up and tree campaign; Q3 Board meeting.",
+   "Pride Lady mentorship (additional 75 girls; annual target 150); Innovation Hub incubation pipeline; monitor farm value addition and sales; verify girls-in-business and young-mother indicators. Pride Works clean-up and 150-tree campaign.",
+   "Pride Farms harvest target 80 bags and sell through schools/markets; launch clean-up enterprise; Innovation Hub incubation target 15 businesses (8 ideas, 4 registered, 3 operating). Pride Works clean-up.",
+   "Track tailoring/farm shop revenue and costs; reinvest enterprise income according to approved 60/30/10 policy; document market contracts and youth earnings. Pride Works clean-up and tree survival checks.",
+   "Annual audit, annual report and AGM; approve 2030 plan; NYDC annual return; verify annual indicators and mid-term learning; document 2029 enterprise performance and 12 clean-ups / 600 trees. Pride Works clean-up."
+  ],
+  2030:[
+   "Conduct sustainability review (own income versus donor income); decide rent/land renewal or purchase; recruit/train ten youth trainers; Pride Pathway Cohort 1 (50 youth); finalise curriculum. Pride Works clean-up and Q1 Board review.",
+   "Pride Lady first pads batch (350); Pride Farms prepare commercial six-hectare production plan; Innovation Hub Cohort 1 recruitment; begin trainer mentorship and curriculum quality checks. Pride Works clean-up.",
+   "Pride Farms plant six hectares; Pride Lady recruit 20 alumni mentors; Innovation Hub Cohort 1 (35 youth); launch Green Chipata campaign and tree planting (200 trees). Pride Works clean-up and quarterly report.",
+   "Pride Pathway training and trainer observation; Pride Farms crop monitoring; Pride Lady alumni mentor orientation; Innovation Hub computer-service/phone-repair shop business systems. Pride Works clean-up.",
+   "Launch/expand Hub computer services and phone repair income; Pride Lady mentorship clubs; Pride Farms negotiate three school/market supply contracts; Pride Works clean-up and 200-tree campaign; Q2 review.",
+   "Pride Pathway Cohort 2 recruitment; Pride Farms commercial production monitoring; Innovation Hub Cohort 1 assessment; Pride Lady mentorship and business coaching. Pride Works clean-up.",
+   "Pride Pathway Cohort 2 (50 youth); Pride Farms secure/monitor three supply contracts; Pride Lady mentorship (75 girls); Innovation Hub Cohort 2 (35 youth); distribute second pads batch planning. Pride Works clean-up and 200-tree campaign.",
+   "Pride Pathway graduation (50 graduates); Pride Lady mentorship (additional 75; annual 150); Innovation Hub Cohort 2 practical assessment; Pride Farms crop and contract review. Pride Works clean-up; Q3 Board meeting.",
+   "Distribute second pads batch (350; annual total 700); complete Pride Lady school and alumni mentor tracking; verify Hub annual 70 youth and enterprise income. Pride Works clean-up and tree campaign.",
+   "Pride Farms harvest target 100 bags; Pride Works clean-up and 200-tree campaign; independent external evaluation; prepare response plan and management actions. Pride Works clean-up.",
+   "Implement external evaluation recommendations; review 50% own-income / 50% donor-income sustainability target; audit enterprise ledgers and reinvestment. Pride Works clean-up and tree survival check.",
+   "Annual audit, annual report and AGM; NYDC annual return; approve 2031 expansion readiness subject to partnerships; verify 12 clean-ups, 800 trees, 100 Pathway youth and 70 Hub youth. Pride Works clean-up."
+  ],
+  2031:[
+   "Prepare expansion plan; sign Chipangali district partnerships before any launch; expand Pride Lady to 12 schools; Pride Pathway Cohort 1 (60 youth across approved sites); first pads batch (500). Pride Works clean-up and Q1 Board review.",
+   "Confirm district safeguarding, delivery capacity and referral arrangements; Pride Farms plan cumulative ten hectares; Innovation Hub Cohort 1 intake; mobilise for provincial girls conference. Pride Works clean-up.",
+   "Pride Lady provincial girls conference (200 participants); Pride Farms plant/maintain cumulative ten hectares; Innovation Hub Cohort 1 (50 youth); provincial innovation competition planning; plant 250 trees. Pride Works clean-up and quarterly report.",
+   "Pride Farms farmer support and production monitoring; Innovation Hub competition and mentorship; district implementation review; Pride Lady school club activities. Pride Works clean-up.",
+   "Pride Pathway training and assessment; Innovation Hub Cohort 1 digital projects; Pride Lady mentorship; Pride Farms market planning. Pride Works clean-up and 250-tree campaign; Q2 Board/mid-year review.",
+   "Provincial clean-up day; Innovation Hub provincial competition; Pride Farms field monitoring; Pride Lady girls' conference follow-up and safeguarding checks. Pride Works clean-up.",
+   "Replicate in Lundazi only after written district partnerships; Pride Pathway Cohort 2 (60 youth); Innovation Hub Cohort 2 (50 youth); establish two digital centres in Chipangali and Lundazi subject to readiness. Pride Works clean-up and 250-tree campaign.",
+   "Continue Pathway Cohort 2 and Hub Cohort 2; distribute second pads batch planning; conduct district quality assurance; Pride Works clean-up and Q3 Board meeting.",
+   "Pride Pathway graduation (60 graduates); distribute second pads batch (500; annual total 1,000); complete Hub target 100 youth; check school coverage and district safeguarding. Pride Works clean-up and 250-tree campaign.",
+   "Pride Farms harvest target 150 bags; hold provincial farmers day; verify cumulative hectares, farmer participation and market sales. Pride Works clean-up.",
+   "Prepare five-year impact evaluation; draft 2032–2036 strategic plan; compile enterprise revenue, employment and beneficiary follow-up evidence. Pride Works clean-up and tree survival checks.",
+   "Complete five-year impact report and final evaluation; annual audit, annual report and AGM; approve next strategic plan; NYDC annual return; verify final targets: 2,000 unique youth, 450 Pathway, 680 girls mentored, 330 farmers, 340 Hub youth, 60 clean-ups and 3,500 trees. Pride Works clean-up."
+  ]
+ };
+ const annual={2027:235000,2028:420000,2029:580000,2030:650000,2031:700000};
+ const out=["NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION (NPYDF)","60 MONTHLY ACTIVITY SHEETS — JANUARY 2027 TO DECEMBER 2031","Chipata, Eastern Province, Zambia","Motto: Building a Pride of Empowered Youths, One Youth at a Time.","","CONTROLLED PLANNING BASIS","Five-year approved planning budget: K2,585,000. Annual envelopes: 2027 K235,000; 2028 K420,000; 2029 K580,000; 2030 K650,000; 2031 K700,000.","These sheets translate the approved annual and quarterly work plan into monthly implementation guidance. Monthly cost allocations are not invented: each activity must be charged to its approved annual programme budget and monthly cash-flow/procurement plan. Confirm funding before committing expenditure.","","STANDARD MONTHLY MANAGEMENT AND EVIDENCE REQUIREMENTS","• One Pride Works community clean-up each month (60 across five years); record site, volunteers, before/after evidence and waste disposal.","• Weekly coordinator meeting every Monday at 09:00; monthly programme reports due by the 5th of the following month.","• Treasurer prepares monthly bank reconciliation by the 5th; Secretary reviews; maintain receipts, vouchers, cash book and donor/enterprise ledgers.","• Record unique beneficiary IDs; do not double-count participants across programmes. Obtain consent before photographs; apply child safeguarding and referral procedures.","• Review monthly targets, expenditure against budget, procurement evidence, risks, complaints and corrective actions.",""];
+ let index=0;
+ for(let y=2027;y<=2031;y++) for(let m=0;m<12;m++){
+  const date=new Date(Date.UTC(y,m,1)); const month=months[m]; const activity=plans[y][m];
+  const clean= (y===2027&&m<1)?"Pride Works monthly clean-up begins with launch preparation; confirm site and volunteer mobilisation.":"Pride Works monthly clean-up: identify site, mobilise volunteers, record attendance and before/after evidence.";
+  const activityText=activity.includes("Pride Works clean-up")?activity:activity+" "+clean;
+  const quarter="Q"+(Math.floor(m/3)+1);
+  const lead=(m===0||m===11)?"Executive Director / Board / all Coordinators":(m===1||m===2)?"Executive Director / Secretary / Treasurer / Board": "Relevant Programme Coordinator, supported by Executive Director and Pride Works / M&E Coordinator";
+  const monthBudget="Within "+y+" approved annual envelope of K"+annual[y].toLocaleString("en-US")+"; monthly release to be approved in cash-flow plan.";
+  out.push("MONTHLY ACTIVITY SHEET "+String(++index).padStart(2,"0")+" — "+month.toUpperCase()+" "+y);
+  out.push("Planning period: "+month+" 1–"+new Date(Date.UTC(y,m+1,0)).getUTCDate()+", "+y+" | "+quarter+" | Annual envelope: K"+annual[y].toLocaleString("en-US"));
+  out.push("Monthly objective: Deliver the approved work-plan priorities for "+month+" "+y+" while maintaining safeguarding, financial controls and accurate results reporting.");
+  out.push("A. PLANNED ACTIVITIES");
+  out.push("1. Main programme and institutional activities: "+activityText);
+  out.push("2. Routine delivery: "+(y>=2027?"Hold weekly Monday coordination; update activity tracker, attendance, beneficiary IDs, procurement and risk registers; submit monthly report by the 5th of the next month.":""));
+  out.push("3. Financial control: Record all receipts/payments; reconcile bank by the 5th of next month; check expenditure against approved annual and programme allocations; obtain quotations and approvals before procurement.");
+  out.push("4. Safeguarding and accountability: Apply approved codes and consent procedures; log and refer concerns promptly; maintain confidential complaints and referral records.");
+  out.push("B. MONTHLY TARGETS / DELIVERABLES");
+  out.push("• Complete the month-specific activities and record outputs against the annual targets and quarterly milestones.");
+  out.push("• Complete one Pride Works clean-up; record volunteers and site evidence.");
+  out.push("• Update programme indicator registers: youth trained, girls mentored, pads distributed, farmers supported, hectares, harvest, Hub trainees/businesses, trees planted/surviving and clean-ups.");
+  out.push("C. RESPONSIBILITY");
+  out.push("Lead: "+lead+". Supporting roles: Secretary (records and coordination); Treasurer (financial records and reconciliation); Executive Director (oversight, partner relations and approvals); Board (governance and quarterly oversight). Confirm named activity owners in the monthly staff task roster.");
+  out.push("D. BUDGET CONTROL");
+  out.push(monthBudget);
+  out.push("No monthly amount is separately authorised by this sheet. The responsible officer must check the approved programme allocation, available cash, donor restrictions and procurement threshold before commitment. Record actual expenditure and variance at month-end.");
+  out.push("E. MONITORING / VERIFICATION");
+  out.push("Evidence: dated attendance registers with unique IDs; activity reports; signed agreements; training/mentorship records; procurement quotations and receipts; bank reconciliation; farm records; pads distribution records; tree survival checks; photos/videos with consent; beneficiary feedback.");
+  out.push("F. MONTH-END REVIEW");
+  out.push("Review planned versus completed activities, targets achieved, budget spent/committed, outstanding actions, safeguarding issues and lessons. Record corrective actions, responsible person and deadline at the monthly coordination meeting.");
+  out.push("Prepared by: Programme Coordinator __________________  Date: __________");
+  out.push("Reviewed by: Secretary ______________________________  Date: __________");
+  out.push("Finance check: Treasurer ____________________________  Date: __________");
+  out.push("Approved by: Executive Director _____________________  Date: __________");
+  out.push("");
+ }
+ out.push("FIVE-YEAR CONTROL TOTALS","Approved total budget: K2,585,000. Annual budgets: 2027 K235,000; 2028 K420,000; 2029 K580,000; 2030 K650,000; 2031 K700,000.","Five-year outcome targets: 2,000 unique direct beneficiaries; Pride Pathway 450 youth; Pride Lady 680 girls mentored and 3,600 pads; Pride Farms 330 young farmers, 10 cumulative hectares and 418 bags; Innovation Hub 340 youth and 60 incubated businesses; Pride Works 60 clean-ups and 3,500 trees.","Important: The monthly activity sheets are operational schedules, not proof of completion or authority to spend. Actual results, dates, costs, approvals and beneficiary figures must be entered from contemporaneous records.");
+ return out.join("\n");
+}
+
 function generateDraft(){
 window.documentTargetPages=updatePageTarget();
 let type=document.getElementById('createTemplate').value,title=document.getElementById('docTitle').value||type,year=document.getElementById('docYear').value||'________',prog=document.getElementById('docProgramme').value||'________',loc=document.getElementById('docLocation').value||'________',budget=document.getElementById('docBudget').value||'K ________',baseAct=document.getElementById('docActivities').value.trim(),answers=collectDocumentAnswers(),act=[baseAct,answers].filter(Boolean).join('\n\n')||'[Complete using verified information]';
@@ -1439,7 +1556,8 @@ Review frequency: [Quarterly / annually]
 Prepared by: __________ Approved by: __________`
 };
 const fillAdditional=(source)=>source.replaceAll('{{title}}',title).replaceAll('{{programme}}',prog).replaceAll('{{location}}',loc).replaceAll('{{period}}',year).replaceAll('{{budget}}',budget).replaceAll('{{activities}}',act);
-let body=templatesText[type]||(extraTemplatesText[type]?fillAdditional(extraTemplatesText[type]):('DOCUMENT WORKING TEMPLATE\n'+type.toUpperCase()+'\n\nPeriod: '+year+'\nProgramme: '+prog+'\nLocation: '+loc+'\nBudget: '+budget+'\n\n1. Purpose and Background\n[Insert verified background.]\n\n2. Objectives\n[Insert objectives.]\n\n3. Main Content / Activities\n'+act+'\n\n4. Resources and Budget\n'+budget+'\n\n5. Monitoring, Evidence and Follow-up\n[Insert indicators, evidence sources and responsible persons.]\n\n6. Review and Sign-off\n[Complete the appropriate review and approval details.]'));
+let body=type==='60 Monthly Activity Sheets 2027-2031'?build60MonthlyActivitySheets():(templatesText[type]||(extraTemplatesText[type]?fillAdditional(extraTemplatesText[type]):('DOCUMENT WORKING TEMPLATE\n'+type.toUpperCase()+'\n\nPeriod: '+year+'\nProgramme: '+prog+'\nLocation: '+loc+'\nBudget: '+budget+'\n\n1. Purpose and Background\n[Insert verified background.]\n\n2. Objectives\n[Insert objectives.]\n\n3. Main Content / Activities\n'+act+'\n\n4. Resources and Budget\n'+budget+'\n\n5. Monitoring, Evidence and Follow-up\n[Insert indicators, evidence sources and responsible persons.]\n\n6. Review and Sign-off\n[Complete the appropriate review and approval details.]'));
+));
 let text=intro+body+common;document.getElementById('editorText').value=text;document.getElementById('previewTitle').textContent=title.toUpperCase();showPage('editor');
 }
 function polishText(){let el=document.getElementById('editorText');el.value=el.value.replace(/organization/gi,'organisation').replace(/programs/gi,'programmes').replace(/center/gi,'centre').replace(/[ \t]+\n/g,'\n').trim()}
