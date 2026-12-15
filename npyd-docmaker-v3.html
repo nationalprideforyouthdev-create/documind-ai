@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3d2e">
+<title>NPYD DocMaker V3 - Describe and Generate</title>
+<style>
+:root{--green:#0b3d2e;--gold:#e8a020;--blue:#1a5fb4;--bg:#f1f1f1;--ink:#111}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:#fff;padding:16px 12px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0;font-size:12px;line-height:1.4}
+.wrap{max-width:1100px;margin:16px auto;padding:0 12px 36px}
+.layout{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(0,1.15fr);gap:14px;align-items:start}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c9c9c9;border-radius:6px;font-size:14px;background:#fff;color:#111}
+textarea{min-height:150px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{background:var(--green);color:#fff;border:0;padding:13px;border-radius:8px;font-weight:700;cursor:pointer;width:100%;font-size:15px;margin-top:12px}
+.btn:focus,input:focus,select:focus,textarea:focus{outline:3px solid #e8a02066;outline-offset:1px}
+.btn2{background:var(--gold);color:#111}.btn3{background:var(--blue);color:#fff}
+.examples{background:#fff8e1;padding:12px;border-radius:8px;font-size:13px;line-height:1.55;margin-top:14px}
+.examples button{display:block;border:0;background:transparent;text-align:left;color:#154c36;padding:5px 0;text-decoration:underline;cursor:pointer;font-size:13px}
+.hint{font-size:12px;color:#555;line-height:1.45;margin:6px 0}
+.status{font-size:12px;color:#444;margin-top:9px;min-height:18px}
+.doc{background:#fff;padding:38px;min-height:780px;box-shadow:0 2px 8px rgba(0,0,0,.06);color:#111}
+.doc-head{text-align:center;border-bottom:3px solid var(--green);padding-bottom:11px}
+.doc-head h2{margin:0;color:var(--green);font-size:20px;line-height:1.25}
+.doc-head p{margin:4px 0;font-size:12px;line-height:1.4}
+.doc-title{text-align:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;margin:22px 0 18px;color:var(--green);font-size:20px}
+.meta{font-size:13px;line-height:1.8;margin:12px 0}
+.bodycopy{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.bodycopy h3{font-size:15px;color:var(--green);margin:18px 0 5px}
+.bodycopy p{margin:8px 0}
+.bodycopy ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;page-break-inside:auto}
+th,td{border:1px solid #555;padding:7px;text-align:left;vertical-align:top}
+th{background:#edf3ef}
+.sign{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sign div{border-top:1px solid #111;padding-top:7px;font-size:13px;line-height:1.6}
+.footer{text-align:center;font-size:11px;border-top:1px solid #999;margin-top:38px;padding-top:9px;line-height:1.6}
+.stamp{margin-top:10px;text-align:right}
+.notice{background:#eef4f0;border-left:4px solid var(--green);padding:9px 11px;font-size:12px;line-height:1.45;margin:12px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.doc{padding:24px 18px;min-height:600px}.sign{gap:18px}}
+@media(max-width:480px){.row,.sign{grid-template-columns:1fr}header h1{font-size:20px}.doc-head h2{font-size:17px}.doc-title{font-size:18px}}
+@page{size:A4;margin:18mm}
+@media print{body{background:#fff}.no-print,header{display:none!important}.wrap{max-width:100%;margin:0;padding:0}.layout{display:block}.card{box-shadow:none;padding:0;margin:0}.doc{padding:0;min-height:0;box-shadow:none;width:100%}.doc-title,.doc-head,.meta,.bodycopy,.sign,.footer{break-inside:avoid}button{display:none!important}}
+</style>
+</head>
+<body>
+<header><h1>NPYD DOCMAKER</h1><p>NATIONAL PRIDE FOR YOUTH DEVELOPMENT • NPYD • Chipata, Eastern Province, Zambia</p><p>Building a Pride of Empowered Youths, One Youth at a Time.</p></header>
+<main class="wrap">
+<div class="layout">
+<section class="card no-print" aria-label="Document generator">
+<label for="desc">Describe the document you want - generate it without answering questions</label>
+<textarea id="desc" placeholder="Example: Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.">Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.</textarea>
+<div class="row">
+<div><label for="to">To (if any)</label><input id="to" value="National Youth Development Council (NYDC)"></div>
+<div><label for="ref">Reference number</label><input id="ref" value="NPYD/2027/001"></div>
+</div>
+<div class="row">
+<div><label for="date">Date</label><input id="date" type="date" value="2027-01-20"></div>
+<div><label for="len">Document length</label><select id="len"><option value="short">Short - 1 page</option><option value="standard" selected>Standard - 1 to 2 pages</option><option value="long">Long - about 3 pages</option></select></div>
+</div>
+<button class="btn" id="generateBtn" type="button">GENERATE DOCUMENT</button>
+<div class="row">
+<div><button class="btn btn3" id="wordBtn" type="button">Download Word (.doc)</button></div>
+<div><button class="btn btn2" id="pdfBtn" type="button">Download PDF / Print</button></div>
+</div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="notice">This V3 standalone version generates documents locally from built-in document structures and NPYD facts. It does not connect to an online AI service, so it works offline after the page has loaded. It never asks follow-up questions; missing details remain blank for completion.</div>
+<div class="examples"><b>Example prompts - tap one to copy it into the description box:</b>
+<button type="button" data-prompt="Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.">1. Official letter to NYDC</button>
+<button type="button" data-prompt="Write Board meeting minutes for NPYD on 20 January 2027 in Chipata.">2. Board meeting minutes</button>
+<button type="button" data-prompt="Write a proposal for Pride Lady for 300 women in Chipata, focusing on enterprise and financial literacy.">3. Pride Lady proposal</button>
+<button type="button" data-prompt="Write a fundraising letter to a donor requesting computers for the NPYD Innovation Hub.">4. Fundraising letter for computers</button>
+<button type="button" data-prompt="Write a monthly programme report for Pride Farms for February 2027.">5. Pride Farms monthly report</button>
+<button type="button" data-prompt="Write a certificate of participation for a youth who completed NPYD Pride Pathway training.">6. Certificate of participation</button>
+</div>
+</section>
+<section class="card" aria-label="Live document preview"><div class="doc" id="doc"></div></section>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const ORG={
+ name:"NATIONAL PRIDE FOR YOUTH DEVELOPMENT",short:"NPYD",location:"Chipata, Eastern Province, Zambia",
+ catchment:"Chipata, Kasenengwa and Chipangali",email:"nationalprideforyouthdev@gmail.com",phone:"0770641867",
+ motto:"Building a Pride of Empowered Youths, One Youth at a Time.",
+ programmes:{
+  pathway:{name:"Pride Pathway",target:"500 youth",detail:"Life skills, leadership, employability and entrepreneurship",days:"Monday and Wednesday, 10:00-12:00 hours"},
+  lady:{name:"Pride Lady",target:"300 women",detail:"Women's economic empowerment, enterprise development and financial literacy",days:"Tuesday and Thursday, 10:00-12:00 hours"},
+  farms:{name:"Pride Farms",target:"200 trainees",detail:"Climate-smart agriculture, food security, agribusiness and value addition",days:"Saturday, 09:00-11:00 hours"},
+  hub:{name:"Innovation Hub",target:"300 trainees",detail:"Digital literacy, technology, creativity and entrepreneurship",days:"Monday, Wednesday and Friday, 10:00-12:00 hours"}
+ },
+ targets:"1,300 beneficiaries, 250 enterprises and 20 partnerships by 31 December 2031",
+ budget:"3,755,000 ZMW for 2027-2031"
+};
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function fullDate(v){if(!v)return "____________________";const p=v.split("-");if(p.length!==3)return esc(v);const m=["January","February","March","April","May","June","July","August","September","October","November","December"];return Number(p[2])+" "+m[Number(p[1])-1]+" "+p[0];}
+function detect(d){
+ const s=d.toLowerCase();
+ if(s.includes("minute"))return "minutes";
+ if(s.includes("proposal")||s.includes("concept note"))return "proposal";
+ if(s.includes("certificate"))return "certificate";
+ if(s.includes("invitation"))return "invitation";
+ if(s.includes("fundraising")||s.includes("donation")||s.includes("sponsor"))return "fundraising";
+ if(s.includes("partnership")||s.includes("mou"))return "partnership";
+ if(s.includes("contract"))return "contract";
+ if(s.includes("attendance")||s.includes("register"))return "attendance";
+ if(s.includes("election")||s.includes("nomination")||s.includes("ballot"))return "election";
+ if(s.includes("handover"))return "handover";
+ if(s.includes("budget")||s.includes("payment")||s.includes("receipt")||s.includes("petty cash")||s.includes("financial"))return "finance";
+ if(s.includes("report"))return "report";
+ if(s.includes("application"))return "application";
+ return "letter";
+}
+function docTitle(type,d){
+ const s=d.toLowerCase();
+ if(type==="minutes")return s.includes("agm")?"ANNUAL GENERAL MEETING MINUTES":"MEETING MINUTES";
+ if(type==="proposal")return s.includes("concept")?"CONCEPT NOTE":"PROJECT PROPOSAL";
+ if(type==="certificate")return s.includes("completion")?"CERTIFICATE OF COMPLETION":s.includes("appreciation")?"CERTIFICATE OF APPRECIATION":"CERTIFICATE OF PARTICIPATION";
+ if(type==="invitation")return "INVITATION LETTER";
+ if(type==="fundraising")return s.includes("donation")?"DONATION REQUEST / ACKNOWLEDGEMENT":s.includes("sponsor")?"SPONSORSHIP REQUEST LETTER":"FUNDRAISING LETTER";
+ if(type==="partnership")return s.includes("mou")||s.includes("agreement")?"PARTNERSHIP AGREEMENT / MEMORANDUM OF UNDERSTANDING":"PARTNERSHIP REQUEST";
+ if(type==="contract")return "STAFF / VOLUNTEER CONTRACT";
+ if(type==="attendance")return s.includes("beneficiary")?"BENEFICIARY REGISTRATION FORM":"ATTENDANCE REGISTER";
+ if(type==="election")return s.includes("result")?"ELECTION RESULTS":s.includes("ballot")?"ELECTION BALLOT PAPER":"ELECTION NOMINATION FORM";
+ if(type==="handover")return "HANDOVER FORM";
+ if(type==="finance")return s.includes("receipt")?"OFFICIAL RECEIPT":s.includes("voucher")||s.includes("payment")?"PAYMENT VOUCHER":s.includes("budget")?"BUDGET / BOQ":"FINANCIAL DOCUMENT";
+ if(type==="report")return s.includes("annual")?"ANNUAL REPORT":s.includes("quarter")?"QUARTERLY REPORT":s.includes("monthly")?"MONTHLY REPORT":"PROGRAMME REPORT";
+ if(type==="application")return "APPLICATION LETTER";
+ return s.includes("memo")?"OFFICE MEMORANDUM":s.includes("resolution")?"BOARD RESOLUTION":s.includes("agenda")?"MEETING AGENDA":"OFFICIAL LETTER";
+}
+function programmeBlock(s){
+ const key=s.includes("pride farms")||s.includes("farms")?"farms":s.includes("pride lady")||s.includes("women")?"lady":s.includes("innovation hub")||s.includes("digital")||s.includes("hub")?"hub":s.includes("pride pathway")||s.includes("pathway")?"pathway":"";
+ if(!key)return "";
+ const p=ORG.programmes[key];
+ return "<h3>Programme information</h3><p><b>Programme:</b> "+esc(p.name)+"</p><p><b>Programme focus:</b> "+esc(p.detail)+".</p><p><b>Planning target:</b> "+esc(p.target)+". This is a programme target, not a verified achievement.</p><p><b>Usual training schedule:</b> "+esc(p.days)+".</p>";
+}
+function tableFor(type,d){
+ if(type==="attendance")return '<h3>Attendance / Registration Table</h3><table><thead><tr><th>No.</th><th>Name</th><th>Sex</th><th>Phone</th><th>Signature</th></tr></thead><tbody>'+Array.from({length:10},(_,i)=>'<tr><td>'+(i+1)+'</td><td>&nbsp;</td><td></td><td></td><td></td></tr>').join("")+'</tbody></table><p><b>Photo consent:</b> Yes / No</p>';
+ if(type==="finance")return '<h3>Financial Details</h3><table><thead><tr><th>Item / Description</th><th>Quantity</th><th>Unit Cost (ZMW)</th><th>Total (ZMW)</th></tr></thead><tbody>'+Array.from({length:5},()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>').join("")+'<tr><th>Total</th><td></td><td></td><td></td></tr></tbody></table><p><b>Prepared by:</b> ____________________ &nbsp; <b>Checked by:</b> ____________________</p>';
+ if(type==="election")return '<h3>Nomination / Voting Details</h3><table><tr><th>Position</th><th>Candidate Name</th><th>Candidate NRC</th><th>Proposer</th><th>Seconder</th></tr>'+Array.from({length:5},()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>').join("")+'</table>';
+ if(type==="handover")return '<h3>Handover Checklist</h3><table><tr><th>Item</th><th>Handed Over (Yes/No)</th><th>Condition / Remarks</th></tr>'+["Minutes and resolutions","Accounts and financial records","Office keys","Official seal / stamp","Organisation files and registers","Passwords and access credentials"].map(x=>'<tr><td>'+x+'</td><td></td><td></td></tr>').join("")+'</table>';
+ return "";
+}
+function sections(type,d,len){
+ const safe=esc(d), s=d.toLowerCase();
+ let blocks="";
+ if(type==="minutes")blocks='<h3>1. Opening and Welcome</h3><p>The meeting was called to order by the Chairperson / meeting presiding officer at __________ hours. Opening remarks and prayer: ____________________.</p><h3>2. Attendance</h3><p>Members present: ____________________. Quorum: Confirmed / Not confirmed. Attach the signed attendance register.</p><h3>3. Apologies</h3><p>Apologies received: ____________________.</p><h3>4. Confirmation of Previous Minutes</h3><p>Previous minutes were read and confirmed / amended as follows: ____________________.</p><h3>5. Matters Arising</h3><p>Progress on previous action points: ____________________.</p><h3>6. Agenda Items and Discussion</h3><p>'+safe+'</p><p>Discussion notes: ____________________.</p><h3>7. Resolutions and Action Points</h3><table><tr><th>Resolution / Action</th><th>Responsible Position</th><th>Deadline</th></tr><tr><td>&nbsp;</td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table><h3>8. Any Other Business</h3><p>____________________.</p><h3>9. Closing</h3><p>Meeting closed at __________ hours. Date of next meeting: ____________________.</p>';
+ else if(type==="proposal")blocks='<h3>1. Project Summary</h3><p>'+safe+'</p><h3>2. Background and Problem Statement</h3><p>Describe the local challenge, its causes and how the proposed intervention will respond. Add supporting evidence and location-specific information where available. Do not treat planning targets as achieved results.</p><h3>3. Goal and Objectives</h3><p><b>Goal:</b> To contribute to youth and community development through practical skills, enterprise development and inclusive opportunities.</p><p><b>Specific objectives:</b></p><ul><li>Provide relevant training and mentorship.</li><li>Support participants to apply skills and develop sustainable livelihoods.</li><li>Track outputs, outcomes and lessons through regular monitoring.</li></ul><h3>4. Target Beneficiaries</h3><p>NPYD planning ambition: '+esc(ORG.targets)+'. The specific number for this project must be confirmed in the approved project plan.</p><h3>5. Activities and Implementation</h3><p>Training, mentorship, practical demonstrations, referrals, market linkages and follow-up, as appropriate to the project.</p><h3>6. Budget</h3><p>Detailed costs are to be provided in the project budget / BOQ. Do not assume the full organisational five-year budget is the requested donor amount.</p>'+tableFor("finance",d)+'<h3>7. Sustainability</h3><p>Build local capacity, strengthen community ownership, develop partnerships and plan for diversified resources and income.</p><h3>8. Monitoring, Evaluation and Reporting</h3><p>Use attendance records, activity reports, financial records, participant feedback and outcome tracking. Report only results supported by dated evidence.</p>';
+ else if(type==="report")blocks='<h3>1. Introduction</h3><p>This report records the activity or reporting period described here: '+safe+'.</p><h3>2. Activity and Implementation</h3><p>Location: ____________________. Date / reporting period: ____________________. Activities carried out: ____________________.</p>'+programmeBlock(s)+'<h3>3. Achievements and Results</h3><p>Planned target: ____________________. Actual participants reached: ____________________. Outputs completed: ____________________. Evidence reference: ____________________.</p><p><b>Important:</b> Reported achievements must be provisional until independently verified and reconciled with dated attendance, activity and financial records.</p><h3>4. Challenges and Mitigation</h3><p>Challenge: ____________________. Action taken: ____________________.</p><h3>5. Lessons Learnt</h3><p>____________________.</p><h3>6. Next Steps</h3><p>Action: ____________________. Responsible position: ____________________. Due date: ____________________.</p><h3>7. Conclusion</h3><p>Summarise progress and any support or decisions required: ____________________.</p><p><b>Photo consent:</b> Yes / No (where photographs are used).</p>';
+ else if(type==="certificate")blocks='<div style="text-align:center;padding:35px 5px"><p style="font-size:18px">This certificate is proudly presented to</p><p style="font-size:24px;font-weight:bold;border-bottom:1px solid #111;display:inline-block;min-width:75%;padding:12px">________________________________</p><p>For participation in / successful completion of:</p><p style="font-size:18px;font-weight:bold">'+safe+'</p><p>Organised by NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD).</p><p>Given at Chipata, Eastern Province, Zambia, on ____________________.</p></div><p><b>Photo consent:</b> Yes / No (if a photograph is to be published).</p>';
+ else if(type==="invitation")blocks='<p>Dear Sir / Madam,</p><p>You are cordially invited to attend the event described below:</p><p><b>Event:</b> '+safe+'</p><p><b>Date:</b> ____________________</p><p><b>Time:</b> ____________________</p><p><b>Venue:</b> ____________________</p><p>Your presence and contribution will be highly appreciated. Kindly confirm your attendance by contacting NPYD using the details in the letterhead.</p><p>Yours faithfully,</p>';
+ else if(type==="fundraising")blocks='<p>Dear Sir / Madam,</p><p><b>RE: '+safe+'</b></p><p>NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD) respectfully approaches your organisation to request support for the activity described above.</p><h3>Purpose and Need</h3><p>Support is intended to address the stated programme need and benefit communities in Chipata, Kasenengwa and Chipangali.</p><h3>Support Requested</h3><p>Type of support: ____________________. Amount / quantity requested: ____________________. The requested amount has not been assumed and must be completed by NPYD.</p><h3>Use and Accountability</h3><p>Any contribution will be recorded and used for the agreed purpose. NPYD will maintain supporting documents and provide an accountability report.</p><p>We would welcome an opportunity to discuss this request. Thank you for considering support for youth and community development.</p><p>Yours faithfully,</p>';
+ else if(type==="partnership")blocks='<p>NPYD proposes collaboration as described here: '+safe+'.</p><h3>1. Purpose</h3><p>Set out the shared purpose and intended community benefit: ____________________.</p><h3>2. Duration</h3><p>Start date: ____________________. End / review date: ____________________.</p><h3>3. Roles and Responsibilities</h3><table><tr><th>NPYD responsibilities</th><th>Partner responsibilities</th></tr><tr><td>&nbsp;</td><td></td></tr><tr><td></td><td></td></tr></table><h3>4. Safeguarding and Confidentiality</h3><p>Both parties will protect participants, respect privacy and report safeguarding concerns through agreed procedures.</p><h3>5. Monitoring and Review</h3><p>Progress will be reviewed quarterly or as agreed by the parties.</p><h3>6. Amendment and Termination</h3><p>Any changes or termination will be recorded in writing and agreed by both parties.</p>';
+ else if(type==="contract")blocks='<p>This agreement is made between NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD) and the person whose details are completed below.</p><p><b>Full name:</b> ____________________ &nbsp; <b>NRC:</b> ____________________</p><p><b>Position:</b> ____________________ &nbsp; <b>Start date:</b> ____________________</p><h3>1. Duties and Responsibilities</h3><p>____________________.</p><h3>2. Working Hours and Location</h3><p>Working hours: ____________________. Duty station: ____________________.</p><h3>3. Code of Conduct and Safeguarding</h3><p>The staff member / volunteer commits to NPYD policies, respectful conduct, confidentiality, child protection and safeguarding. Abuse, exploitation, harassment and retaliation are prohibited.</p><h3>4. Remuneration / Volunteer Status</h3><p>Terms: ____________________. Do not assume a salary or allowance unless approved in writing.</p><h3>5. Term and Termination</h3><p>____________________.</p><p><b>Code of Conduct + Safeguarding Commitment signed:</b> Yes / No</p>';
+ else if(type==="attendance")blocks='<p>Activity / training: '+safe+'</p><p>Date: ____________________ &nbsp; Venue: ____________________ &nbsp; Facilitator: ____________________</p>'+tableFor(type,d)+'<p><b>Photo consent:</b> Yes / No</p>';
+ else if(type==="election")blocks='<p>Election / nomination details: '+safe+'</p><p>Election date: ____________________ &nbsp; Venue: ____________________</p>'+tableFor(type,d)+'<p>Declaration by candidate: I confirm that the information provided is true.</p><p>Candidate signature: ____________________ &nbsp; Date: ____________________</p>';
+ else if(type==="handover")blocks='<p>Handover from outgoing to incoming office bearer / committee: '+safe+'</p>'+tableFor(type,d)+'<p>Outstanding matters / liabilities: ____________________.</p><p>Handover date: ____________________.</p>';
+ else if(type==="finance")blocks='<p>Financial document details: '+safe+'</p><p>Payee / source: ____________________ &nbsp; Date: ____________________</p>'+tableFor(type,d)+'<p>Supporting documents attached: Yes / No. Payment method: ____________________.</p><p>Prepared by: ____________________ &nbsp; Authorised by: ____________________</p>';
+ else if(type==="application")blocks='<p>Dear Sir / Madam,</p><p><b>RE: '+safe+'</b></p><p>I / We respectfully submit this application to NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD) for your consideration.</p><h3>Applicant Details</h3><p>Name: ____________________</p><p>Contact: ____________________</p><p>Location: ____________________</p><h3>Purpose and Supporting Information</h3><p>____________________.</p><p>I / We confirm that the information provided is accurate and agree to comply with relevant NPYD requirements and safeguarding procedures.</p><p>Yours faithfully,</p>';
+ else blocks='<p>Dear Sir / Madam,</p><p><b>RE: '+safe+'</b></p><p>NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD) writes regarding the matter stated above.</p><p>NPYD is based in Chipata, Eastern Province, Zambia, and works across Chipata, Kasenengwa and Chipangali. Its programme areas include youth development, women's economic empowerment, climate-smart agriculture and digital skills.</p>'+programmeBlock(s)+'<p>We respectfully request your consideration and response. Further details and supporting records can be provided where required.</p><p>Yours faithfully,</p>';
+ if(len==="long"&&type!=="certificate")blocks+='<h3>Additional Information and Supporting Records</h3><p>Background evidence / attachments: ____________________.</p><p>Responsible position: ____________________.</p><p>Follow-up date: ____________________.</p>';
+ if(/training|beneficiar|participant|volunteer|staff|youth|girl|women/.test(s)&&!blocks.includes("Photo consent"))blocks+='<p><b>Photo consent:</b> Yes / No</p>';
+ if(/volunteer|staff|contract/.test(s)&&!blocks.includes("Code of Conduct + Safeguarding Commitment"))blocks+='<p><b>Code of Conduct + Safeguarding Commitment signed:</b> Yes / No</p>';
+ return blocks;
+}
+function generate(){
+ const desc=$("desc").value.trim()||"Official document for NATIONAL PRIDE FOR YOUTH DEVELOPMENT";
+ const type=detect(desc),title=docTitle(type,desc),ref=$("ref").value.trim()||"____________________",date=fullDate($("date").value),to=$("to").value.trim()||"____________________";
+ const from=(type==="finance"?"Treasurer - NPYD":"Chairperson / Executive Director - NPYD");
+ const meta='<div class="meta"><b>Ref:</b> '+esc(ref)+' &nbsp; | &nbsp; <b>Date:</b> '+date+'<br><b>To:</b> '+esc(to)+'<br><b>From:</b> '+from+'<br><b>Subject:</b> '+esc(desc)+'</div>';
+ const html='<div class="doc-head"><h2>'+ORG.name+'</h2><p><b>NPYD</b> • '+ORG.location+'</p><p>Email: '+ORG.email+' • Phone: '+ORG.phone+'</p><p><i>'+ORG.motto+'</i></p></div><h1 class="doc-title">'+title+'</h1>'+meta+'<hr><div class="bodycopy">'+sections(type,desc,$("len").value)+'</div><div class="sign"><div><br><br>________________________________<br>Chairperson / Executive Director<br>Signature &amp; Date</div><div><br><br>________________________________<br>Secretary<br>Signature &amp; Date</div></div><div class="footer">'+ORG.name+' • NPYD • Chipata • Kasenengwa • Chipangali • Eastern Province<br>'+ORG.email+' • '+ORG.phone+'<div class="stamp">Official Stamp: ____________________</div><p><i>'+ORG.motto+'</i></p></div>';
+ $("doc").innerHTML=html;
+ $("status").textContent="Document generated locally. Review all blank fields and verify facts before signing or issuing.";
+ window.scrollTo({top:$("doc").getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"});
+}
+function word(){
+ generate();
+ const styles='<style>body{font-family:Arial,sans-serif;color:#111;font-size:14px;line-height:1.7}.doc-head{text-align:center;border-bottom:3px solid #0b3d2e;padding-bottom:10px}.doc-head h2{color:#0b3d2e;font-size:20px;margin:0}.doc-head p{font-size:12px;margin:4px}.doc-title{text-align:center;color:#0b3d2e;font-size:20px;text-decoration:underline;margin:22px 0}.meta{font-size:13px;line-height:1.8}.bodycopy{font-size:14px;line-height:1.7}.bodycopy h3{color:#0b3d2e;font-size:15px;margin-top:18px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #555;padding:7px}.sign{margin-top:45px;display:flex;gap:30px}.sign div{width:50%;border-top:1px solid #111;padding-top:7px}.footer{text-align:center;border-top:1px solid #999;margin-top:35px;padding-top:8px;font-size:11px}</style>';
+ const full='<!DOCTYPE html><html><head><meta charset="utf-8">'+styles+'<title>NPYD Document</title></head><body>'+ $("doc").innerHTML+'</body></html>';
+ const blob=new Blob(["\ufeff",full],{type:"application/msword"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="NPYD-Document.doc";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ $("status").textContent="Word-compatible .doc file prepared. This is an editable HTML-based Word document, not a native .docx file.";
+}
+$("generateBtn").addEventListener("click",generate);
+$("wordBtn").addEventListener("click",word);
+$("pdfBtn").addEventListener("click",()=>{generate();window.print();});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("desc").value=b.getAttribute("data-prompt");$("desc").focus();$("status").textContent="Example prompt copied into the description box. Select Generate Document when ready.";}));
+generate();
+})();
+</script>
+</body></html>
