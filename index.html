@@ -63,12 +63,36 @@
 <div id="app" class="layout hidden">
 <nav><div class="nav-label">Workspace</div><button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span>▦</span>Dashboard</button><button class="nav-btn" data-page="templates" onclick="showPage('templates',this)"><span>▤</span>Templates</button><button class="nav-btn" data-page="create" onclick="showPage('create',this)"><span>＋</span>Create</button><button class="nav-btn" data-page="editor" onclick="showPage('editor',this)"><span>✎</span>Editor</button><button class="nav-btn" data-page="approvals" onclick="showPage('approvals',this)"><span>✓</span>Approvals</button><button class="nav-btn" data-page="settings" onclick="showPage('settings',this)"><span>⚙</span>Settings</button></nav>
 <main class="main">
-<section class="page active" id="dashboard"><div class="heading"><div><div class="eyebrow">NPYDF workspace</div><h1 id="greeting">Good day</h1><div class="muted" id="today"></div></div><button class="btn gold" onclick="showPage('create')">＋ Create document</button></div>
-<div class="grid"><div class="card"><div class="stat" id="docCount">0</div><div class="stat-label">Documents created</div></div><div class="card"><div class="stat">21</div><div class="stat-label">Organisation members*</div></div><div class="card"><div class="stat">—</div><div class="stat-label">Meetings this month</div></div><div class="card"><div class="stat" id="pendingCount">0</div><div class="stat-label">Pending approvals</div></div></div>
-<div class="section"><h2>Quick actions</h2><div class="quick"><button class="btn" onclick="showPage('templates')">Browse 60 templates</button><button class="btn light" onclick="newDocument()">Start a blank document</button></div></div>
-<div class="section"><h2>Recent documents</h2><div class="table-wrap"><table><thead><tr><th>Document</th><th>Type</th><th>Date</th><th>Status</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="muted">No documents created yet.</td></tr></tbody></table></div></div>
-<div class="section card"><h2>Document assistant</h2><p class="muted">What document do you want to prepare?</p><div class="searchrow"><input class="field" id="assistantPrompt" placeholder="e.g. Annual Work Plan 2027 for Pride Farms"><button class="btn" onclick="assistantCreate()">Continue</button></div><div class="small muted">This prototype uses local templates and does not connect to a paid AI service.</div></div>
-<div class="footer">NPYDF CHIPATA — We Are The Pride</div></section>
+<section class="page active" id="dashboard">
+<div class="heading"><div><div class="eyebrow">NPYD DOCMAKER V3</div><h1>Describe &amp; Generate</h1><div class="muted">Create official NPYDF documents from one clear description.</div></div><div class="pill">V3 • Chipata, Zambia</div></div>
+<div class="card" style="max-width:900px">
+<label for="assistantPrompt">What document should NPYDF prepare?</label>
+<textarea class="field" id="assistantPrompt" rows="6" placeholder="Example: Prepare a detailed five-year work plan for NPYDF from January 2027 to December 2031, covering governance, staffing, Pride Pathway, Pride Lady, Pride Farms, Innovation Hub, budgets, monthly activities, targets and monitoring."></textarea>
+<div class="small muted">Describe the purpose, period, programme, audience, activities, targets and any confirmed budget. Unknown details will remain marked for completion.</div>
+<div class="two-col" style="margin-top:12px">
+<div><label for="promptLength">Document length</label><select class="field" id="promptLength"><option value="2">Short • 1–2 pages</option><option value="5" selected>Standard • about 5 pages</option><option value="10">Detailed • about 10 pages</option><option value="25">Full document • 25+ pages</option></select></div>
+<div><label for="promptPeriod">Planning period</label><input class="field" id="promptPeriod" value="2027–2031" placeholder="e.g. 2027"></div>
+</div>
+<div class="quick" style="margin-top:14px;flex-wrap:wrap">
+<button class="btn gold" onclick="assistantCreate()">Generate document</button>
+<button class="btn light" onclick="fillPrompt('constitution')">Full Constitution</button>
+<button class="btn light" onclick="fillPrompt('workplan')">Five-Year Work Plan</button>
+<button class="btn light" onclick="fillPrompt('annual')">Annual Work Plan</button>
+<button class="btn light" onclick="fillPrompt('monthly')">Monthly Activity Sheet</button>
+</div>
+</div>
+<div class="section">
+<h2>What DocMaker can prepare</h2>
+<div class="grid">
+<div class="card"><strong>Governance</strong><p class="muted">Constitution, articles, policies, minutes, resolutions and registers.</p></div>
+<div class="card"><strong>Planning</strong><p class="muted">Five-year and annual plans, monthly activities, budgets, BOQs and timelines.</p></div>
+<div class="card"><strong>Programmes</strong><p class="muted">Pride Pathway, Pride Lady, Pride Farms and Innovation Hub documents.</p></div>
+<div class="card"><strong>Administration</strong><p class="muted">Letters, reports, proposals, contracts, forms and certificates.</p></div>
+</div>
+</div>
+<div class="section card"><h2>Document workspace</h2><div class="quick"><button class="btn" onclick="showPage('templates')">Browse all templates</button><button class="btn light" onclick="newDocument()">Open document editor</button><button class="btn light" onclick="showPage('settings')">Organisation settings</button></div><p class="small muted">Drafts, approvals, editing and Word/PDF export remain available in the workspace. The current GitHub Pages build uses its built-in drafting templates; genuine AI generation requires a separately secured AI service and cannot safely run using a private API key embedded in this public website.</p></div>
+<div class="footer">NATIONAL PRIDE FOR YOUTH DEVELOPMENT • NPYD • Chipata, Eastern Province, Zambia<br>Building a Pride of Empowered Youths, One Youth at a Time.</div>
+</section>
 <section class="page" id="templates"><div class="heading"><div><div class="eyebrow">Template library</div><h1>Choose a template</h1><div class="muted">60 templates across six categories</div></div></div><div class="searchrow"><input class="field" id="templateSearch" oninput="renderTemplates()" placeholder="Search templates"><select class="field" id="categoryFilter" onchange="renderTemplates()"><option>All</option><option>Governance</option><option>Funding</option><option>Membership & HR</option><option>Programmes</option><option>Finance & Admin</option><option>Planning</option></select></div><div class="template-grid" id="templateGrid"></div></section>
 <section class="page" id="create"><div class="heading"><div><div class="eyebrow">Document creation</div><h1>Create a document</h1><div class="muted">Choose a template and provide the available details.</div></div></div><div class="card" style="max-width:760px"><label>Step 1 — Template</label><select class="field" id="createTemplate"></select><label>Step 2 — Document title</label><input class="field" id="docTitle" placeholder="Enter document title"><label>Target number of pages (including cover)</label><input class="field" id="docPageCount" type="number" min="1" max="100" step="1" value="5" oninput="updatePageTarget()"><p class="small muted" id="pageTargetNote">Your preferred length is 5 pages. Actual pagination may vary with content; important information will not be cut off.</p><div id="documentQuestions" class="section"><div class="notice">Choose a template to see questions designed for that document.</div></div><div class="two-col"><div><label>Year / Period</label><input class="field" id="docYear" placeholder="e.g. 2027"></div><div><label>Programme</label><select class="field" id="docProgramme"><option value="">Select programme</option><option>Pride Pathway</option><option>Pride Lady</option><option>Pride Farms</option><option>Innovation Hub</option><option>Organisation-wide</option></select></div><div><label>Location</label><input class="field" id="docLocation" value="Chinjala Central, Chipata"></div><div><label>Budget (ZMW)</label><input class="field" id="docBudget" placeholder="K ________"></div></div><label>Main activities / key details</label><textarea class="field" id="docActivities" rows="5" placeholder="Enter confirmed activities, dates, people and indicators. Do not leave out important details."></textarea><p class="small muted">Missing financial amounts and names will remain blank rather than being invented.</p><button class="btn gold" onclick="generateDraft()">Step 3 — Generate draft</button></div></section>
 <section class="page" id="editor"><div class="heading"><div><div class="eyebrow">Document workspace</div><h1>Document editor</h1><div class="muted">Review and edit before saving or submitting.</div><div class="small muted" id="editorPageTarget">Target length: 5 pages including cover</div></div></div><div class="quick" style="margin-bottom:14px"><button class="btn" onclick="saveDraft()">Save draft</button><button class="btn light" onclick="sendApproval()">Send for approval</button><button class="btn light" onclick="preparePrint()">Print / Save PDF</button><button class="btn light" onclick="downloadWord()">Export Word</button></div><div class="two-col"><div><textarea id="editorText" class="field" rows="25" placeholder="Your generated document will appear here. You can edit it directly."></textarea><div class="quick section"><button class="btn outline" onclick="polishText()">Polish</button><button class="btn outline" onclick="proofText()">Proof</button><button class="btn outline" onclick="shortenText()">Shorter</button></div></div><div class="cover-preview" id="preview"><div class="cover-head"></div><div class="logos"><div class="logo-circle" id="previewOrgLogo">NPYDF LOGO</div><div class="logo-circle" id="previewPartnerLogo">PARTNER LOGO</div></div><div class="cover-title"><h2>NATIONAL PRIDE FOR YOUTH DEVELOPMENT FOUNDATION</h2><div class="small">NPYDF • CHIPATA • EASTERN PROVINCE • ZAMBIA</div><h2 id="previewTitle" style="margin-top:38px">DOCUMENT TITLE</h2><p><em>Building a Pride of Empowered Youths, One Youth at a Time.</em></p></div><div class="cover-foot">Prepared by Office of the Executive Director<br>Executive Director — Francis Banda<br>Secretary — Yvonne Mumba<br>Treasurer — Annie Mwanza<br>Vice Chairperson — Victor Mwale<br>December 2026</div></div></div></section>
@@ -92,7 +116,40 @@ function showPage(id,el){document.querySelectorAll('.page').forEach(p=>p.classLi
 function renderTemplates(){let q=(document.getElementById('templateSearch')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'All';let list=templates.filter(t=>(cat==='All'||t[1]===cat)&&t[0].toLowerCase().includes(q));document.getElementById('templateGrid').innerHTML=list.map(t=>'<div class="template-card"><div class="template-icon">▤</div><div><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p><button class="btn light" onclick="selectTemplate('+templates.indexOf(t)+')">Use template</button></div></div>').join('')||'<p class="muted">No matching templates.</p>'}
 function selectTemplate(i){let t=templates[i];document.getElementById('createTemplate').value=t[0];document.getElementById('docTitle').value=t[0];renderDocumentQuestions();showPage('create')}
 function newDocument(){document.getElementById('createTemplate').value=templates[0][0];document.getElementById('docTitle').value='';document.getElementById('docActivities').value='';renderDocumentQuestions();showPage('create')}
-function assistantCreate(){let p=document.getElementById('assistantPrompt').value;if(!p.trim())return;let q=p.toLowerCase();let found=templates.find(t=>q.includes(t[0].toLowerCase()))||templates.find(t=>t[0].toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>4).some(w=>q.includes(w)));document.getElementById('createTemplate').value=(found||templates[0])[0];document.getElementById('docTitle').value=p;renderDocumentQuestions();showPage('create')}
+function fillPrompt(kind){
+ const prompts={
+  constitution:"Prepare the full National Pride for Youth Development Constitution, including the preamble, Articles 1 to 18, Article 8A on elections and Article 8B on the powers and duties of the Executive Committee. Use the NPYD organisational information and leave any unverified legal or registration particulars clearly marked for confirmation.",
+  workplan:"Prepare the detailed NPYD Five-Year Work Plan for January 2027 to December 2031. Cover office establishment, governance, staffing, Pride Pathway, Pride Lady, Pride Farms, Innovation Hub, annual targets, monthly implementation, budgets, monitoring, evaluation, accountability, risks and sustainability.",
+  annual:"Prepare the NPYD Annual Work Plan for 2027, with quarterly and monthly activities, responsible officers, timelines, targets, evidence and budget headings.",
+  monthly:"Prepare a detailed NPYD monthly activity sheet for February 2027, covering all four flagship programmes, weekly activities, responsible officers, targets, venues and evidence."
+ };
+ document.getElementById('assistantPrompt').value=prompts[kind]||"";
+}
+function assistantCreate(){
+ const p=document.getElementById('assistantPrompt').value.trim();if(!p){alert('Please describe the document you want to prepare.');return;}
+ const q=p.toLowerCase();
+ let preferred="Official Letter";
+ if(q.includes('constitution')||q.includes('article 8a')||q.includes('article 8b')) preferred="Constitution / Bylaws";
+ else if((q.includes('five-year')||q.includes('5-year')||q.includes('five year'))&&(q.includes('work plan')||q.includes('workplan'))) preferred="5-Year Strategic Plan 2027-2031";
+ else if(q.includes('annual work plan')||q.includes('annual plan')) preferred="Annual Work Plan 2027";
+ else if(q.includes('monthly activity')||q.includes('activity sheet')) preferred="Monthly Activity Calendar - e.g. December 2026";
+ else if(q.includes('strategic plan')) preferred="5-Year Strategic Plan 2027-2031";
+ else if(q.includes('budget')||q.includes('boq')) preferred="Budget Plan - Annual Budget - Income vs Expenditure";
+ else if(q.includes('proposal')||q.includes('concept note')) preferred="Funding Proposal - Full Donor";
+ else if(q.includes('minutes')||q.includes('agm')||q.includes('meeting')) preferred="Executive Meeting Minutes";
+ else if(q.includes('report')) preferred="Annual Report";
+ else if(q.includes('contract')) preferred="Employment Contract";
+ else if(q.includes('letter')) preferred="Official Letter";
+ const found=templates.find(t=>t[0]===preferred)||templates.find(t=>q.includes(t[0].toLowerCase()))||templates[0];
+ document.getElementById('createTemplate').value=found[0];
+ document.getElementById('docTitle').value=p.length>90?found[0]:p;
+ document.getElementById('docActivities').value=p;
+ document.getElementById('docYear').value=document.getElementById('promptPeriod')?.value||"2027–2031";
+ document.getElementById('docPageCount').value=document.getElementById('promptLength')?.value||5;
+ renderDocumentQuestions();
+ showPage('create');
+ generateDraft();
+}
 const documentQuestionSets={
 "Annual Report":[["reportPeriod","What dates does this report cover?"],["achievements","Which activities were completed? Give evidence or records."],["verifiedReach","How many people were reached? Enter only a verified figure."],["challenges","What were the main challenges and lessons?"],["nextPriorities","What are the priorities for the next reporting period?"]],
 "Meeting Minutes - Sat 14:00hrs":[["meetingDate","What was the meeting date?"],["venue","Where was the meeting held?"],["attendance","Who attended and who sent apologies?"],["agendaItems","What matters were discussed?"],["decisions","What decisions, action owners and deadlines were agreed?"]],
