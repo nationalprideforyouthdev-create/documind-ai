@@ -1,0 +1,337 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NPYD-Constitution</title><style>body{font-family:Georgia,"Times New Roman",serif;font-size:12pt;color:#111;line-height:1.5}p{margin:6pt 0;text-align:justify}h1,h2{text-align:center;color:#0b3d2e;font-size:15pt}h3{background:#0b3d2e;color:#ffffff;text-align:left;padding:5pt 8pt;margin:16pt 0 8pt;font-size:12.5pt}h4{font-size:11.5pt;margin:10pt 0 4pt;color:#0b3d2e;text-transform:uppercase}thead{display:table-header-group}tr{page-break-inside:avoid}h3 .anum{color:#f6c65b;font-size:9.5pt;letter-spacing:2pt}h3 .atitle{color:#ffffff;font-size:12pt}.anum{display:block;text-align:center;letter-spacing:2.5pt;font-size:10pt;color:#8a6210;font-weight:bold}.atitle{display:block;text-align:center;font-size:13pt;font-weight:bold;color:#0b3d2e}p.cl{margin-left:22pt;text-indent:-22pt}.cnum{font-weight:bold;color:#0b3d2e}.goldrule{width:110pt;height:2pt;background:#e8a020;margin:10pt auto}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:0.75pt solid #555;padding:4pt 5pt;font-size:10.5pt;text-align:left;vertical-align:top}th{background:#0b3d2e;color:#fff}.cover{text-align:center}.cn{font-size:16pt;font-weight:bold;color:#0b3d2e}.ct{font-size:17pt;font-weight:bold;letter-spacing:2pt;margin:12pt 0 2pt}.cs{font-size:12pt}.cm{font-style:italic;color:#7a5a10;margin:6pt 0}.cat{font-size:11pt}.ad{font-weight:bold;color:#0b3d2e;margin:12pt 0 2pt}.sg{font-size:11.5pt}.ft{margin-top:16pt;border-top:0.75pt solid #999;padding-top:6pt;font-size:9.5pt;color:#444}.preamble{border:0.75pt solid #999;padding:8pt;font-style:italic}.sub{text-align:center;font-size:10.5pt;color:#444}.dt{text-align:center;color:#0b3d2e;font-size:15pt}.note{border:0.75pt solid #ccc;padding:6pt;font-size:10pt}.regbox{border:0.75pt solid #0b3d2e;padding:8pt;font-size:10.5pt}ol,ul{margin:6pt 0 6pt 20pt}li{margin:3pt 0}.pb{page-break-before:always}.line{border-top:1pt solid #000;max-width:260pt;height:30pt}.nm{font-weight:bold;font-size:11pt}.rl{font-size:10.5pt;color:#444}.sigrow td{border:none;width:50%}@page{size:A4;margin:18mm 17mm 18mm}html{scroll-behavior:smooth}body{max-width:210mm;margin:0 auto}.sheet{box-sizing:border-box}.pb{break-before:page;page-break-before:always}h3,h4{break-after:avoid-page;page-break-after:avoid}p,li{orphans:3;widows:3}table{break-inside:avoid;page-break-inside:avoid}.sigrow,.cover{break-inside:avoid;page-break-inside:avoid}@media print{html,body{width:auto;max-width:none;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:11pt;line-height:1.42}.sheet{width:100%;margin:0;padding:0}.pb{break-before:page;page-break-before:always}h3{break-after:avoid-page;page-break-after:avoid}p,li{orphans:3;widows:3}a{color:inherit;text-decoration:none}.logo-img{max-width:90px;height:auto}}</style></head><body>
+  
+
+  <div class="sheet cover">
+    <img class="logo-img" src="https://f001.backblazeb2.com/file/omnicoder-public/production/projects/34618_6574dc1831f39cd6b0bbf62fd849f1d803d7bc264c77b212e07d96b32730f6f3/268462/circular_logo.png" alt="NPYD Logo" width="90" height="90">
+    <div class="cn">NATIONAL PRIDE FOR YOUTH DEVELOPMENT – NPYD</div>
+    <div class="cm">“Building a Pride of Empowered Youths, One Youth at a Time.”</div>
+    <div class="goldrule"></div>
+    <div class="ct">CONSTITUTION / BYLAWS</div>
+    <div class="goldrule"></div>
+    <div class="cat" style="margin-top:14px">Chipata, Eastern Zambia</div>
+    <div class="ad">Adopted: 7 June 2026, Chipata</div>
+  </div>
+
+  <div class="sheet pb">
+    <h2 class="dt">TABLE OF CONTENTS</h2>
+    <p class="sub">Constitution — Articles 1 to 30 — Adopted Edition</p>
+    <ul class="toc" id="constToc"><li><a href="#art-constitution-0">ARTICLE 1 Name and Legal Identity</a></li><li><a href="#art-constitution-1">ARTICLE 2 Registered Office and Area of Operation</a></li><li><a href="#art-constitution-2">ARTICLE 3 Interpretation</a></li><li><a href="#art-constitution-3">ARTICLE 4 Non-Profit Character and Independence</a></li><li><a href="#art-constitution-4">ARTICLE 5 Vision, Mission and Motto</a></li><li><a href="#art-constitution-5">ARTICLE 6 Core Values</a></li><li><a href="#art-constitution-6">ARTICLE 7 Aims</a></li><li><a href="#art-constitution-7">ARTICLE 8 Specific Objectives</a></li><li><a href="#art-constitution-8">ARTICLE 9 Membership</a></li><li><a href="#art-constitution-9">ARTICLE 10 Organs of the Organisation</a></li><li><a href="#art-constitution-10">ARTICLE 11 General Meetings</a></li><li><a href="#art-constitution-11">ARTICLE 12 The Board</a></li><li><a href="#art-constitution-12">ARTICLE 13 Elections</a></li><li><a href="#art-constitution-13">ARTICLE 14 Powers and Duties of the Board</a></li><li><a href="#art-constitution-14">ARTICLE 15 Office Bearers</a></li><li><a href="#art-constitution-15">ARTICLE 16 Management, Staff and Volunteers</a></li><li><a href="#art-constitution-16">ARTICLE 17 Finance</a></li><li><a href="#art-constitution-17">ARTICLE 18 Programmes</a></li><li><a href="#art-constitution-18">ARTICLE 19 Safeguarding</a></li><li><a href="#art-constitution-19">ARTICLE 20 Records, Reporting and Data Protection</a></li><li><a href="#art-constitution-20">ARTICLE 21 Partnerships</a></li><li><a href="#art-constitution-21">ARTICLE 22 Policies</a></li><li><a href="#art-constitution-22">ARTICLE 23 Discipline</a></li><li><a href="#art-constitution-23">ARTICLE 24 Conflict of Interest and Anti-Fraud</a></li><li><a href="#art-constitution-24">ARTICLE 25 Property and Asset Register</a></li><li><a href="#art-constitution-25">ARTICLE 26 Communications and Fundraising</a></li><li><a href="#art-constitution-26">ARTICLE 27 Audit</a></li><li><a href="#art-constitution-27">ARTICLE 28 Enterprises and Responsible Income</a></li><li><a href="#art-constitution-28">ARTICLE 29 Transitional Provisions</a></li><li><a href="#art-constitution-29">ARTICLE 30 Amendments, Dissolution and Supremacy</a></li></ul>
+    <p style="font-size:12.5px;color:#4a5a50;text-align:center">Tap an Article to read it. The full text follows on the next page.</p>
+  </div>
+
+  <div class="sheet pb">
+    <h2 class="dt">CONSTITUTION</h2>
+    <p class="sub">NATIONAL PRIDE FOR YOUTH DEVELOPMENT – NPYD • Articles 1 to 30 • Adopted Edition</p>
+
+    <div class="preamble">
+      <p>WE, the members of NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD), assembled at Chipata, Eastern Zambia;</p>
+      <p>RECALLING the aspirations of young people in Chipata, Kasenengwa and Chipangali and surrounding communities for skills, employment, enterprise and dignified livelihoods;</p>
+      <p>DETERMINED to build a proud, empowered and self-reliant generation through skills development, mentorship, entrepreneurship, agriculture, innovation and inclusive community development;</p>
+      <p>COMMITTED to pride, youth leadership, inclusion, transparency, accountability, sustainability, partnership, volunteerism and safeguarding;</p>
+      <p>HEREBY adopt this Constitution of Articles 1 to 30 as the supreme governing document of NATIONAL PRIDE FOR YOUTH DEVELOPMENT, on this seventh day of June 2026 at Chipata, Eastern Zambia.</p>
+    </div>
+
+    <h4>Organisational Particulars</h4>
+    <table>
+      <tbody><tr><th style="width:32%">Organisation</th><td>NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD)</td></tr>
+      <tr><th>Registration</th><td>NYDC Registration No. NYDC 0008509, registered 22 June 2026</td></tr>
+      <tr><th>Head Office</th><td>Chipata, Eastern Zambia</td></tr>
+      <tr><th>Operational Base</th><td>Chinjala Central, Chipata, Eastern Zambia</td></tr>
+      <tr><th>Motto</th><td>“Building a Pride of Empowered Youths, One Youth at a Time.”</td></tr>
+      <tr><th>Adopted</th><td>7 June 2026, Chipata</td></tr>
+    </tbody></table>
+
+    <h3 class="art" id="art-constitution-0"><span class="anum">ARTICLE 1</span><span class="atitle">Name and Legal Identity</span></h3>
+    <p class="cl"><span class="cnum">1.1</span> The full name of the Organisation is <strong>NATIONAL PRIDE FOR YOUTH DEVELOPMENT</strong>, abbreviated NPYD and referred to in this Constitution as “the Organisation”.</p>
+    <p class="cl"><span class="cnum">1.2</span> The Organisation is registered with the National Youth Development Council under Registration No. NYDC 0008509, dated 22 June 2026, and is subject to the laws of Zambia.</p>
+    <p class="cl"><span class="cnum">1.3</span> The Organisation is non-profit: all income and property shall be applied solely to the purposes of this Constitution and shall not be distributed to members, except as lawful reimbursement or payment permitted by this Constitution and the law.</p>
+    <p class="cl"><span class="cnum">1.4</span> The Organisation shall be governed by this Constitution, the laws of Zambia and the policies approved by the Board.</p>
+
+    <h3 class="art" id="art-constitution-1"><span class="anum">ARTICLE 2</span><span class="atitle">Registered Office and Area of Operation</span></h3>
+    <p class="cl"><span class="cnum">2.1</span> The Head Office is at Chipata, Eastern Zambia.</p>
+    <p class="cl"><span class="cnum">2.2</span> The operational base is Chinjala Central, Chipata, Eastern Zambia.</p>
+    <p class="cl"><span class="cnum">2.3</span> The Board may establish project sites, centres and offices as the work of the Organisation requires.</p>
+    <p class="cl"><span class="cnum">2.4</span> The Organisation’s initial area of operation covers Chipata District, Kasenengwa District and Chipangali District in Eastern Province, Zambia, including surrounding communities and settlements within these areas.</p>
+    <p class="cl"><span class="cnum">2.5</span> The Organisation may extend its programmes to other districts and provinces through a resolution of the Board, subject to available resources, applicable approvals, partnership arrangements and any required notification or amendment of registration particulars.</p>
+    <p class="cl"><span class="cnum">2.6</span> The Secretary shall maintain the official address and email of the Organisation and notify members and the relevant authorities of any change.</p>
+
+    <h3 class="art" id="art-constitution-2"><span class="anum">ARTICLE 3</span><span class="atitle">Interpretation</span></h3>
+    <p class="cl"><span class="cnum">3.1</span> In this Constitution: “AGM” means the Annual General Meeting; “Board” or “Executive Board” means the governing body elected under this Constitution; “member” means a member admitted and in good standing; “Secretariat” means the staff and volunteers who conduct the day-to-day work; “youth” bears the meaning given by Zambian youth policy and law; and “General Meeting” includes the AGM and any Special or Extraordinary General Meeting.</p>
+    <p class="cl"><span class="cnum">3.2</span> A reference to one gender includes all genders; the singular includes the plural.</p>
+    <p class="cl"><span class="cnum">3.3</span> Headings are for ease of reference only.</p>
+    <p class="cl"><span class="cnum">3.4</span> Where any provision of this Constitution is inconsistent with the law, the law prevails, and the Board shall convene a meeting to consider an amendment.</p>
+
+    <h3 class="art" id="art-constitution-3"><span class="anum">ARTICLE 4</span><span class="atitle">Non-Profit Character and Independence</span></h3>
+    <p class="cl"><span class="cnum">4.1</span> The Organisation is non-profit, non-partisan and exists for public benefit.</p>
+    <p class="cl"><span class="cnum">4.2</span> No income or property of the Organisation shall be paid or transferred to any member by way of profit, dividend or bonus.</p>
+    <p class="cl"><span class="cnum">4.3</span> The Organisation may employ staff and consultants, pay reasonable allowances, and reimburse expenses that are approved, documented, reasonable and consistent with the financial policies.</p>
+    <p class="cl"><span class="cnum">4.4</span> The Organisation shall not be used for personal enrichment, unlawful activity or party-political campaigning.</p>
+    <p class="cl"><span class="cnum">4.5</span> The Organisation may express views on policies and laws affecting youth where this advances its purposes and is lawful.</p>
+
+    <h3 class="art" id="art-constitution-4"><span class="anum">ARTICLE 5</span><span class="atitle">Vision, Mission and Motto</span></h3>
+    <p class="cl"><span class="cnum">5.1</span> <strong>Vision:</strong> A prosperous and empowered generation of young people actively contributing to sustainable national development.</p>
+    <p class="cl"><span class="cnum">5.2</span> <strong>Mission:</strong> To empower young people through skills development, mentorship, entrepreneurship, agriculture, innovation and inclusive community development initiatives.</p>
+    <p class="cl"><span class="cnum">5.3</span> <strong>Motto:</strong> “Building a Pride of Empowered Youths, One Youth at a Time.”</p>
+    <p class="cl"><span class="cnum">5.4</span> All organs, members, employees and volunteers shall conduct the affairs of the Organisation consistent with the vision, mission and motto.</p>
+
+    <h3 class="art" id="art-constitution-5"><span class="anum">ARTICLE 6</span><span class="atitle">Core Values</span></h3>
+    <p class="cl"><span class="cnum">6.1</span> <strong>Pride:</strong> dignity, discipline, hard work, self-reliance and confidence.</p>
+    <p class="cl"><span class="cnum">6.2</span> <strong>Youth leadership:</strong> young people are meaningfully involved in planning, implementing, monitoring and leading.</p>
+    <p class="cl"><span class="cnum">6.3</span> <strong>Inclusion:</strong> girls, young women, out-of-school youth, young mothers, young farmers and groups facing barriers are welcomed and supported.</p>
+    <p class="cl"><span class="cnum">6.4</span> <strong>Transparency and accountability:</strong> decisions, funds, assets and results are documented and reported.</p>
+    <p class="cl"><span class="cnum">6.5</span> <strong>Sustainability:</strong> the Organisation plans and works for long-term viability.</p>
+    <p class="cl"><span class="cnum">6.6</span> <strong>Partnership:</strong> the Organisation works with communities, traditional leaders, public institutions, schools, civil society, the private sector and development partners.</p>
+    <p class="cl"><span class="cnum">6.7</span> <strong>Volunteerism:</strong> service is encouraged, with fair treatment and lawful employment practices.</p>
+    <p class="cl"><span class="cnum">6.8</span> <strong>Safeguarding:</strong> the safety, rights, privacy and dignity of every person are protected.</p>
+
+    <h3 class="art" id="art-constitution-6"><span class="anum">ARTICLE 7</span><span class="atitle">Aims</span></h3>
+    <p class="cl"><span class="cnum">7.1</span> To promote, advance and support youth development in Zambia, with an initial focus on Chipata and the Eastern Province.</p>
+    <p class="cl"><span class="cnum">7.2</span> To advance and protect the interests of young people and to encourage their participation in social, educational, economic, cultural and civic life.</p>
+    <p class="cl"><span class="cnum">7.3</span> To promote knowledge, skills, leadership, confidence and decent livelihoods among young people.</p>
+    <p class="cl"><span class="cnum">7.4</span> To encourage the participation of girls and young women, their economic empowerment and inclusive community development.</p>
+    <p class="cl"><span class="cnum">7.5</span> To support sustainable agriculture, innovation, entrepreneurship, environmental responsibility and welfare.</p>
+
+    <h3 class="art" id="art-constitution-7"><span class="anum">ARTICLE 8</span><span class="atitle">Specific Objectives</span></h3>
+    <p class="cl"><span class="cnum">8.1</span> To provide vocational, technical, digital, entrepreneurial, leadership and life-skills training.</p>
+    <p class="cl"><span class="cnum">8.2</span> To create pathways to employment, self-employment, apprenticeships, enterprise and further education.</p>
+    <p class="cl"><span class="cnum">8.3</span> To provide mentorship, career guidance, financial literacy, personal development and citizenship education.</p>
+    <p class="cl"><span class="cnum">8.4</span> To support girls’ education, menstrual health and hygiene, confidence, leadership, entrepreneurship and decision-making.</p>
+    <p class="cl"><span class="cnum">8.5</span> To promote youth crop and livestock production, climate-smart agriculture, agribusiness, value addition and market access.</p>
+    <p class="cl"><span class="cnum">8.6</span> To promote digital literacy, technology, creativity, innovation, phone repair and business incubation.</p>
+    <p class="cl"><span class="cnum">8.7</span> To mobilise resources and connect young people to opportunities, services and institutions.</p>
+    <p class="cl"><span class="cnum">8.8</span> To research, collect and manage information, document lessons and disseminate knowledge.</p>
+    <p class="cl"><span class="cnum">8.9</span> To cooperate with Government, the NYDC, local authorities, traditional leaders, schools, civil society and the private sector.</p>
+    <p class="cl"><span class="cnum">8.10</span> To promote environmental cleanliness, tree planting and community service.</p>
+    <p class="cl"><span class="cnum">8.11</span> To keep accurate membership, beneficiary, programme, financial and asset records, and to measure results honestly and without manipulation.</p>
+    <h3 class="art" id="art-constitution-8"><span class="anum">ARTICLE 9</span><span class="atitle">Membership</span></h3>
+    <p class="cl"><span class="cnum">9.1</span> <strong>Categories:</strong> Membership consists of Founding, Ordinary, Honorary, Associate and Junior members.</p>
+    <p class="cl"><span class="cnum">9.2</span> <strong>Composition:</strong> The approved founding composition comprises twenty-one (21) members: ten (10) Board members (five male and five female) and eleven (11) Ordinary Members (five male and six female). This founding composition does not prevent the admission of additional members under this Constitution.</p>
+    <p class="cl"><span class="cnum">9.3</span> <strong>Eligibility:</strong> Ordinary membership is open to young people aged 18 years and above who support the objectives of the Organisation. Junior membership is open to persons aged 15 to 17 years, who may participate but shall not vote. No person convicted of fraud or abuse shall be admitted.</p>
+    <p class="cl"><span class="cnum">9.4</span> <strong>Application:</strong> Applications are made in writing to the Secretary, providing full name, NRC, address, phone and email. The Board approves or declines an application within thirty (30) days.</p>
+    <p class="cl"><span class="cnum">9.5</span> <strong>Fees:</strong> Membership fees are as approved by the AGM from time to time. The AGM may waive fees for deserving members.</p>
+    <p class="cl"><span class="cnum">9.6</span> <strong>Rights:</strong> Members in good standing may attend General Meetings, receive reports, participate in programmes and inspect non-confidential minutes on request. Voting and eligibility to stand for elected office are reserved to Ordinary Members in good standing. Junior and Honorary Members may participate when invited but shall not vote or stand for elected office.</p>
+    <p class="cl"><span class="cnum">9.7</span> <strong>Duties:</strong> Members shall uphold this Constitution, pay approved fees, attend meetings, protect the name and property of the Organisation, and report safeguarding concerns immediately.</p>
+    <p class="cl"><span class="cnum">9.8</span> <strong>Termination:</strong> Membership ends by written resignation, death, expulsion after a fair hearing, non-payment of fees for twelve (12) months after two written reminders, or conviction for fraud or abuse.</p>
+    <p class="cl"><span class="cnum">9.9</span> <strong>Expulsion:</strong> A member facing expulsion receives fourteen (14) days notice and the opportunity to be heard. Expulsion requires a two-thirds (2/3) vote of the Board. The member may appeal to the AGM within thirty (30) days.</p>
+    <p class="cl"><span class="cnum">9.10</span> <strong>Register:</strong> The Secretary keeps the membership register, updates it monthly, and ensures it is backed up every Friday at 16:00 hrs.</p>
+
+    <h3 class="art" id="art-constitution-9"><span class="anum">ARTICLE 10</span><span class="atitle">Organs of the Organisation</span></h3>
+    <p class="cl"><span class="cnum">10.1</span> The organs are: (a) the General Meetings of the members, the supreme organ; (b) the Board; (c) the Secretariat; and (d) Standing Committees: Finance, Programmes, Safeguarding, Fundraising, Disciplinary and Audit.</p>
+    <p class="cl"><span class="cnum">10.2</span> No organ shall be created or operate outside this Constitution.</p>
+
+    <h3 class="art" id="art-constitution-10"><span class="anum">ARTICLE 11</span><span class="atitle">General Meetings</span></h3>
+    <p class="cl"><span class="cnum">11.1</span> The AGM is the supreme organ and shall meet once every year on 31 March at 10:00 hrs in Chipata.</p>
+    <p class="cl"><span class="cnum">11.2</span> Notice of twenty-one (21) days shall be issued with the agenda, annual report, audited accounts and draft budget.</p>
+    <p class="cl"><span class="cnum">11.3</span> Quorum is one-half (1/2) of Ordinary Members plus one (1). Where there is no quorum, the meeting shall adjourn for seven (7) days.</p>
+    <p class="cl"><span class="cnum">11.4</span> Business of the AGM: consideration of the annual report and audited accounts; election of the Board; appointment of the auditor; approval of the budget and membership fees; and amendments to this Constitution.</p>
+    <p class="cl"><span class="cnum">11.5</span> Voting: each member has one (1) vote; decisions pass by simple majority except amendments and dissolution, which require two-thirds (2/3). There is no proxy voting.</p>
+    <p class="cl"><span class="cnum">11.6</span> A Special General Meeting may be called by Board resolution or written request signed by at least one-third (1/3) of Ordinary Members in good standing. At least fourteen (14) days’ notice shall be given for ordinary special business. Where amendment or dissolution is proposed, the twenty-one (21) days’ notice required by Article 30 shall apply. The meeting shall transact only the business stated in the notice.</p>
+    <p class="cl"><span class="cnum">11.7</span> Minutes of General Meetings shall be signed by the Chairperson and Secretary within fourteen (14) days.</p>
+    <p class="cl"><span class="cnum">11.8</span> If the AGM rejects the Board report by a two-thirds (2/3) majority, the Board shall resign and a fresh election shall be held within sixty (60) days.</p>
+
+    <h3 class="art" id="art-constitution-11"><span class="anum">ARTICLE 12</span><span class="atitle">The Board</span></h3>
+    <p class="cl"><span class="cnum">12.1</span> The Board consists of ten (10) members: Male 5, Female 5.</p>
+    <p class="cl"><span class="cnum">12.2</span> The ten (10) elected Board positions are: Chairperson; Vice Chairperson; Secretary; Treasurer; National Coordinator; and five (5) Ordinary Board Members. The Chairperson may also serve as Executive Director under Articles 15 and 16. The Provincial Coordinator is an operational appointment and is not an additional elected Board seat unless separately elected to one of the ten (10) positions.</p>
+    <p class="cl"><span class="cnum">12.3</span> Term of office is three (3) years, renewable once, to a maximum of six (6) consecutive years in the same position.</p>
+    <p class="cl"><span class="cnum">12.4</span> The Board meets quarterly on 31 March, 30 June, 30 September and 31 December from 10:00 to 13:00 hrs. Special meetings may be called on seven (7) days notice.</p>
+    <p class="cl"><span class="cnum">12.5</span> Quorum is six (6) members, including the Chairperson or the Vice Chairperson.</p>
+    <p class="cl"><span class="cnum">12.6</span> The agenda shall be circulated seven (7) days before the meeting; minutes shall be circulated within fourteen (14) days.</p>
+    <p class="cl"><span class="cnum">12.7</span> Three (3) consecutive absences without apology shall be treated as resignation from the Board.</p>
+    <p class="cl"><span class="cnum">12.8</span> Board decisions are collective; dissenting opinions shall be recorded in the minutes.</p>
+    <p class="cl"><span class="cnum">12.9</span> No single person shall sign on behalf of the Organisation: documents are signed by the Chairperson together with the Secretary or the Treasurer.</p>
+
+    <h3 class="art" id="art-constitution-12"><span class="anum">ARTICLE 13</span><span class="atitle">Elections</span></h3>
+    <p class="cl"><span class="cnum">13.1</span> Elections are held every three (3) years at the AGM. The first election shall be on 31 March 2027 at 10:00 hrs in Chipata, followed by 31 March 2030 and 31 March 2033.</p>
+    <p class="cl"><span class="cnum">13.2</span> A vacancy in an elected Board position shall be managed under clause 13.13. Where a by-election is required, it shall be held within sixty (60) days of the vacancy, unless the next AGM is due within that period, in which case the election may be held at that AGM.</p>
+    <p class="cl"><span class="cnum">13.3</span> Voting is by Ordinary Members in good standing only. Each voter has one (1) vote; there is no proxy.</p>
+    <p class="cl"><span class="cnum">13.4</span> <strong>Candidature:</strong> a candidate must have been a member for at least six (6) months, be 18 years or above, have no conviction for fraud or abuse, and must not have been removed from office in the last three (3) years. Nominations close fourteen (14) days before the AGM and must include the candidate’s NRC.</p>
+    <p class="cl"><span class="cnum">13.5</span> <strong>Position requirements:</strong> Chairperson — membership of at least twelve (12) months plus demonstrable leadership experience. Treasurer — ability to read, write and keep accounts. Secretary — ability to read, write and take minutes.</p>
+    <p class="cl"><span class="cnum">13.6</span> <strong>Nomination process:</strong> the call for nominations is issued fourteen (14) days before the AGM; the deadline is seven (7) days before the AGM at 17:00 hrs. The Nomination Form captures Name, Position sought, NRC, Address, Phone, Email, Proposer, Seconder and the Nominee’s signature.</p>
+    <p class="cl"><span class="cnum">13.7</span> The list of validly nominated candidates shall be circulated to members at least five (5) days before the AGM. Where only one candidate is validly nominated for a position, that candidate shall be declared elected unopposed, provided the Election Committee has confirmed the nomination and no substantiated eligibility objection is upheld.</p>
+    <p class="cl"><span class="cnum">13.8</span> An Election Committee of three (3) members, none of whom is standing for election, shall be appointed twenty-one (21) days before the AGM to conduct the election.</p>
+    <p class="cl"><span class="cnum">13.9</span> <strong>Ballot:</strong> voting is by secret ballot. A ballot paper is spoilt if it carries more than one mark, no mark, or the voter’s name.</p>
+    <p class="cl"><span class="cnum">13.10</span> <strong>Counting:</strong> counting is conducted immediately after voting, in the presence of two (2) observers. The winner is the candidate with the highest number of valid votes. In a tie, a re-vote shall be held between the tied candidates; if the tie persists, the result shall be decided by casting of lots (draw).</p>
+    <p class="cl"><span class="cnum">13.11</span> Results are announced the same day and recorded in minutes within fourteen (14) days. Elected officers take office immediately.</p>
+    <p class="cl"><span class="cnum">13.12</span> <strong>Handover:</strong> outgoing officers shall hand over within fourteen (14) days: minutes, accounts, bank statements, asset register, keys, files, passwords, donor list, programme files, all recorded on a signed handover form.</p>
+    <p class="cl"><span class="cnum">13.13</span> <strong>Vacancies:</strong> a resignation takes effect on the date stated in the written notice or, if no date is stated, fourteen (14) days after receipt. The Board may appoint an eligible Ordinary Member to act in the vacant position for no more than sixty (60) days pending a by-election or the next AGM. A by-election shall be held within sixty (60) days where required under clause 13.2. If the Chairperson’s seat falls vacant, the Vice Chairperson shall act as Chairperson pending election of a replacement. Every acting appointment shall be recorded in Board minutes and reported to members.</p>
+    <p class="cl"><span class="cnum">13.14</span> <strong>Removal:</strong> an officer may be removed by the AGM by a two-thirds (2/3) majority on grounds of misconduct, fraud, abuse, misuse of office, or three (3) unexplained absences. The officer receives fourteen (14) days notice and the opportunity to be heard. The Board investigates within twenty-one (21) days. A removed officer cannot stand for election again for three (3) years.</p>
+
+    <h3 class="art" id="art-constitution-13"><span class="anum">ARTICLE 14</span><span class="atitle">Powers and Duties of the Board</span></h3>
+    <p class="cl"><span class="cnum">14.1</span> The Board governs the Organisation subject to this Constitution, the resolutions of General Meetings and the laws of Zambia.</p>
+    <p class="cl"><span class="cnum">14.2</span> <strong>Powers:</strong> to make and approve policies (due 30 September 2027, reviewed every two years); to approve the 5-Year Plan, Annual Plans, Monthly Activity Sheets and Budgets (the budget is approved by 15 December of the previous year); to approve bank accounts, signatories and any spending above 20,000 ZMW; to commission the annual audit conducted 1 February to 31 March; to approve, start, change, suspend or close programmes with documented handover; to appoint, discipline and dismiss senior staff (dismissal of senior staff requires a two-thirds (2/3) Board vote); to approve partnerships in writing; to acquire, manage and dispose of property (disposal above 20,000 ZMW requires Board and AGM approval); to sue and be sued and execute contracts through the Chairperson together with the Secretary or Treasurer; to approve fundraising proposals due on 31 March, 30 June, 30 September and 31 December; to appoint committees; to approve, suspend or expel members after a fair hearing; to call General Meetings and Board meetings; and to act in an emergency, reporting the action to the next Board meeting within seven (7) days for ratification.</p>
+    <p class="cl"><span class="cnum">14.3</span> <strong>Duties:</strong> to uphold this Constitution; report quarterly and annually; maintain finance records — receipts, cashbook, monthly reconciliation and audit; implement safeguarding — appointment of the Safeguarding Lead by 15 January 2027, training every February, complaints answered within fourteen (14) days, zero tolerance; issue programme monthly sheets by the last day of each month; submit the monthly report by the 5th; recruit staff fairly and appraise them from 1 to 15 December; keep records secure and back them up every Friday at 16:00 hrs; comply with the NYDC, the Registrar, tax authorities and donor requirements; act transparently; attend meetings, declare conflicts of interest, maintain confidentiality, and hand over within fourteen (14) days when leaving office.</p>
+    <p class="cl"><span class="cnum">14.4</span> <strong>Sub-committee meetings:</strong> Finance Committee — last Friday of the month at 16:00 hrs; Programme Committee — last Friday at 14:00 hrs; Safeguarding Committee — last Friday at 15:00 hrs; Fundraising Committee — 15th of every month; Disciplinary Committee — as needed.</p>
+    <p class="cl"><span class="cnum">14.5</span> <strong>Conflict of interest:</strong> a Board member with an interest shall declare it, shall not vote on the matter, and the declaration shall be recorded. Failure to declare leads to removal.</p>
+    <p class="cl"><span class="cnum">14.6</span> <strong>Accountability:</strong> the Board is accountable to the AGM. A motion of no confidence and its consequences shall be governed by clause 11.8. The Board shall provide members with an annual report and financial statements for consideration at the AGM.</p>
+
+    <h3 class="art" id="art-constitution-14"><span class="anum">ARTICLE 15</span><span class="atitle">Office Bearers</span></h3>
+    <p class="cl"><span class="cnum">15.1</span> <strong>Chairperson/Executive Director:</strong> chairs meetings; provides overall leadership; represents the Organisation; signs official documents together with the Secretary or Treasurer; oversees management; leads fundraising and donor relations; reports quarterly and annually; ensures compliance.</p>
+    <p class="cl"><span class="cnum">15.2</span> <strong>Vice Chairperson:</strong> deputises the Chairperson and chairs meetings in the Chairperson’s absence.</p>
+    <p class="cl"><span class="cnum">15.3</span> <strong>Secretary:</strong> keeps minutes, the membership register and correspondence; issues notices — twenty-one (21) days for the AGM, fourteen (14) days for a Special General Meeting, seven (7) days for Board meetings; maintains the official address and email; keeps the Constitution and policies; signs confirmed minutes.</p>
+    <p class="cl"><span class="cnum">15.4</span> <strong>Treasurer:</strong> manages finances; prepares budgets; keeps the books; manages the bank account; produces reports; manages the audit conducted 1 February to 31 March; oversees procurement; maintains the asset register; co-signs payments.</p>
+    <p class="cl"><span class="cnum">15.5</span> <strong>National Coordinator:</strong> coordinates programme sites; leads mobilisation and registration; supports training and mentorship; conducts follow-up; reports to the Board.</p>
+    <p class="cl"><span class="cnum">15.6</span> <strong>Provincial Coordinator:</strong> where appointed, coordinates approved provincial activities; supports district coordinators; leads provincial mobilisation; and reports to the National Coordinator and the Board through approved arrangements. This operational appointment does not by itself confer Board membership or voting rights.</p>
+    <p class="cl"><span class="cnum">15.7</span> <strong>Ordinary Board members:</strong> attend meetings; contribute to decisions; chair committees as assigned; represent the Organisation as assigned.</p>
+    <p class="cl"><span class="cnum">15.8</span> No person shall hold the same position for more than six (6) consecutive years.</p>
+
+    <h3 class="art" id="art-constitution-15"><span class="anum">ARTICLE 16</span><span class="atitle">Management, Staff and Volunteers</span></h3>
+    <p class="cl"><span class="cnum">16.1</span> Day-to-day management is led by the Executive Director, who under the approved structure is the Chairperson, supported by the Project Manager, Finance/Administration, HR/Operations, Fundraising/Communications, Programme Coordinators and other staff. The Executive Director implements Board-approved decisions and is accountable to the Board. The Board retains collective governance and oversight responsibilities.</p>
+    <p class="cl"><span class="cnum">16.2</span> Recruitment is on merit, with a job description and written contract for every staff member, guided by the code of conduct. There shall be no favouritism, tribalism or discrimination.</p>
+    <p class="cl"><span class="cnum">16.3</span> Staff shall not sit on the Board, except the Chairperson/Executive Director. Staff report to the Executive Director; the Executive Director reports to the Board.</p>
+    <p class="cl"><span class="cnum">16.4</span> Staff appraisal is conducted once every year from 1 to 15 December.</p>
+    <p class="cl"><span class="cnum">16.5</span> Every staff member signs the Safeguarding Commitment on appointment and attends safeguarding training every February.</p>
+    <p class="cl"><span class="cnum">16.6</span> Volunteers are registered, trained and supervised, sign the Volunteer Form, the Code of Conduct and the Safeguarding Commitment, and observe the same standards; they are not staff unless engaged under a written contract. Transport and lunch support may be provided as the Board approves; certificates are issued on recorded service.</p>
+    <p class="cl"><span class="cnum">16.7</span> Interns serve under a written agreement with their school or organisation, with an assigned supervisor and the same safeguarding rules.</p>
+    <p class="cl"><span class="cnum">16.8</span> Dismissal follows a fair hearing with written reasons; the affected employee may appeal to the Board within fourteen (14) days.</p>
+    <h3 class="art" id="art-constitution-16"><span class="anum">ARTICLE 17</span><span class="atitle">Finance</span></h3>
+    <p class="cl"><span class="cnum">17.1</span> The financial year runs from 1 January to 31 December.</p>
+    <p class="cl"><span class="cnum">17.2</span> <strong>Sources of funds:</strong> grants, donations, government support, corporate sponsorship, fundraising, donor funds, membership fees and responsible income from Pride Farms, the Innovation Hub, training fees and Pride Works activities, and in-kind support.</p>
+    <p class="cl"><span class="cnum">17.3</span> All funds shall be banked in an account in the legal name of the Organisation. No personal account shall be used at any time.</p>
+    <p class="cl"><span class="cnum">17.4</span> <strong>Signatories:</strong> any two (2) of the three (3) authorised signatories — Chairperson, Treasurer, Secretary. Cheques and payments above 20,000 ZMW require prior Board approval.</p>
+    <p class="cl"><span class="cnum">17.5</span> The budget is approved by 15 December of the previous year.</p>
+    <p class="cl"><span class="cnum">17.6</span> The cashbook is written daily; receipts are issued the same day; bank reconciliation is done monthly; the financial report is submitted by the 5th of the following month and quarterly by the 15th.</p>
+    <p class="cl"><span class="cnum">17.7</span> <strong>Procurement:</strong> the procurement plan is prepared by 15 January; three (3) written quotations are required for purchases above 5,000 ZMW; Board approval is required above 20,000 ZMW; the Asset Register is updated on delivery.</p>
+    <p class="cl"><span class="cnum">17.8</span> The audit is conducted from 1 February to 31 March; the audit report is presented on 31 March by the auditor appointed by the AGM.</p>
+    <p class="cl"><span class="cnum">17.9</span> No funds shall be used for personal benefit, political purposes, or any purpose outside the objectives of the Organisation.</p>
+    <p class="cl"><span class="cnum">17.10</span> On dissolution, remaining assets shall be transferred only in accordance with Article 30 and applicable law. No assets shall be distributed to members or office bearers.</p>
+    <p class="cl"><span class="cnum">17.11</span> Petty cash is approved by the Board, recorded daily and reconciled weekly.</p>
+
+    <h3 class="art" id="art-constitution-17"><span class="anum">ARTICLE 18</span><span class="atitle">Programmes</span></h3>
+    <p class="cl"><span class="cnum">18.1</span> The Organisation implements five flagship programmes: <strong>Pride Pathway</strong> (life skills and enterprise training for youths), <strong>Pride Lady</strong> (economic empowerment of women), <strong>Pride Farms</strong> (climate-smart agriculture), the <strong>Innovation Hub</strong> (digital skills and innovation), and <strong>Pride Works</strong> (community clean-ups, tree planting, waste awareness and volunteer mobilisation).</p>
+    <p class="cl"><span class="cnum">18.2</span> All programmes follow the approved 5-Year Plan, Annual Plans and Monthly Activity Sheets.</p>
+    <p class="cl"><span class="cnum">18.3</span> Every activity shall have an Owner, Date, Budget, Target and Evidence — attendance registers, reports, photos with consent, receipts and the programme tracker.</p>
+    <p class="cl"><span class="cnum">18.4</span> No programme shall be closed without a documented handover to the community, school or partner, trained and approved by the Board.</p>
+    <p class="cl"><span class="cnum">18.5</span> Beneficiary selection is fair and transparent, with published criteria. There shall be no favouritism.</p>
+    <p class="cl"><span class="cnum">18.6</span> Programme schedules, training days and session times shall be set out in approved annual and monthly plans and may be adjusted by management to meet beneficiary needs, seasonal conditions, resource availability and partner commitments, subject to the approved budget and Board oversight.</p>
+
+    <h3 class="art" id="art-constitution-18"><span class="anum">ARTICLE 19</span><span class="atitle">Safeguarding</span></h3>
+    <p class="cl"><span class="cnum">19.1</span> The Organisation upholds zero tolerance to abuse, exploitation, harassment, discrimination and sexual exploitation.</p>
+    <p class="cl"><span class="cnum">19.2</span> A Safeguarding Lead shall be appointed by 15 January 2027.</p>
+    <p class="cl"><span class="cnum">19.3</span> All Board members, staff, volunteers, trainers and visitors shall sign the Safeguarding Commitment and the Code of Conduct.</p>
+    <p class="cl"><span class="cnum">19.4</span> The safeguarding policy shall be explained at the first session of every cohort and displayed at the office.</p>
+    <p class="cl"><span class="cnum">19.5</span> Photographs, videos, testimonials or personal stories shall be collected or published only for a clear and lawful purpose, with informed consent obtained in advance. For a child, consent shall be obtained from a parent or legal guardian and the child’s age-appropriate assent shall also be respected. A young person who is legally able to consent shall give their own informed consent. Refusal or withdrawal of consent shall not affect access to services. Images and stories shall never expose a person to harm, stigma or unreasonable risk.</p>
+    <p class="cl"><span class="cnum">19.6</span> Complaints shall be received through accessible and confidential reporting channels, recorded promptly and assessed without delay. Urgent safety concerns shall be referred immediately to the appropriate protection or law-enforcement authorities where required. Other complaints shall be acknowledged within a reasonable time, investigated fairly and concluded as soon as practicable, with progress updates where an investigation cannot be completed within fourteen (14) days. Whistleblowers and complainants acting in good faith shall be protected from retaliation.</p>
+    <p class="cl"><span class="cnum">19.7</span> Any person reasonably suspected of posing an immediate safeguarding risk may be temporarily removed from relevant duties, with appropriate safeguards for due process. Substantiated abuse shall result in appropriate disciplinary action, which may include dismissal or permanent exclusion, and referral to competent authorities where required by law. The Organisation shall not obstruct reporting or interfere with an official investigation.</p>
+    <p class="cl"><span class="cnum">19.8</span> <strong>Gender equality:</strong> the Organisation shall promote equal opportunity, meaningful participation and non-discrimination. In selecting or electing the Board, it shall seek balanced representation of women and men, with the founding composition set at five (5) women and five (5) men, while respecting fair nomination, eligibility and election procedures.</p>
+    <p class="cl"><span class="cnum">19.9</span> <strong>Disability:</strong> reasonable access and inclusion shall be provided; there shall be no discrimination.</p>
+
+    <h3 class="art" id="art-constitution-19"><span class="anum">ARTICLE 20</span><span class="atitle">Records, Reporting and Data Protection</span></h3>
+    <p class="cl"><span class="cnum">20.1</span> <strong>Meeting schedule:</strong> Daily briefing 08:15; Management meeting Monday 09:00; Programme meeting Friday 14:00; Monthly planning on the 1st; Quarterly review on the last day of the quarter; Board quarterly on 31 March, 30 June, 30 September, 31 December; AGM on 31 March.</p>
+    <p class="cl"><span class="cnum">20.2</span> <strong>Records:</strong> minutes, registers, asset register, beneficiary records, enterprise records, partnership records, finance records and MEAL records are kept securely in electronic and paper form and backed up every Friday at 16:00 hrs.</p>
+    <p class="cl"><span class="cnum">20.3</span> <strong>Reporting:</strong> monthly reports by the 5th; quarterly reports by the 15th after the end of the quarter; the annual report and audited accounts by 31 March; donor reports as per agreement.</p>
+    <p class="cl"><span class="cnum">20.4</span> Personal data shall be collected lawfully, fairly and only to the extent necessary for a specified organisational purpose. The Organisation shall provide appropriate privacy information, apply suitable physical and electronic security, restrict access to authorised persons, and not disclose personal data except with a lawful basis, informed consent where required, or where disclosure is necessary or legally required for safeguarding or another lawful duty.</p>
+    <p class="cl"><span class="cnum">20.5</span> Individuals may request access to, correction of or information about their personal data in accordance with applicable law. Records shall be retained only for as long as necessary to meet legal, regulatory, safeguarding, audit and donor obligations, under an approved retention schedule, and shall then be securely destroyed or anonymised. Safeguarding records shall have restricted access and enhanced confidentiality protections.</p>
+    <p class="cl"><span class="cnum">20.6</span> Members may inspect non-confidential minutes, reports and financial summaries on reasonable written request, subject to procedures approved by the Board. Personal information, legally privileged material, employment records, donor-confidential information and safeguarding case files shall be withheld or appropriately redacted to protect privacy and legal obligations.</p>
+
+    <h3 class="art" id="art-constitution-20"><span class="anum">ARTICLE 21</span><span class="atitle">Partnerships</span></h3>
+    <p class="cl"><span class="cnum">21.1</span> The Organisation may partner with government, the NYDC, local authorities, traditional leaders, schools, NGOs, the private sector, development partners, churches and community structures.</p>
+    <p class="cl"><span class="cnum">21.2</span> Material partnerships shall be governed by a written agreement or other documented instrument setting out the purpose, roles, responsibilities, resources, safeguarding expectations, financial arrangements, reporting, data protection, duration and termination provisions. The Board may approve proportionate arrangements for low-risk cooperation. Partnerships shall be monitored and reviewed at intervals appropriate to their scale and risk.</p>
+    <p class="cl"><span class="cnum">21.3</span> No partnership shall change the objectives, name or independence of the Organisation.</p>
+    <p class="cl"><span class="cnum">21.4</span> The Board shall approve material partnerships and membership of formal networks. The Board may delegate authority for routine, low-risk cooperation within written limits, provided that such arrangements are recorded and reported to the Board.</p>
+
+    <h3 class="art" id="art-constitution-21"><span class="anum">ARTICLE 22</span><span class="atitle">Policies</span></h3>
+    <p class="cl"><span class="cnum">22.1</span> The Board shall make and approve policies consistent with this Constitution, to be completed by 30 September 2027 and reviewed every two (2) years.</p>
+    <p class="cl"><span class="cnum">22.2</span> Required policies: Finance; Procurement; Human Resources; Safeguarding; Child Protection; MEAL; Communications; Code of Conduct; Conflict of Interest; Data Protection; Anti-Fraud.</p>
+    <p class="cl"><span class="cnum">22.3</span> Approved policies shall bind Board members, staff, volunteers and trainers. Partners shall be required to comply with relevant contractual and safeguarding standards as set out in their agreements. Policies shall be communicated to the persons to whom they apply.</p>
+    <p class="cl"><span class="cnum">22.4</span> Where a policy conflicts with this Constitution, the Constitution prevails.</p>
+    <p class="cl"><span class="cnum">22.5</span> Policies shall be explained and displayed at the office.</p>
+
+    <h3 class="art" id="art-constitution-22"><span class="anum">ARTICLE 23</span><span class="atitle">Discipline</span></h3>
+    <p class="cl"><span class="cnum">23.1</span> Discipline applies to all Board members, staff, volunteers and members.</p>
+    <p class="cl"><span class="cnum">23.2</span> <strong>Grounds:</strong> breach of the Constitution, the Code of Conduct or safeguarding rules; fraud; misuse of property; misconduct; three (3) absences without apology; or conduct that brings the Organisation into disrepute.</p>
+    <p class="cl"><span class="cnum">23.3</span> <strong>Procedure:</strong> a written complaint is made; the Disciplinary Committee of three (3) members, none of whom is involved in the matter, investigates within twenty-one (21) days; the accused receives fourteen (14) days notice and the opportunity to be heard; the decision is given in writing.</p>
+    <p class="cl"><span class="cnum">23.4</span> <strong>Sanctions:</strong> warning; suspension; removal; expulsion; or referral to authorities.</p>
+    <p class="cl"><span class="cnum">23.5</span> <strong>Appeals:</strong> a person disciplined may appeal in writing within fourteen (14) days of receiving the decision. The appeal shall be heard by an impartial panel or committee whose members were not involved in the original investigation or decision. Where the matter concerns a Board member or the impartiality of the panel cannot be assured, the appeal shall be referred to the General Meeting or an independent person appointed for that purpose. The appellant shall receive a written outcome and reasons.</p>
+    <p class="cl"><span class="cnum">23.6</span> No final disciplinary sanction shall be imposed without notice of the allegations, a reasonable opportunity to respond, an impartial decision-maker and written reasons, except that proportionate interim measures may be taken to protect people, evidence or organisational assets while an investigation is pending. Interim measures are not a finding of guilt.</p>
+
+    <h3 class="art" id="art-constitution-23"><span class="anum">ARTICLE 24</span><span class="atitle">Conflict of Interest and Anti-Fraud</span></h3>
+    <p class="cl"><span class="cnum">24.1</span> Any interest — family, business or financial — shall be declared before discussion or decision. The interested person shall not vote, shall leave the room, and the declaration shall be recorded.</p>
+    <p class="cl"><span class="cnum">24.2</span> A contract involving a Board member, staff member or their close relative or associated business shall be treated as a related-party transaction. The interest shall be fully disclosed and recorded; the interested person shall take no part in the evaluation or decision. The transaction may proceed only where it is lawful, demonstrably in the Organisation’s best interests, supported by a documented value-for-money assessment and approved by disinterested decision-makers under the procurement policy. The transaction shall be reported to the AGM and disclosed to donors where required.</p>
+    <p class="cl"><span class="cnum">24.3</span> Allegations of fraud, theft, forgery or misuse of funds shall be promptly assessed and investigated impartially. Appropriate interim controls may be imposed to protect funds and records. Substantiated misconduct shall result in proportionate disciplinary and recovery action and referral to law-enforcement or regulatory authorities where required. Any person accused shall be afforded due process, and no allegation shall be treated as proven before the investigation or competent process is concluded.</p>
+    <p class="cl"><span class="cnum">24.4</span> Whistleblowers are protected; there shall be no retaliation.</p>
+    <p class="cl"><span class="cnum">24.5</span> All Board members shall make an annual declaration of interests by 31 January.</p>
+    <h3 class="art" id="art-constitution-24"><span class="anum">ARTICLE 25</span><span class="atitle">Property and Asset Register</span></h3>
+    <p class="cl"><span class="cnum">25.1</span> All property — land, buildings, equipment, vehicles, bank accounts and files — is held in trust for the members and beneficiaries of the Organisation.</p>
+    <p class="cl"><span class="cnum">25.2</span> The Chairperson, Secretary and Treasurer are custodians and not owners of the property of the Organisation.</p>
+    <p class="cl"><span class="cnum">25.3</span> The Board may authorise acquisition, use, maintenance and disposal of assets in accordance with the approved budget and procurement and asset-management policies. Disposal, transfer, sale or pledge of a significant asset, or any transaction outside the approved budget, requires a recorded Board resolution and any General Meeting or regulatory approval required by law or donor agreement.</p>
+    <p class="cl"><span class="cnum">25.4</span> The Treasurer maintains the Asset Register, updates it on delivery of each asset, and verifies it quarterly.</p>
+    <p class="cl"><span class="cnum">25.5</span> On any change of Board, all property shall be handed over within fourteen (14) days on a signed handover form.</p>
+
+    <h3 class="art" id="art-constitution-25"><span class="anum">ARTICLE 26</span><span class="atitle">Communications and Fundraising</span></h3>
+    <p class="cl"><span class="cnum">26.1</span> The Chairperson/Executive Director shall be the principal spokesperson or may authorise another person in writing, subject to Board-approved communications policy. Staff and members may communicate in their personal capacity but shall not represent personal views as official positions of the Organisation or make commitments on its behalf without delegated authority.</p>
+    <p class="cl"><span class="cnum">26.2</span> All letters, press statements and social media shall use the correct legal name, motto, logo and contact details. Social media: no photos without consent; no personal data; no political content; no hate speech; no false claims. Media complaints are handled by the Board, not by individuals.</p>
+    <p class="cl"><span class="cnum">26.3</span> Fundraising is conducted only for the objectives of the Organisation and with Board approval. Proposals are due on 31 March, 30 June, 30 September and 31 December.</p>
+    <p class="cl"><span class="cnum">26.4</span> All donations are recorded; a receipt is issued the same day; entries are made in the cashbook; and the funds are reported to the Board and to the donor. Donor money is used only for the agreed purpose; any change requires written information to the donor and the donor’s approval.</p>
+    <p class="cl"><span class="cnum">26.5</span> No fundraising shall be conducted in a personal name or through a personal account. No commission is paid without Board approval. An annual fundraising report shall be presented to the AGM stating amounts, sources, use and balance.</p>
+
+    <h3 class="art" id="art-constitution-26"><span class="anum">ARTICLE 27</span><span class="atitle">Audit</span></h3>
+    <p class="cl"><span class="cnum">27.1</span> An internal audit is conducted quarterly by the Finance Committee, reporting to the Board.</p>
+    <p class="cl"><span class="cnum">27.2</span> The Organisation’s annual financial statements shall be independently examined or audited, as required by applicable law, registration conditions, donor agreements and the scale of its operations, by a suitably qualified and independent auditor appointed or approved by the General Meeting. The Board shall ensure that the audit or examination is completed within the required reporting period.</p>
+    <p class="cl"><span class="cnum">27.3</span> The auditor must be independent — not a member, staff member or family member of the Board.</p>
+    <p class="cl"><span class="cnum">27.4</span> The annual financial statements and independent auditor’s report shall be presented to the AGM and submitted to the relevant authorities and donors within the timeframes required by applicable law, registration conditions and funding agreements.</p>
+    <p class="cl"><span class="cnum">27.5</span> Any member may inspect the accounts upon seven (7) days written notice to the Treasurer. Donor audits are conducted as per the donor agreement.</p>
+
+    <h3 class="art" id="art-constitution-27"><span class="anum">ARTICLE 28</span><span class="atitle">Enterprises and Responsible Income</span></h3>
+    <p class="cl"><span class="cnum">28.1</span> The Organisation may run responsible income activities — Pride Farms produce, Innovation Hub services, training fees and value addition — to support its objectives.</p>
+    <p class="cl"><span class="cnum">28.2</span> All income is recorded, banked and reported. It shall not be used for personal benefit.</p>
+    <p class="cl"><span class="cnum">28.3</span> Enterprises established by beneficiaries shall remain owned by those beneficiaries unless a separate, voluntary and lawful written agreement clearly provides otherwise. Participation in a programme shall not, by itself, transfer ownership or intellectual property rights to the Organisation.</p>
+    <p class="cl"><span class="cnum">28.4</span> No business activity shall conflict with the non-profit status of the Organisation.</p>
+    <p class="cl"><span class="cnum">28.5</span> Enterprises receive support through training, mentorship follow-up at 3, 6 and 12 months, market linkage and savings groups.</p>
+
+    <h3 class="art" id="art-constitution-28"><span class="anum">ARTICLE 29</span><span class="atitle">Transitional Provisions</span></h3>
+    <p class="cl"><span class="cnum">29.1</span> This Constitution comes into force upon its adoption on 7 June 2026.</p>
+    <p class="cl"><span class="cnum">29.2</span> The first Board shall serve from 31 March 2027 to 31 March 2030.</p>
+    <p class="cl"><span class="cnum">29.3</span> Decisions, policies and agreements made before adoption remain valid if consistent with this Constitution; otherwise the Board shall amend them within ninety (90) days.</p>
+    <p class="cl"><span class="cnum">29.4</span> The first AGM shall be held on 31 March 2027. The first audit shall cover 1 February to 31 March 2028 for the financial year 2027.</p>
+    <p class="cl"><span class="cnum">29.5</span> Policies shall be completed by 30 September 2027. The Safeguarding Lead shall be appointed by 15 January 2027.</p>
+    <p class="cl"><span class="cnum">29.6</span> Any gap in these provisions shall be filled by the Board, subject to ratification at the next General Meeting, and shall not contradict this Constitution or the laws of Zambia.</p>
+
+    <h3 class="art" id="art-constitution-29"><span class="anum">ARTICLE 30</span><span class="atitle">Amendments, Dissolution and Supremacy</span></h3>
+    <p class="cl"><span class="cnum">30.1</span> This Constitution may be amended only by a General Meeting, by a two-thirds (2/3) majority of Ordinary Members present and voting. A proposal shall be circulated twenty-one (21) days in advance, stating the current text, the proposed text and the reasons. Amendments are recorded in the minutes signed by the Chairperson and Secretary, and filed with the NYDC/Registrar within thirty (30) days.</p>
+    <p class="cl"><span class="cnum">30.2</span> No amendment shall change the non-profit character of the Organisation or allow distribution of assets to members. An amendment takes effect upon filing, unless the meeting decides otherwise.</p>
+    <p class="cl"><span class="cnum">30.3</span> Dissolution requires a two-thirds (2/3) vote of a General Meeting called on twenty-one (21) days notice stating that dissolution will be considered. The Board shall appoint liquidators who shall pay all debts and settle all obligations.</p>
+    <p class="cl"><span class="cnum">30.4</span> After payment of all debts and liabilities, remaining assets shall be transferred to one or more non-profit organisations with similar or compatible public-benefit objectives, eligible to receive such assets and selected by the General Meeting, subject to applicable law, donor restrictions and any required regulatory approval. No member, office bearer or employee shall receive any distribution of the Organisation’s residual assets. Dissolution shall be notified to the relevant authorities within the period required by law.</p>
+    <p class="cl"><span class="cnum">30.5</span> This Constitution, <strong>adopted on 7 June 2026 at Chipata</strong>, is the supreme internal governing document of NATIONAL PRIDE FOR YOUTH DEVELOPMENT, subject always to the laws of Zambia. Any internal rule, policy, decision or agreement inconsistent with this Constitution shall, to the extent of the inconsistency, have no effect. A dispute concerning interpretation shall first be referred to the Board for a reasoned determination, provided that any person with a conflict of interest shall take no part. A party may appeal to an impartial panel appointed by the General Meeting or, where appropriate, pursue any remedy available under applicable law. This Constitution replaces any previous constitution, rules or verbal agreements of the Organisation.</p>
+
+    <div class="note" style="font-family:'Segoe UI',Arial,sans-serif;font-size:12.5px">End of the Constitution — Articles 1 to 30. NATIONAL PRIDE FOR YOUTH DEVELOPMENT – NPYD, NYDC Reg. No. NYDC 0008509, Chipata, Eastern Zambia.</div>
+  </div>
+
+  <div class="sheet pb">
+    <h2 class="dt">ADOPTION</h2>
+    <p class="sub">Constitution of NATIONAL PRIDE FOR YOUTH DEVELOPMENT – NPYD</p>
+    <p>This Constitution was adopted on <strong>7 June 2026</strong> at Chipata, Eastern Zambia.</p>
+    <p>We, the undersigned, being the duly authorised office bearers of NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD), NYDC Registration No. NYDC 0008509, hereby adopt this Constitution of Articles 1 to 30 as the supreme governing document of the Organisation.</p>
+    <p>We confirm that this Constitution has been read, discussed and adopted on 7 June 2026 at Chipata, under the legal name NATIONAL PRIDE FOR YOUTH DEVELOPMENT, with the motto “Building a Pride of Empowered Youths, One Youth at a Time”, covering Chipata, Kasenengwa and Chipangali Districts in Eastern Province, Zambia.</p>
+
+    <div style="margin-top:26px">
+      <div style="margin-bottom:30px">
+        <div style="border-top:1.5px solid #000;max-width:280px;height:40px"></div>
+        <p style="font-weight:700">Francis Banda</p>
+        <p style="font-size:13px;color:#444">Chairperson / Executive Director — Signature</p>
+        <p style="font-size:13px;color:#444">Date: 7 June 2026</p>
+      </div>
+      <div style="margin-bottom:30px">
+        <div style="border-top:1.5px solid #000;max-width:280px;height:40px"></div>
+        <p style="font-weight:700">Yvonne Mumba</p>
+        <p style="font-size:13px;color:#444">Secretary — Signature</p>
+        <p style="font-size:13px;color:#444">Date: 7 June 2026</p>
+      </div>
+      <div style="margin-bottom:10px">
+        <div style="border-top:1.5px solid #000;max-width:280px;height:40px"></div>
+        <p style="font-weight:700">Jessy Nyirongo</p>
+        <p style="font-size:13px;color:#444">Provincial Co-ordinator — Signature</p>
+        <p style="font-size:13px;color:#444">Date: 7 June 2026</p>
+      </div>
+    </div>
+
+    <h4 style="margin-top:20px">Attachments</h4>
+    <ol>
+      <li>Board List — 10 members (Male 5, Female 5) with NRC numbers.</li>
+      <li>Membership List — 11 Ordinary Members (Male 5, Female 6).</li>
+      <li>NYDC Form A1 + A2.</li>
+      <li>5-Year Work Plan 2027–2031.</li>
+      <li>Policies list.</li>
+    </ol>
+    <p style="margin-top:14px;font-size:12.5px;color:#4a5a50">Filed with the NYDC / Registrar within 30 days of adoption. NATIONAL PRIDE FOR YOUTH DEVELOPMENT, NYDC Reg. No. NYDC 0008509, Chipata, Eastern Zambia. Email: nationalprideforyouthdev@gmail.com | Phone: 0770641867</p>
+  </div>
+</body></html>
