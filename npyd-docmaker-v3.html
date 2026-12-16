@@ -48,12 +48,13 @@ th{background:#edf3ef}
 </style>
 </head>
 <body>
-<header><h1>NPYD DOCMAKER</h1><p>NATIONAL PRIDE FOR YOUTH DEVELOPMENT • NPYD • Chipata, Eastern Province, Zambia</p><p>Building a Pride of Empowered Youths, One Youth at a Time.</p></header>
+<header><img src="logo.jpg" alt="NPYD logo" style="width:68px;height:68px;object-fit:contain;border-radius:50%;background:#fff;padding:4px;margin-bottom:8px"><h1>NPYD DOCMAKER AI</h1><p>NATIONAL PRIDE FOR YOUTH DEVELOPMENT • NPYD • Chipata, Eastern Province, Zambia</p><p>Building a Pride of Empowered Youths, One Youth at a Time.</p></header>
 <main class="wrap">
 <div class="layout">
 <section class="card no-print" aria-label="Document generator">
 <label for="desc">Describe the document you want - generate it without answering questions</label>
-<textarea id="desc" placeholder="Example: Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.">Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.</textarea>
+<textarea id="desc" placeholder="Describe the document in one instruction. Example: Prepare a detailed safeguarding policy for NPYD.">Prepare an official letter for NATIONAL PRIDE FOR YOUTH DEVELOPMENT.</textarea>
+<label for="aiKey">AI API key (optional — enables full AI drafting)</label><input id="aiKey" type="password" autocomplete="off" placeholder="Paste your API key for this session only"><p class="hint">Your key is used only in this browser session and is not saved by this app. For secure organisation-wide AI, connect a private server-side API later.</p>
 <div class="row">
 <div><label for="to">To (if any)</label><input id="to" value="National Youth Development Council (NYDC)"></div>
 <div><label for="ref">Reference number</label><input id="ref" value="NPYD/2027/001"></div>
@@ -62,13 +63,13 @@ th{background:#edf3ef}
 <div><label for="date">Date</label><input id="date" type="date" value="2027-01-20"></div>
 <div><label for="len">Document length</label><select id="len"><option value="short">Short - 1 page</option><option value="standard" selected>Standard - 1 to 2 pages</option><option value="long">Long - about 3 pages</option></select></div>
 </div>
-<button class="btn" id="generateBtn" type="button">GENERATE DOCUMENT</button>
+<button class="btn" id="generateBtn" type="button">GENERATE DOCUMENT</button><button class="btn btn3" id="aiBtn" type="button">GENERATE WITH AI</button>
 <div class="row">
 <div><button class="btn btn3" id="wordBtn" type="button">Download Word (.doc)</button></div>
 <div><button class="btn btn2" id="pdfBtn" type="button">Download PDF / Print</button></div>
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
-<div class="notice">This V3 standalone version generates documents locally from built-in document structures and NPYD facts. It does not connect to an online AI service, so it works offline after the page has loaded. It never asks follow-up questions; missing details remain blank for completion.</div>
+<div class="notice">Use Generate Document for offline templates, or Generate with AI after entering your own API key. AI generation requires internet access. No login is required. Missing facts are left as blanks and must be checked before official use.</div>
 <div class="examples"><b>Example prompts - tap one to copy it into the description box:</b>
 <button type="button" data-prompt="Write an official letter to NYDC requesting registration for NPYD in Chipata, Kasenengwa and Chipangali.">1. Official letter to NYDC</button>
 <button type="button" data-prompt="Write Board meeting minutes for NPYD on 20 January 2027 in Chipata.">2. Board meeting minutes</button>
@@ -96,7 +97,7 @@ const ORG={
   hub:{name:"Innovation Hub",target:"300 trainees",detail:"Digital literacy, technology, creativity and entrepreneurship",days:"Monday, Wednesday and Friday, 10:00-12:00 hours"}
  },
  targets:"1,300 beneficiaries, 250 enterprises and 20 partnerships by 31 December 2031",
- budget:"3,755,000 ZMW for 2027-2031"
+ budget:"2,585,000 ZMW for 2027-2031"
 };
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fullDate(v){if(!v)return "____________________";const p=v.split("-");if(p.length!==3)return esc(v);const m=["January","February","March","April","May","June","July","August","September","October","November","December"];return Number(p[2])+" "+m[Number(p[1])-1]+" "+p[0];}
@@ -169,6 +170,30 @@ function sections(type,d,len){
  if(/volunteer|staff|contract/.test(s)&&!blocks.includes("Code of Conduct + Safeguarding Commitment"))blocks+='<p><b>Code of Conduct + Safeguarding Commitment signed:</b> Yes / No</p>';
  return blocks;
 }
+
+async function generateAI(){
+ const key=$("aiKey").value.trim(),desc=$("desc").value.trim();
+ if(!key){$("status").textContent="Enter an AI API key to use AI generation, or use the offline Generate Document button.";return;}
+ if(!desc){$("status").textContent="Describe the document first.";return;}
+ const btn=$("aiBtn");btn.disabled=true;btn.textContent="GENERATING…";$("status").textContent="Connecting to AI and drafting your document…";
+ try{
+  const prompt="You are the professional document drafting assistant for NATIONAL PRIDE FOR YOUTH DEVELOPMENT (NPYD), Chipata, Eastern Province, Zambia. Legal name must remain exactly NATIONAL PRIDE FOR YOUTH DEVELOPMENT; never add FOUNDATION or NPYDF. Motto: Building a Pride of Empowered Youths, One Youth at a Time. Coverage: Chipata, Kasenengwa and Chipangali. Email: nationalprideforyouthdev@gmail.com. Phone: 0770641867. Use formal Zambian institutional English, clear headings, numbered clauses where suitable, practical implementation details and professional tables when useful. Do not invent registration numbers, laws, addresses, signatures, approvals, achievements, budgets or dates. Leave unknown details as blank lines or [TO BE COMPLETED]. Return ONLY a clean HTML fragment using p, h2, h3, ul, ol, li, strong, b, em, i, table, thead, tbody, tr, th and td tags. Draft the complete document body, not an outline. Request: "+desc+". Length: "+$("len").value+". Recipient: "+$("to").value+". Reference: "+$("ref").value+". Date: "+$("date").value+".";
+  const response=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"gpt-4o-mini",temperature:0.4,messages:[{role:"system",content:"Draft accurate, complete organisational documents. Output only allowed HTML."},{role:"user",content:prompt}]})});
+  if(!response.ok)throw new Error("AI request failed ("+response.status+"). Check the API key, account access and API billing.");
+  const data=await response.json(),body=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+  if(!body)throw new Error("The AI service returned an empty document.");
+  const parsed=new DOMParser().parseFromString(String(body),"text/html");
+  const allowed=new Set(["P","H2","H3","UL","OL","LI","STRONG","B","EM","I","TABLE","THEAD","TBODY","TR","TH","TD"]);
+  function clean(node){[...node.childNodes].forEach(child=>{if(child.nodeType===Node.TEXT_NODE)return;if(child.nodeType!==Node.ELEMENT_NODE){child.remove();return;}if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}[...child.attributes].forEach(a=>child.removeAttribute(a.name));clean(child);});}
+  clean(parsed.body);
+  const type=detect(desc),title=docTitle(type,desc),date=fullDate($("date").value),ref=$("ref").value.trim()||"____________________",to=$("to").value.trim()||"____________________";
+  const meta='<div class="meta"><b>Ref:</b> '+esc(ref)+' &nbsp; | &nbsp; <b>Date:</b> '+date+'<br><b>To:</b> '+esc(to)+'<br><b>From:</b> Chairperson / Executive Director - NPYD<br><b>Subject:</b> '+esc(desc)+'</div>';
+  $("doc").innerHTML='<div class="doc-head"><h2>'+ORG.name+'</h2><p><b>NPYD</b> • '+ORG.location+'</p><p>Email: '+ORG.email+' • Phone: '+ORG.phone+'</p><p><i>'+ORG.motto+'</i></p></div><h1 class="doc-title">'+title+'</h1>'+meta+'<hr><div class="bodycopy">'+parsed.body.innerHTML+'</div><div class="sign"><div><br><br>________________________________<br>Chairperson / Executive Director<br>Signature &amp; Date</div><div><br><br>________________________________<br>Secretary<br>Signature &amp; Date</div></div><div class="footer">'+ORG.name+' • NPYD • Chipata • Kasenengwa • Chipangali • Eastern Province<br>'+ORG.email+' • '+ORG.phone+'<div class="stamp">Official Stamp: ____________________</div><p><i>'+ORG.motto+'</i></p></div>';
+  $("status").textContent="AI draft generated. Review every fact, legal reference, date, amount and approval before official use.";
+ }catch(e){$("status").textContent=e.message||"AI generation failed. Check your connection.";}
+ finally{btn.disabled=false;btn.textContent="GENERATE WITH AI";}
+}
+
 function generate(){
  const desc=$("desc").value.trim()||"Official document for NATIONAL PRIDE FOR YOUTH DEVELOPMENT";
  const type=detect(desc),title=docTitle(type,desc),ref=$("ref").value.trim()||"____________________",date=fullDate($("date").value),to=$("to").value.trim()||"____________________";
@@ -188,6 +213,7 @@ function word(){
  $("status").textContent="Word-compatible .doc file prepared. This is an editable HTML-based Word document, not a native .docx file.";
 }
 $("generateBtn").addEventListener("click",generate);
+$("aiBtn").addEventListener("click",generateAI);
 $("wordBtn").addEventListener("click",word);
 $("pdfBtn").addEventListener("click",()=>{generate();window.print();});
 document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("desc").value=b.getAttribute("data-prompt");$("desc").focus();$("status").textContent="Example prompt copied into the description box. Select Generate Document when ready.";}));
