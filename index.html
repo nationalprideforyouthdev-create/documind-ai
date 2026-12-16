@@ -39,7 +39,7 @@ const budgets=[["2027",235000],["2028",420000],["2029",580000],["2030",650000],[
 const allocations=[["Pride Pathway",750000],["Pride Farms",620000],["Pride Lady",450000],["Innovation Hub",480000],["Pride Works",135000],["Administration",150000]];
 const money=n=>"K"+Number(n||0).toLocaleString("en-US");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const tabs=["Home","Constitution","Strategic Plan","Workplan","Full Work Plan","Office Checklists","Training Plans","Operation","Fundraising","Implementation","Bill of Quantities","Board","Policies","Reports","Contact"];
+const tabs=["Home","Constitution","Strategic Plan","Workplan","Full Work Plan","Annex A – Results Framework","Annex B – Milestones","Annex C – Responsibility Matrix","Annex D – MEAL Calendar","Annex F – Budget Framework","Office Checklists","Training Plans","Operation","Fundraising","Implementation","Bill of Quantities","Board","Policies","Reports","Contact"];
 const app=document.getElementById("app"),nav=document.getElementById("nav");
 function printBtn(){return '<div class="actions hideprint"><button class="btn" onclick="window.print()">Print this tab / Save PDF</button><button class="btn outline" onclick="window.print()">Print A4</button></div>'}
 function head(title,desc){return '<div class="pagehead"><div class="brandhead"><img class="document-logo" src="logo.jpg" alt="National Pride for Youth Development official logo"><div><h1>'+title+'</h1><div class="sub">'+(desc||"NPYD official organisational document")+'</div></div></div>'+printBtn()+'</div>'}
@@ -157,9 +157,25 @@ body+=trainingSessionData.map((x,i)=>card("Session "+(i+1)+": "+x[0],"<p><b>Core
 return section("Training Plans","Twenty Core Training Session Plans","Annex H • Core content, practical outputs and facilitator records.",body)
 }
 
-const renderers=[home,constitutionPage,strategic,workplan,fullWorkPlan,officeChecklistsPage,trainingPlansPage,operation,fundraising,implementation,boqPage,board,policies,reports,contact];
+
+function annexDocument(letter,title,nextLetter){
+const startToken="ANNEX "+letter+":";
+const start=fullWorkPlanSource.indexOf(startToken,43000);
+if(start<0)return section("Annex"+letter,title,"Five-Year Work Plan 2027–2031","<p>Annex text is not available in the embedded source.</p>");
+let end=nextLetter?fullWorkPlanSource.indexOf("ANNEX "+nextLetter+":",start+startToken.length):fullWorkPlanSource.length;
+if(end<0)end=fullWorkPlanSource.length;
+const source=fullWorkPlanSource.slice(start,end).trim();
+return section("Annex"+letter,title,"NPYD Five-Year Work Plan 2027–2031 • Separate printable annex.",'<div class="card source-document"><div class="source-note"><strong>Official annex:</strong> Extracted from the consolidated Five-Year Work Plan source. Use Print / Save PDF to create a separate A4 document.</div><pre>'+esc(source)+'</pre></div>');
+}
+function annexA(){return annexDocument("A","Annex A – Five-Year Results Framework","B")}
+function annexB(){return annexDocument("B","Annex B – Annual Implementation Milestones","C")}
+function annexC(){return annexDocument("C","Annex C – Responsibility and Accountability Matrix","D")}
+function annexD(){return annexDocument("D","Annex D – MEAL and Reporting Calendar","F")}
+function annexF(){return annexDocument("F","Annex F – Activity-Based Budget Framework","G")}
+
+const renderers=[home,constitutionPage,strategic,workplan,fullWorkPlan,annexA,annexB,annexC,annexD,annexF,officeChecklistsPage,trainingPlansPage,operation,fundraising,implementation,boqPage,board,policies,reports,contact];
 tabs.forEach((t,i)=>{let b=document.createElement("button");b.className="tab"+(i===0?" active":"");b.textContent=t;b.onclick=()=>showTab(i);nav.appendChild(b)});
-function showTab(i){document.querySelectorAll(".tab").forEach((b,j)=>b.classList.toggle("active",i===j));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));let id="panel-"+tabs[i];let el=document.getElementById(id);if(!el){app.insertAdjacentHTML("beforeend",renderers[i]());el=document.getElementById(id);restoreChecks();}el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});if(i===10)calcBoq();}
+function showTab(i){document.querySelectorAll(".tab").forEach((b,j)=>b.classList.toggle("active",i===j));document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));let id="panel-"+tabs[i];let el=document.getElementById(id);if(!el){app.insertAdjacentHTML("beforeend",renderers[i]());el=document.getElementById(id);restoreChecks();}el.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});if(i===15)calcBoq();}
 function saveCheck(el){localStorage.setItem("npyd-check-"+el.dataset.key,el.checked?"1":"0");el.closest(".checkrow").classList.toggle("done",el.checked)}
 function restoreChecks(){document.querySelectorAll('input[type="checkbox"][data-key]').forEach(el=>{el.checked=localStorage.getItem("npyd-check-"+el.dataset.key)==="1";if(el.checked)el.closest(".checkrow").classList.add("done")})}
 function addRow(key){let t=document.querySelector("#track-"+key+" tbody"),n=t.rows[0].cells.length,r=t.insertRow();for(let i=0;i<n;i++){let c=r.insertCell();c.innerHTML='<input aria-label="New entry">'}}
