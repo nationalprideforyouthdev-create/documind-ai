@@ -17,45 +17,4 @@
 <tr><td>Data breach or privacy failure</td><td>Participant harm and loss of trust</td><td>Data minimisation, access controls, secure storage, staff training and incident response</td><td>Management / Data lead</td><td>Quarterly</td></tr>
 <tr><td>Weak sustainability or handover</td><td>Benefits may not continue after grant close</td><td>Local ownership, skills transfer, partner engagement, asset planning and exit strategy from inception</td><td>Executive Director / Board</td><td>Annually</td></tr>
 </table>
-<h2>Risk review record</h2><p><b>Review date:</b> ____________________ &nbsp; <b>Reviewed by:</b> ____________________</p><p><b>New / changed risks:</b> __________________________________________________________________________</p><p><b>Actions and responsible persons:</b> ________________________________________________________________</p><p><b>Next review date:</b> ____________________</p><p class="small">National Pride for Youth Development (NPYD) · Chipata, Eastern Province, Zambia · nationalprideforyouthdev@gmail.com · 0770641867</p><script>/* print using browser menu */</script><script>
-(function(){
-  let npydPdfEnginePromise;
-  function loadNpydPdfEngine(){
-    if(window.html2pdf) return Promise.resolve(window.html2pdf);
-    if(npydPdfEnginePromise) return npydPdfEnginePromise;
-    npydPdfEnginePromise=new Promise((resolve,reject)=>{
-      const s=document.createElement('script');
-      s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-      s.onload=()=>window.html2pdf?resolve(window.html2pdf):reject(new Error('PDF engine did not initialise.'));
-      s.onerror=()=>reject(new Error('Could not load the PDF engine. Check your internet connection and try again.'));
-      document.head.appendChild(s);
-    });
-    return npydPdfEnginePromise;
-  }
-  window.npydDownloadPDF=async function(){
-    const button=document.getElementById('npyd-pdf-download');
-    const toolbar=document.querySelector('.pdf-toolbar');
-    if(button){button.disabled=true;button.textContent='Preparing PDF…';}
-    const oldDisplay=toolbar?toolbar.style.display:'';
-    try{
-      const html2pdf=await loadNpydPdfEngine();
-      if(toolbar) toolbar.style.display='none';
-      const raw=(document.title||'NPYD-Document').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'');
-      const options={
-        margin:[12,12,14,12],
-        filename:(raw||'NPYD-Document')+'.pdf',
-        image:{type:'jpeg',quality:0.98},
-        html2canvas:{scale:1.6,useCORS:true,allowTaint:false,backgroundColor:'#ffffff',scrollY:0},
-        jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
-        pagebreak:{mode:['css','legacy']}
-      };
-      await html2pdf().set(options).from(document.body).save();
-    }catch(error){
-      alert('PDF could not be created. '+(error&&error.message?error.message:'Please try again.'));
-    }finally{
-      if(toolbar) toolbar.style.display=oldDisplay;
-      if(button){button.disabled=false;button.textContent='Download PDF';}
-    }
-  };
-})();
-</script></body></html>
+<h2>Risk review record</h2><p><b>Review date:</b> ____________________ &nbsp; <b>Reviewed by:</b> ____________________</p><p><b>New / changed risks:</b> __________________________________________________________________________</p><p><b>Actions and responsible persons:</b> ________________________________________________________________</p><p><b>Next review date:</b> ____________________</p><p class="small">National Pride for Youth Development (NPYD) · Chipata, Eastern Province, Zambia · nationalprideforyouthdev@gmail.com · 0770641867</p><script>/* print using browser menu */</script><script>(function(){let p;function engine(){if(window.html2pdf)return Promise.resolve(window.html2pdf);if(p)return p;p=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>window.html2pdf?ok(window.html2pdf):no(Error('PDF engine failed to initialise'));s.onerror=()=>no(Error('Cannot load PDF engine. Check internet connection.'));document.head.appendChild(s)});return p}window.npydDownloadPDF=async function(){const b=document.getElementById('npyd-pdf-download'),t=document.querySelector('.pdf-toolbar'),d=t?t.style.display:'';if(b){b.disabled=true;b.textContent='Preparing PDF…'}try{const pdf=await engine();if(t)t.style.display='none';const name=(document.title||'NPYD-Document').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'NPYD-Document';await pdf().set({margin:[12,12,14,12],filename:name+'.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:1.6,useCORS:true,backgroundColor:'#fff',scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},pagebreak:{mode:['css','legacy']}}).from(document.body).save()}catch(e){alert('PDF creation failed: '+(e&&e.message?e.message:'Please try again.'))}finally{if(t)t.style.display=d;if(b){b.disabled=false;b.textContent='Download PDF'}}}})();</script></body></html>
